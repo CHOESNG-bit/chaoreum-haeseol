@@ -95,13 +95,22 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .hero .sub{font-family:var(--fd);font-weight:400;font-size:clamp(21px,2.8vw,28px);line-height:1.14;margin:6px 0 4px}
 .hero p{font-size:17px;color:var(--gray);margin:0 auto 24px;max-width:28em}
 .fan{position:relative;width:min(620px,100%);height:clamp(200px,30vw,330px);margin:clamp(20px,3vw,36px) auto 0}
-.fan img{position:absolute;bottom:-18%;width:34%;left:33%;border-radius:6px;transform-origin:50% 100%;box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 48px -16px rgba(0,0,0,.35);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.fan img:nth-child(1){transform:rotate(-21deg) translateX(-58%)}
-.fan img:nth-child(2){transform:rotate(-7deg) translateX(-20%)}
-.fan img:nth-child(3){transform:rotate(7deg) translateX(20%)}
-.fan img:nth-child(4){transform:rotate(21deg) translateX(58%)}
-.herotile:hover .fan img:nth-child(1){transform:rotate(-24deg) translateX(-64%)}
-.herotile:hover .fan img:nth-child(4){transform:rotate(24deg) translateX(64%)}
+.fan button{all:unset;position:absolute;bottom:-18%;width:34%;left:33%;cursor:pointer;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.7,.2,1),translate .35s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.fan img{width:100%;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 48px -16px rgba(0,0,0,.35)}
+.fan button:nth-child(1){transform:rotate(-21deg) translateX(-58%)}
+.fan button:nth-child(2){transform:rotate(-7deg) translateX(-20%)}
+.fan button:nth-child(3){transform:rotate(7deg) translateX(20%)}
+.fan button:nth-child(4){transform:rotate(21deg) translateX(58%)}
+.herotile:not(.picked):hover .fan button:nth-child(1){transform:rotate(-24deg) translateX(-64%)}
+.herotile:not(.picked):hover .fan button:nth-child(4){transform:rotate(24deg) translateX(64%)}
+.herotile:not(.picked) .fan button:hover{translate:0 -16px}
+.fan button:focus-visible img{outline:3px solid var(--blue);outline-offset:4px}
+/* 학교를 고르면: 고른 교재만 가운데 똑바로 서고, 나머지는 내려가며 사라짐 */
+.herotile.picked .fan button{opacity:0;pointer-events:none;transform:rotate(0) translateY(40%)}
+.herotile.picked .fan button.on{opacity:1;transform:translateY(-6%);cursor:default}
+.pickback{background:none;border:0;color:var(--link);cursor:pointer;font-size:15px;min-height:44px;margin-top:4px}
+.pickback:hover{text-decoration:underline}
+.herotile.picked .hero h1{animation:viewIn .5s cubic-bezier(.2,.7,.2,1) both}
 .key{display:flex;gap:10px;max-width:420px;margin:0 auto;align-items:center}
 .key input{flex:1;height:50px;border:0;background:var(--fog);box-shadow:inset 0 0 1px rgba(0,0,0,.11);border-radius:980px;padding:0 24px;font-size:17px;outline:none;font-variant-numeric:tabular-nums;transition:box-shadow .2s}
 .key input:focus{box-shadow:inset 0 0 0 2px var(--blue)}
@@ -119,8 +128,9 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
     <button class="pill" type="submit">들어가기</button>
   </form>
   <div class="msg" id="msg" role="alert"></div>
-  <div class="hint">학번은 학원 출결 번호 5자리예요.</div>
-  <div class="fan" aria-hidden="true"><img src="cover-cheolsan.jpg" alt="" width="640" height="905"><img src="cover-gwangmyeong.jpg" alt="" width="640" height="905"><img src="cover-soha.jpg" alt="" width="640" height="905"><img src="cover-haan.jpg" alt="" width="640" height="905"></div>
+  <div class="hint" id="hint">학번은 학원 출결 번호 5자리예요. 아래 교재를 눌러 학교부터 골라도 돼요.</div>
+  <button class="pickback hide" id="pickBack" type="button">‹ 다른 학교 고르기</button>
+  <div class="fan" id="fan" aria-label="학교 고르기"><button data-school="철산중" data-label="철산중 1학년" aria-label="철산중 1학년 교재 고르기"><img src="cover-cheolsan.jpg" alt="" width="640" height="905"></button><button data-school="광명중" data-label="광명중 1학년" aria-label="광명중 1학년 교재 고르기"><img src="cover-gwangmyeong.jpg" alt="" width="640" height="905"></button><button data-school="소하중" data-label="소하중 1학년" aria-label="소하중 1학년 교재 고르기"><img src="cover-soha.jpg" alt="" width="640" height="905"></button><button data-school="하안중" data-label="하안중 2학년" aria-label="하안중 2학년 교재 고르기"><img src="cover-haan.jpg" alt="" width="640" height="905"></button></div>
 </div></div>
 <style>
 /* 애플 홈의 색 띠 + 2열 타일. 흰 칸과 검은 칸이 엇갈림 */
@@ -696,6 +706,18 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CIRC="①②③④⑤";
 let me=null,cur=null,idx=0,dir=0;
+let pickSch=null;
+function pick(sch){
+  const b=document.querySelector(`#fan [data-school="${sch}"]`);if(!b)return;pickSch=sch;
+  for(const x of document.querySelectorAll("#fan button")){x.classList.toggle("on",x===b);x.tabIndex=-1}
+  $(".herotile").classList.add("picked");replay($(".hero h1"),"view-in");
+  $(".hero h1").textContent=b.dataset.label;$(".hero .sub").textContent="2학기 기말 대비 교재";$(".hero p").textContent="이 학교 학번 5자리를 넣으면 바로 열려요.";
+  $("#hint").classList.add("hide");$("#pickBack").classList.remove("hide");$("#msg").textContent="";$("#sid").focus({preventScroll:true})}
+function unpick(){
+  if(!pickSch)return;pickSch=null;document.documentElement.classList.add("skip");
+  $(".herotile").classList.remove("picked");for(const x of document.querySelectorAll("#fan button")){x.classList.remove("on");x.tabIndex=0}
+  $(".hero h1").textContent="차오름 자습실";$(".hero .sub").textContent="모르는 문제, 여기서 바로.";$(".hero p").textContent="학번을 넣으면 내 반 시험 해설만 모아서 보여줘요.";
+  $("#hint").classList.remove("hide");$("#pickBack").classList.add("hide");$("#msg").textContent=""}
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
 function reveal(){for(const el of document.querySelectorAll('.rv:not(.in)'))io?io.observe(el):el.classList.add('in')}
 function replay(el,c){el.classList.remove('view-in','go-next','go-prev');void el.offsetWidth;el.classList.add(c)}
@@ -705,6 +727,8 @@ function show(id){for(const s of ["gate","main","sheet","study","bookv","quizv"]
 function enter(sid){
   const s=STUDENTS[sid];
   if(!s){$("#msg").textContent=sid.length!==5?"학번 5자리를 넣어줘요. 앞자리 0도 같이 써요.":"명단에 없는 학번이에요. 숫자를 다시 확인하거나 선생님께 물어봐요.";return}
+  if(pickSch&&s.school!==pickSch){$("#msg").textContent=`${pickSch} 학번이 아니에요. 학번을 다시 확인하거나 ‘다른 학교 고르기’를 눌러요.`;return}
+  unpick();
   me={sid,...s};store.set(sid);$("#msg").textContent="";
   $("#whoTxt").textContent=s.name;$("#who").classList.remove("hide");
   $("#clsTitle").textContent=s.name+" 해설";$("#myCover").src=`cover-${COVER[s.school]}.jpg`;$("#myCover").alt=`${s.school} 기말 대비 교재 표지`;$("#q").value="";$("#results").innerHTML="";
@@ -795,6 +819,8 @@ $("#cnext").addEventListener("click",()=>{if(ci<clist.length-1){ci++;renderC();s
 $("#sback").addEventListener("click",()=>{if(me){renderGroups();renderStat()}show(me?"main":"gate")});
 
 $("#keyForm").addEventListener("submit",e=>{e.preventDefault();enter($("#sid").value.replace(/\D/g,""))});
+for(const b of document.querySelectorAll("#fan button"))b.addEventListener("click",()=>{if(!pickSch)pick(b.dataset.school)});
+$("#pickBack").addEventListener("click",()=>{unpick();$("#fan button").focus()});
 $("#out").addEventListener("click",()=>{store.set(null);me=null;$("#who").classList.add("hide");$("#sid").value="";show("gate");$("#sid").focus()});
 $("#home").addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate")});
 {const sp=$("#splash");if(document.documentElement.classList.contains("intro")){try{sessionStorage.setItem("cr-intro","1")}catch(e){}
@@ -830,7 +856,7 @@ $("#bkList").addEventListener("click",e=>{
 $("#bkUnits").addEventListener("click",e=>{const b=e.target.closest("button");if(b){bkU=+b.dataset.u;renderBook()}});
 $("#bback").addEventListener("click",()=>{renderGroups();renderStat();show("main")});
 $("#myCover").addEventListener("click",()=>{if(me)openBook()});
-for(const f of document.querySelectorAll(".shelf .book")){f.tabIndex=0;f.setAttribute("role","button");const go=()=>{$("#msg").textContent="학번을 넣으면 우리 학교 교재 정답·해설이 열려요.";$("#sid").focus();scrollTo({top:0,behavior:"smooth"})};f.addEventListener("click",go);f.addEventListener("keydown",e=>{if(e.key==="Enter")go()})}
+for(const f of document.querySelectorAll(".shelf .book")){f.tabIndex=0;f.setAttribute("role","button");const go=()=>{scrollTo({top:0,behavior:"smooth"});pick(f.querySelector("h3").textContent.split(" ")[0])};f.addEventListener("click",go);f.addEventListener("keydown",e=>{if(e.key==="Enter")go()})}
 $("#cSeen").addEventListener("click",()=>{const c=clist[ci],k='c:'+c.id;if(SEEN[k])delete SEEN[k];else SEEN[k]=1;saveSeen();seenLabel()});
 function seenLabel(){const c=clist[ci];$("#cSeen").textContent=SEEN['c:'+c.id]?"다 봤어요 ✓ (취소하려면 누르기)":"이 개념 다 봤어요"}
 
