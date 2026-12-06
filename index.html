@@ -85,7 +85,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#" id="home"><img src="logo.png" alt="차오름학원" width="110" height="28"><span>자습실</span></a>
   <div class="links" id="navLinks"><a class="l wide" href="#books" data-gate>학교별 교재</a><a class="l" href="#faq">자주 묻는 질문</a></div>
-  <div class="who hide" id="who"><span id="whoTxt"></span><button id="out">학번 바꾸기</button></div>
+  <div class="who hide" id="who"><span id="whoTxt"></span><button id="recBtn">내 기록</button><button id="out">학번 바꾸기</button></div>
 </div></nav>
 
 <style>
@@ -412,6 +412,29 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
   <div class="sv-stage" id="svStage"><img id="svImg" alt="" width="1100" height="1557"></div>
   <div class="sv-nav"><button class="ghost" id="svPrev">‹ 이전</button><span id="svNum"></span><button class="pill" id="svNext">다음 ›</button></div>
 </div></section>
+<style>
+.rec{padding-block:clamp(40px,6vw,72px) clamp(72px,9vw,112px);max-width:860px}
+.rec h3{font-size:20px;margin:40px 0 14px}
+.rec-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.rec-card{background:var(--fog);border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rec-card b{font-size:17px;word-break:keep-all}
+.rec-card .sc{font-family:var(--fd);font-size:34px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.rec-card .sc small{font-size:16px;color:var(--gray);font-weight:400}
+.rec-card .mt{color:var(--gray);font-size:14px}
+.rec-card .wr{font-size:14px}
+.rec-card button{align-self:flex-start;margin-top:6px}
+.rec-log{list-style:none;padding:0;margin:0;border-top:1px solid var(--ash)}
+.rec-log li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;padding:14px 4px;border-bottom:1px solid var(--ash);align-items:baseline}
+.rec-log .d{color:var(--gray);font-size:14px;font-variant-numeric:tabular-nums}
+.rec-log .n{min-width:0}.rec-log .n small{display:block;color:var(--gray);font-size:13px;margin-top:2px}
+.rec-log .s{font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<section id="recv" class="hide"><div class="wrap rec">
+  <button class="back" id="recback">‹ 목록으로</button>
+  <h2>내 풀이 기록</h2>
+  <div class="meta">이 기기에서 푼 문제 풀이 기록이에요. 다른 폰이나 컴퓨터에서 푼 건 여기 안 보여요.</div>
+  <div id="recBody"></div>
+</div></section>
 <section id="quizv" class="hide"><div class="wrap qz">
   <button class="back" id="qback">‹ 목록으로</button>
   <div id="qzBody"></div>
@@ -703,7 +726,7 @@ const GC={};
 function loadJ(u){return GC[u]||(GC[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete GC[u];throw e}))}
 const WRONG=(()=>{try{return JSON.parse(localStorage.getItem('chaoreum-wrong')||'{}')||{}}catch(e){return {}}})();
 function saveWrong(){try{localStorage.setItem('chaoreum-wrong',JSON.stringify(WRONG))}catch(e){}}
-let qz=null,qset=[],qi=0,qscore=0,qwrong=[],qcount=10,qf="전체",pSeen=new Set();
+let qz=null,qset=[],qi=0,qscore=0,qwrong=[],qcount=10,qf="전체",qmode="",pSeen=new Set();
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const rich=s=>esc(s==null?"":s).replace(/&lt;(\/?)u&gt;/g,"<$1u>");
 const norm=s=>String(s).toLowerCase().replace(/[\s,.·/()\[\]~'"‘’“”「」『』-]/g,"");
@@ -776,8 +799,30 @@ function quizEnd(){
   const T=qset.length,W=new Set(WRONG[qz.key]||[]),w=qpool().filter(i=>W.has(i.n)).length;
   $("#qzBody").innerHTML=`<h2>다 풀었어요</h2><div class="meta">${esc(qz.meta)} · ${esc(qz.title.replace(/ 풀기$/,""))}</div><div class="qz-end"><div class="big">${qscore} / ${T}</div><p>${qscore===T?"전부 맞혔어요.":"틀린 문제는 오답 목록에 모아 뒀어요."}</p>
   ${qwrong.length?`<div class="qz-wr">${qwrong.map(n=>`<span>${n}번</span>`).join("")}</div>`:""}
-  <div class="row2"><button class="pill" id="qzAgain">${qz.random?"새로 섞어서 풀기":"처음 화면으로"}</button>${w?`<button class="ghost" id="qzRetry">틀린 문제만 (${w})</button>`:""}</div></div>`;
+  <div class="row2"><button class="pill" id="qzAgain">${qz.random?"새로 섞어서 풀기":"처음 화면으로"}</button>${w?`<button class="ghost" id="qzRetry">틀린 문제만 (${w})</button>`:""}<button class="tl" id="qzRec">내 기록 보기</button></div></div>`;
   scrollTo({top:0});
+  const name=(/-g\d$/.test(qz.key)?"문법숙제 ":"")+qz.ask,wr=qwrong.slice().sort((a,b)=>a-b);
+  if(me){const H=loadHist();(H[me.sid]=H[me.sid]||[]).push({at:Date.now(),key:qz.key,name,mode:qmode,s:qscore,t:T,w:wr});H[me.sid]=H[me.sid].slice(-300);saveHist(H)}
+  if(ASK_URL&&me)fetch(ASK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"result",sid:me.sid,cls:me.name,test:name,mode:qmode,score:qscore,total:T,wrong:wr})}).catch(()=>{});
+}
+function loadHist(){try{return JSON.parse(localStorage.getItem("chaoreum-hist")||"{}")||{}}catch(e){return {}}}
+function saveHist(H){try{localStorage.setItem("chaoreum-hist",JSON.stringify(H))}catch(e){}}
+const fmtD=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+function openRec(){
+  const L=(loadHist()[me.sid]||[]).slice().reverse();show("recv");
+  if(!L.length){$("#recBody").innerHTML='<div class="empty" style="margin-top:24px">아직 푼 기록이 없어요. 파이널 테스트나 문법숙제 카드의 ‘문제 풀기’로 풀어 보면 여기에 쌓여요.</div>';return}
+  const by={};for(const r of L)(by[r.key]=by[r.key]||[]).push(r);
+  const sum=Object.values(by).map(rs=>{const last=rs[0],best=rs.reduce((a,r)=>r.s/r.t>a.s/a.t?r:a,rs[0]),W=WRONG[last.key]||[];
+    return `<div class="rec-card"><b>${esc(last.name)}</b><div class="sc">${last.s}<small> / ${last.t}</small></div><div class="mt">최근 ${fmtD(last.at)} · ${rs.length}번 풂${rs.length>1?` · 최고 ${Math.round(best.s/best.t*100)}%`:""}</div>
+    <div class="wr">${W.length?`아직 틀린 문항: ${W.slice(0,12).map(n=>n+"번").join(", ")}${W.length>12?` 외 ${W.length-12}개`:""}`:"틀린 문항 없음"}</div>
+    <button class="ghost" data-rk="${esc(last.key)}">${W.length?"틀린 문제 다시 풀기":"다시 풀기"}</button></div>`}).join("");
+  const log=L.slice(0,40).map(r=>`<li><span class="d">${fmtD(r.at)}</span><span class="n">${esc(r.name)}<small>${esc(r.mode||"")}${r.w.length?` · 틀림 ${r.w.map(n=>n+"번").join(", ")}`:" · 전부 맞힘"}</small></span><span class="s">${r.s} / ${r.t}</span></li>`).join("");
+  $("#recBody").innerHTML=`<h3>시험별</h3><div class="rec-sum">${sum}</div><h3>최근 기록</h3><ul class="rec-log">${log}</ul>`;
+}
+function recGo(key){
+  const t=TESTS.find(x=>x.id===key);
+  if(t){cur=t;return openSolve(t)}
+  if(Object.values(GICHUL).includes(key))return openQuiz();
 }
 const SCODE={"철산중":"철","광명중":"광","소하중":"소","하안중":"하"};
 const FAQ=[
@@ -826,7 +871,7 @@ function reveal(){for(const el of document.querySelectorAll('.rv:not(.in)'))io?i
 function replay(el,c){el.classList.remove('view-in','go-next','go-prev');void el.offsetWidth;el.classList.add(c)}
 const store={get(){try{return localStorage.getItem("chaoreum-sid")}catch(e){return null}},set(v){try{v?localStorage.setItem("chaoreum-sid",v):localStorage.removeItem("chaoreum-sid")}catch(e){}}};
 
-function show(id){for(const s of ["gate","main","sheet","study","bookv","quizv","sumv"])$("#"+s).classList.toggle("hide",s!==id);for(const a of document.querySelectorAll("[data-gate]"))a.classList.toggle("hide",id!=="gate");scrollTo(0,0);if(id!=="gate")replay($("#"+id),"view-in");requestAnimationFrame(reveal)}
+function show(id){for(const s of ["gate","main","sheet","study","bookv","quizv","sumv","recv"])$("#"+s).classList.toggle("hide",s!==id);for(const a of document.querySelectorAll("[data-gate]"))a.classList.toggle("hide",id!=="gate");scrollTo(0,0);if(id!=="gate")replay($("#"+id),"view-in");requestAnimationFrame(reveal)}
 function enter(sid){
   const s=STUDENTS[sid];
   if(!s){$("#msg").textContent=sid.length!==5?"학번 5자리를 넣어줘요. 앞자리 0도 같이 써요.":"명단에 없는 학번이에요. 숫자를 다시 확인하거나 선생님께 물어봐요.";return}
@@ -943,6 +988,9 @@ $("#sback").addEventListener("click",()=>{if(me){renderGroups();renderStat()}sho
 $("#keyForm").addEventListener("submit",e=>{e.preventDefault();enter($("#sid").value.replace(/\D/g,""))});
 for(const b of document.querySelectorAll("#fan button"))b.addEventListener("click",()=>{if(!pickSch)pick(b.dataset.school)});
 $("#pickBack").addEventListener("click",()=>{unpick();$("#fan button").focus()});
+$("#recBtn").addEventListener("click",()=>{if(me)openRec()});
+$("#recback").addEventListener("click",()=>{renderGroups();renderStat();show("main")});
+$("#recBody").addEventListener("click",e=>{const b=e.target.closest("[data-rk]");if(b)recGo(b.dataset.rk)});
 $("#out").addEventListener("click",()=>{store.set(null);me=null;$("#who").classList.add("hide");$("#sid").value="";show("gate");$("#sid").focus()});
 $("#home").addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate")});
 {const sp=$("#splash");if(document.documentElement.classList.contains("intro")){try{sessionStorage.setItem("cr-intro","1")}catch(e){}
@@ -996,10 +1044,12 @@ $("#qzBody").addEventListener("click",e=>{
   const f=e.target.closest("#qzF button");if(f){qf=f.dataset.f;return quizStart()}
   const n=e.target.closest("#qzN button");if(n){qcount=+n.dataset.k;for(const b of document.querySelectorAll("#qzN button"))b.setAttribute("aria-pressed",String(b===n));return}
   const rnd=()=>{const P=qpool();return shuffle(P).slice(0,Math.min(qcount,P.length))};
-  if(e.target.closest("#qzGo"))return quizRun(qz.random?rnd():qpool());
-  if(e.target.closest("#qzMix"))return quizRun(shuffle(qpool()));
-  if(e.target.closest("#qzAgain"))return qz.random?quizRun(rnd()):quizStart();
-  if(e.target.closest("#qzRetry")){const W=new Set(WRONG[qz.key]||[]);return quizRun(shuffle(qpool().filter(it=>W.has(it.n))))}
+  if(e.target.closest("#qzRec"))return openRec();
+  const fl=qf==="전체"?"":` · ${qf}만`;
+  if(e.target.closest("#qzGo")){qmode=(qz.random?"랜덤":"처음부터")+fl;return quizRun(qz.random?rnd():qpool())}
+  if(e.target.closest("#qzMix")){qmode="섞어서"+fl;return quizRun(shuffle(qpool()))}
+  if(e.target.closest("#qzAgain")){qmode="랜덤"+fl;return qz.random?quizRun(rnd()):quizStart()}
+  if(e.target.closest("#qzRetry")){qmode="틀린 문제만"+fl;const W=new Set(WRONG[qz.key]||[]);return quizRun(shuffle(qpool().filter(it=>W.has(it.n))))}
   const c=e.target.closest(".qz-opt,.qz-ch button,.qz-ox button");if(c&&!c.disabled)return quizPick(c.dataset.k);
   const ov=e.target.closest("#qzOv");if(ov){qmark(qset[qi],true);ov.remove();$("#qzFb b").textContent="맞은 걸로 할게요.";return}
   if(e.target.closest("#qzNext")){if(qi<qset.length-1){qi++;quizQ()}else quizEnd();return}
