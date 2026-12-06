@@ -208,6 +208,8 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .t b{font-family:var(--fd);font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-.003em}
 .t span{color:var(--gray);font-size:17px;margin-top:4px}
 .t i{margin-top:auto;font-style:normal;color:var(--link);font-size:17px}
+.t i.tl2{display:flex;flex-wrap:wrap;gap:6px 16px}
+.t .tsolve{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .t.lock{cursor:default;background:var(--paper)}.t.lock:hover{scale:1}.t.lock b{color:var(--gray)}
 .badge{margin-top:auto;font-style:normal;font-size:14px;font-weight:600;color:var(--ember)}
 </style>
@@ -843,7 +845,7 @@ function myC(){return CONCEPTS.filter(c=>c.s.includes(SCODE[me.school]))}
 function renderGroups(){
   const cs=myC(),ts=mine(),types=[...new Set(ts.map(t=>t.type))];
   $("#groups").innerHTML=types.length?types.map(ty=>`<div class="group"><h3 class="rv">${esc(ty)}</h3><div class="tiles">${
-    ts.filter(t=>t.type===ty).map((t,i)=>`<button style="--d:${i*.08}s" class="rv t${t.open?"":" lock"}" data-t="${esc(t.id)}" ${t.open?"":"aria-disabled=true"}><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${t.items.length}문항</span>${t.open?"<i>정답·유형 보기 ›</i>":"<em class=badge>곧 공개</em>"}</button>`).join("")
+    ts.filter(t=>t.type===ty).map((t,i)=>`<button style="--d:${i*.08}s" class="rv t${t.open?"":" lock"}" data-t="${esc(t.id)}" ${t.open?"":"aria-disabled=true"}><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${t.items.length}문항</span>${t.open?(t.type==="파이널 테스트"||t.type==="5주완성 문법숙제"?`<i class="tl2"><span>정답·유형 ›</span><span class="tsolve" data-solve="${esc(t.id)}">문제 풀기 ›</span></i>`:"<i>정답·유형 보기 ›</i>"):"<em class=badge>곧 공개</em>"}</button>`).join("")
   }</div></div>`).join(""):`<div class="empty">아직 올라온 시험이 없어요.</div>`;
   $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">개념 공부</h3><div class="cpts">${cs.map((c,i)=>`<button style="--d:${Math.min(i,8)*.05}s" class="rv cp" data-c="${c.id}"><small>${esc(c.area)}</small><b>${esc(c.title)}</b>${SEEN["c:"+c.id]?"<em class=ck>✓ 봤어요</em>":""}</button>`).join("")}</div></div>`);
   $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">우리 학교 교재</h3><button class="mybook rv" id="openBook"><img src="cover-${COVER[me.school]}.jpg" alt="" width="640" height="905"><span class="mbt"><b>${esc(me.school)} 기말 대비 교재</b><span class="sub">단원별 소단원·대단원 평가, 실전·고난도 문제 정답과 해설</span><i>정답·해설 보기 ›</i></span></button>${GICHUL[me.school]?`<button class="mybook rv" id="openQuiz" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><span class="mbt"><b>작년 기출 랜덤 풀기</b><span class="sub">2025년 2학기 기말고사 문항을 섞어서 풀고 바로 채점해요. 틀린 문제는 모아서 다시 풀 수 있어요.</span><i>문제 풀기 ›</i></span></button>`:""}</div>`);
@@ -950,7 +952,7 @@ $("#home").addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate"
   sp.addEventListener("animationend",e=>{if(e.animationName==="splashOut")end()});
   sp.addEventListener("click",()=>{document.documentElement.classList.add("skip");end()})}else sp.remove()}
 for(const a of document.querySelectorAll("[data-home]"))a.addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate");if(!me)$("#sid").focus()});
-$("#groups").addEventListener("click",e=>{if(e.target.closest("#openBook"))return openBook();if(e.target.closest("#openQuiz"))return openQuiz();const c=e.target.closest(".cp");if(c)return openC(c.dataset.c);const b=e.target.closest(".t");if(b)open(b.dataset.t)});
+$("#groups").addEventListener("click",e=>{if(e.target.closest("#openBook"))return openBook();if(e.target.closest("#openQuiz"))return openQuiz();const c=e.target.closest(".cp");if(c)return openC(c.dataset.c);const sv=e.target.closest(".tsolve");if(sv){const t=TESTS.find(x=>x.id===sv.dataset.solve);if(t){cur=t;return openSolve(t)}}const b=e.target.closest(".t");if(b)open(b.dataset.t)});
 $("#results").addEventListener("click",e=>{const b=e.target.closest(".r");if(!b)return;if(b.dataset.c)return openC(b.dataset.c);open(b.dataset.t,+b.dataset.n)});
 $("#q").addEventListener("input",e=>search(e.target.value));
 $("#nums").addEventListener("click",e=>{const b=e.target.closest("button");if(b){const n=+b.dataset.n;dir=Math.sign(n-idx);idx=n;renderCard()}});
