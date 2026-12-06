@@ -431,7 +431,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 <section id="recv" class="hide"><div class="wrap rec">
   <button class="back" id="recback">‹ 목록으로</button>
   <h2>내 풀이 기록</h2>
-  <div class="meta">이 기기에서 푼 문제 풀이 기록이에요. 다른 폰이나 컴퓨터에서 푼 건 여기 안 보여요.</div>
+  <div class="meta">내 학번으로 푼 문제 풀이 기록이에요. 다른 폰이나 컴퓨터에서 푼 것도 같이 보여요.</div>
   <div id="recBody"></div>
 </div></section>
 <section id="quizv" class="hide"><div class="wrap qz">
@@ -504,10 +504,11 @@ const ROSTER={
   "소하중1A":"99622 65362 79093 36822 79711 10543 79691 31144 49121",
   "하안중2A":"50032 62443 02146 01191 09032"
 };
+const NAMES={"76905":"권순범","09272":"박준하","75342":"이하은","02143":"이준석","63102":"정한샘","40362":"조아인","89011":"박예림","34131":"이하율","20381":"하윤권","31573":"윤하정","52121":"최승호","66051":"송치욱","77375":"최은빈","99622":"박채은","34024":"임지원","07052":"장소원","83061":"손예인","12611":"이윤재","36733":"조성운","37101":"김승우","65362":"정민준","51331":"김시윤","31383":"김시현","37194":"김지오","08032":"박시은","91922":"방지원","06661":"안지우","10322":"이주호","88127":"차민우","97321":"김도희","79093":"김해원","54512":"김온유","36822":"유한승","10641":"박소민","50032":"서율석","79711":"황시우","21501":"유나은","64022":"신예지","45032":"강다윤","14251":"송태민","84273":"윤희온","35503":"이지훈","62443":"오기현","22462":"한시훈","02146":"조윤재","48884":"이상협","76904":"황예서","10543":"이준모","01191":"이도걸","79691":"김민혁","01883":"윤아정","31144":"조원우","80341":"김영민","93214":"송지훈","84962":"김윤호","17702":"차유빈","08332":"심규환","49121":"장원준","11443":"김가빈","26821":"허유진","42223":"고규현","09032":"김혜민","34051":"최보영"};
 const STUDENTS={};
 for(const [cls,list] of Object.entries(ROSTER)){
   const m=cls.match(/^(.+중)(\d)(.)$/);
-  for(const sno of list.split(" "))STUDENTS[sno]={cls,school:m[1],name:`${m[1]} ${m[2]}학년 ${m[3]}반`};
+  for(const sno of list.split(" "))STUDENTS[sno]={cls,school:m[1],ban:`${m[1]} ${m[2]}학년 ${m[3]}반`,name:`${m[1]} ${m[2]}학년 ${NAMES[sno]||""}`.trim()};
 }
 
 /* 시험 (차오름 클리닉 시험 목록에서 정답·유형을 가져옴)
@@ -802,19 +803,31 @@ function quizEnd(){
   scrollTo({top:0});
   const name=(/-g\d$/.test(qz.key)?"문법숙제 ":"")+qz.ask,wr=qwrong.slice().sort((a,b)=>a-b);
   if(me){const H=loadHist();(H[me.sid]=H[me.sid]||[]).push({at:Date.now(),key:qz.key,name,mode:qmode,s:qscore,t:T,w:wr});H[me.sid]=H[me.sid].slice(-300);saveHist(H)}
-  if(ASK_URL&&me)fetch(ASK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"result",sid:me.sid,cls:me.name,test:name,mode:qmode,score:qscore,total:T,wrong:wr})}).catch(()=>{});
+  if(ASK_URL&&me)fetch(ASK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"result",sid:me.sid,cls:`${me.ban} ${NAMES[me.sid]||""}`.trim(),test:name,mode:qmode,score:qscore,total:T,wrong:wr,key:qz.key})}).catch(()=>{});
 }
 function loadHist(){try{return JSON.parse(localStorage.getItem("chaoreum-hist")||"{}")||{}}catch(e){return {}}}
 function saveHist(H){try{localStorage.setItem("chaoreum-hist",JSON.stringify(H))}catch(e){}}
 const fmtD=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
 function openRec(){
-  const L=(loadHist()[me.sid]||[]).slice().reverse();show("recv");
-  if(!L.length){$("#recBody").innerHTML='<div class="empty" style="margin-top:24px">아직 푼 기록이 없어요. 파이널 테스트나 문법숙제 카드의 ‘문제 풀기’로 풀어 보면 여기에 쌓여요.</div>';return}
-  const by={};for(const r of L)(by[r.key]=by[r.key]||[]).push(r);
+  const local=loadHist()[me.sid]||[],sid=me.sid;show("recv");renderRec(local,!!ASK_URL);
+  if(!ASK_URL)return;
+  fetch(`${ASK_URL}?sid=${sid}`).then(r=>r.json()).then(srv=>{
+    if(!me||me.sid!==sid||!Array.isArray(srv))throw 0;
+    const same=(a,b)=>a.name===b.name&&a.s===b.s&&a.t===b.t&&Math.abs(a.at-b.at)<15*60000;
+    const all=[...srv.map(r=>({...r,key:r.key||(local.find(l=>same(l,r))||{}).key||""})),...local.filter(l=>!srv.some(r=>same(l,r)))].sort((a,b)=>a.at-b.at);
+    for(const r of all)if(r.key&&!(r.key in WRONG))WRONG[r.key]=r.w.slice();
+    renderRec(all,false);
+  }).catch(()=>renderRec(local,false));
+}
+function renderRec(list,loading){
+  if($("#recv").classList.contains("hide"))return;
+  const L=list.slice().reverse();
+  if(!L.length){$("#recBody").innerHTML=`<div class="empty" style="margin-top:24px">${loading?"기록을 불러오는 중이에요…":"아직 푼 기록이 없어요. 파이널 테스트나 문법숙제 카드의 ‘문제 풀기’로 풀어 보면 여기에 쌓여요."}</div>`;return}
+  const by={};for(const r of L)(by[r.key||r.name]=by[r.key||r.name]||[]).push(r);
   const sum=Object.values(by).map(rs=>{const last=rs[0],best=rs.reduce((a,r)=>r.s/r.t>a.s/a.t?r:a,rs[0]),W=WRONG[last.key]||[];
     return `<div class="rec-card"><b>${esc(last.name)}</b><div class="sc">${last.s}<small> / ${last.t}</small></div><div class="mt">최근 ${fmtD(last.at)} · ${rs.length}번 풂${rs.length>1?` · 최고 ${Math.round(best.s/best.t*100)}%`:""}</div>
     <div class="wr">${W.length?`아직 틀린 문항: ${W.slice(0,12).map(n=>n+"번").join(", ")}${W.length>12?` 외 ${W.length-12}개`:""}`:"틀린 문항 없음"}</div>
-    <button class="ghost" data-rk="${esc(last.key)}">${W.length?"틀린 문제 다시 풀기":"다시 풀기"}</button></div>`}).join("");
+    ${last.key?`<button class="ghost" data-rk="${esc(last.key)}">${W.length?"틀린 문제 다시 풀기":"다시 풀기"}</button>`:""}</div>`}).join("");
   const log=L.slice(0,40).map(r=>`<li><span class="d">${fmtD(r.at)}</span><span class="n">${esc(r.name)}<small>${esc(r.mode||"")}${r.w.length?` · 틀림 ${r.w.map(n=>n+"번").join(", ")}`:" · 전부 맞힘"}</small></span><span class="s">${r.s} / ${r.t}</span></li>`).join("");
   $("#recBody").innerHTML=`<h3>시험별</h3><div class="rec-sum">${sum}</div><h3>최근 기록</h3><ul class="rec-log">${log}</ul>`;
 }
@@ -878,7 +891,7 @@ function enter(sid){
   unpick();
   me={sid,...s};store.set(sid);$("#msg").textContent="";
   $("#whoTxt").textContent=s.name;$("#who").classList.remove("hide");
-  $("#clsTitle").textContent=s.name+" 해설";$("#myCover").src=`cover-${COVER[s.school]}.jpg`;$("#myCover").alt=`${s.school} 기말 대비 교재 표지`;
+  $("#clsTitle").textContent=s.name;$("#myCover").src=`cover-${COVER[s.school]}.jpg`;$("#myCover").alt=`${s.school} 기말 대비 교재 표지`;
 $("#q").value="";$("#results").innerHTML="";
   fa=s.school;renderFaq();renderGroups();renderDday();renderStat();show("main");
 }
