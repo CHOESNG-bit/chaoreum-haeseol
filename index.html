@@ -962,9 +962,19 @@ $("#card").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(
   $("#dlgQ").value="";$("#dlgDone").textContent="";$("#dlg").classList.remove("hide");$("#dlgQ").focus()}});
 $("#dlgX").addEventListener("click",()=>$("#dlg").classList.add("hide"));
 $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").classList.add("hide")});
+// 질문 받는 Apps Script 웹 앱 주소 (배포 후 /exec 로 끝나는 URL)
+const ASK_URL="";
+let lastAsk=0;
 $("#dlgGo").addEventListener("click",()=>{
-  if(!$("#dlgQ").value.trim()){$("#dlgQ").focus();return}
-  $("#dlgDone").textContent="아직 전송 연결 전이에요. 구글 폼을 연결하면 선생님께 바로 가요.";
+  const q=$("#dlgQ").value.trim(),go=$("#dlgGo"),done=$("#dlgDone");
+  if(!q){$("#dlgQ").focus();return}
+  if(!ASK_URL){done.textContent="아직 전송 연결 전이에요. 선생님께 직접 물어봐 줘요.";return}
+  if(Date.now()-lastAsk<20000){done.textContent="방금 보냈어요. 20초 뒤에 다시 보낼 수 있어요.";return}
+  go.disabled=true;done.textContent="보내는 중이에요…";
+  fetch(ASK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({sid:me.sid,where:$("#dlgS").textContent,q})})
+    .then(()=>{lastAsk=Date.now();$("#dlgQ").value="";done.textContent="선생님께 보냈어요. 확인하고 답해 줄게요."})
+    .catch(()=>{done.textContent="보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 줘요."})
+    .finally(()=>{go.disabled=false});
 });
 
 $("#bkList").addEventListener("click",e=>{
