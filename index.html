@@ -741,7 +741,7 @@ const GC={};
 function loadJ(u){return GC[u]||(GC[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete GC[u];throw e}))}
 const WRONG=(()=>{try{return JSON.parse(localStorage.getItem('chaoreum-wrong')||'{}')||{}}catch(e){return {}}})();
 function saveWrong(){try{localStorage.setItem('chaoreum-wrong',JSON.stringify(WRONG))}catch(e){}}
-let qz=null,qset=[],qi=0,qscore=0,qwrong=[],qcount=10,qf="전체",qmode="",pSeen=new Set();
+let qz=null,qset=[],qi=0,qscore=0,qwrong=[],qcount=10,qf="전체",qmode="",qcs=0,qr=0,pSeen=new Set();
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const rich=s=>esc(s==null?"":s).replace(/&lt;(\/?)u&gt;/g,"<$1u>");
 const norm=s=>String(s).toLowerCase().replace(/[\s,.·/()\[\]~'"‘’“”「」『』-]/g,"");
@@ -754,7 +754,7 @@ function openQuiz(){
 }
 function openSolve(t){
   show("quizv");qzLoading();
-  loadJ(`qz/${t.id}.json`).then(d=>{qz={key:t.id,title:`${t.title} 풀기`,meta:`${me.school} ${t.type}`,random:false,back:t.id,ask:t.title,items:fromText(d)};qf="전체";quizStart()})
+  loadJ(`qz/${t.id}.json`).then(d=>{qz={key:t.id,title:`${t.title} 풀기`,meta:`${me.school} ${t.type}`,random:false,back:t.id,ask:t.title,items:fromText(d)};qf="전체";qr=0;quizStart()})
     .catch(()=>{$("#qzBody").innerHTML='<div class="empty">이 시험은 아직 문제가 올라오지 않았어요. 정답·유형은 시험 목록에서 볼 수 있어요.</div>'});
 }
 function qpool(){return qz.items.filter(i=>qf==="전체"||i.f===qf)}
@@ -763,13 +763,17 @@ function quizStart(){
   if(!fs.includes(qf))qf="전체";
   const P=qpool(),w=P.filter(i=>W.has(i.n)).length,pg=getProg();
   const fbar=fs.length>1?`<h3>어떤 문제를 풀까요?</h3><div class="fbar" id="qzF">${["전체",...fs].map(f=>`<button aria-pressed="${f===qf}" data-f="${f}">${f==="전체"?`전체 ${N}`:`${f} ${qz.items.filter(i=>i.f===f).length}`}</button>`).join("")}</div>`:"";
+  const segs=qsegs(P);
+  const sbar=!qz.random&&P.length>12?`<h3>나눠 풀기</h3><div class="fbar" id="qzC">${[0,10,20].filter(k=>k<P.length).map(k=>`<button aria-pressed="${k===qcs}" data-c="${k}">${k?`${k}문제씩`:`한 번에 ${P.length}문제`}</button>`).join("")}</div>${segs.length>1?`<h3>어디를 풀까요?</h3><div class="fbar" id="qzR">${segs.map((g,i)=>`<button aria-pressed="${i===qr}" data-r="${i}">${g.label}</button>`).join("")}</div>`:""}`:"";
   const nbar=qz.random?`<h3>몇 문제 풀까요?</h3><div class="fbar" id="qzN">${[...new Set([5,10,P.length])].filter(k=>k<=P.length).map(k=>`<button aria-pressed="${k===Math.min(qcount,P.length)}" data-k="${k}">${k===P.length?`전체 ${k}`:k}문제</button>`).join("")}</div>`:"";
   $("#qzBody").innerHTML=`<h2>${esc(qz.title)}</h2><div class="meta">${esc(qz.meta)} · ${N}문항</div>
-  <div class="qz-start">${fbar}${nbar}
+  <div class="qz-start">${fbar}${sbar}${nbar}
   ${pg?`<div class="qz-resume"><b>풀던 문제가 있어요</b><span>${pg.list.length}문제 중 ${pg.qi}문제 풀었어요 · ${fmtD(pg.at)}</span><button class="pill" id="qzResume">이어 풀기 (${pg.qi+1}번째부터)</button></div>`:""}
   <div class="row2"><button class="${pg?"ghost":"pill"}" id="qzGo">${qz.random?"랜덤으로 시작":"처음부터 풀기"}</button>${qz.random?"":`<button class="ghost" id="qzMix">섞어서 풀기</button>`}${w?`<button class="ghost" id="qzRetry">틀린 문제만 (${w})</button>`:""}</div>
   <p class="note" style="margin-top:18px;color:var(--gray);font-size:13px">틀린 문제는 이 기기에 모아 두었다가 다시 풀 수 있어요.${qz.random?" 문항 순서는 매번 섞여요.":""}</p></div>`;
 }
+function qsegs(P){if(qz.random||!qcs||qcs>=P.length)return [{label:"전체",list:P}];const o=[];for(let s=0;s<P.length;s+=qcs){const l=P.slice(s,s+qcs);o.push({label:`${l[0].n}~${l[l.length-1].n}번`,list:l})}if(qr>=o.length)qr=0;return o}
+function qsel(){const g=qsegs(qpool());return g[Math.min(qr,g.length-1)]}
 function progAll(){try{return JSON.parse(localStorage.getItem("chaoreum-prog")||"{}")||{}}catch(e){return {}}}
 function getProg(){if(!me)return null;const g=(progAll()[me.sid]||{})[qz.key];if(!g||!g.list.every(n=>qz.items.some(i=>i.n===n)))return null;return g.qi>0&&g.qi<g.list.length?g:null}
 function setProg(v){if(!me)return;const A=progAll(),S=A[me.sid]=A[me.sid]||{};if(v)S[qz.key]=v;else delete S[qz.key];try{localStorage.setItem("chaoreum-prog",JSON.stringify(A))}catch(e){}}
@@ -1075,14 +1079,16 @@ $("#cSeen").addEventListener("click",()=>{const c=clist[ci],k='c:'+c.id;if(SEEN[
 function seenLabel(){const c=clist[ci];$("#cSeen").textContent=SEEN['c:'+c.id]?"다 봤어요 ✓ (취소하려면 누르기)":"이 개념 다 봤어요"}
 
 $("#qzBody").addEventListener("click",e=>{
-  const f=e.target.closest("#qzF button");if(f){qf=f.dataset.f;return quizStart()}
+  const f=e.target.closest("#qzF button");if(f){qf=f.dataset.f;qr=0;return quizStart()}
+  const cb=e.target.closest("#qzC button");if(cb){qcs=+cb.dataset.c;qr=0;return quizStart()}
+  const rb=e.target.closest("#qzR button");if(rb){qr=+rb.dataset.r;for(const b of document.querySelectorAll("#qzR button"))b.setAttribute("aria-pressed",String(b===rb));return}
   const n=e.target.closest("#qzN button");if(n){qcount=+n.dataset.k;for(const b of document.querySelectorAll("#qzN button"))b.setAttribute("aria-pressed",String(b===n));return}
   const rnd=()=>{const P=qpool();return shuffle(P).slice(0,Math.min(qcount,P.length))};
   if(e.target.closest("#qzRec"))return openRec();
   if(e.target.closest("#qzResume"))return quizResume();
-  const fl=qf==="전체"?"":` · ${qf}만`;
-  if(e.target.closest("#qzGo")){qmode=(qz.random?"랜덤":"처음부터")+fl;return quizRun(qz.random?rnd():qpool())}
-  if(e.target.closest("#qzMix")){qmode="섞어서"+fl;return quizRun(shuffle(qpool()))}
+  const sg=qz.random?null:qsel(),fl=(qf==="전체"?"":` · ${qf}만`)+(sg&&sg.label!=="전체"?` · ${sg.label}`:"");
+  if(e.target.closest("#qzGo")){qmode=(qz.random?"랜덤":"처음부터")+fl;return quizRun(qz.random?rnd():sg.list)}
+  if(e.target.closest("#qzMix")){qmode="섞어서"+fl;return quizRun(shuffle(sg.list))}
   if(e.target.closest("#qzAgain")){qmode="랜덤"+fl;return qz.random?quizRun(rnd()):quizStart()}
   if(e.target.closest("#qzRetry")){qmode="틀린 문제만"+fl;const W=new Set(WRONG[qz.key]||[]);return quizRun(shuffle(qpool().filter(it=>W.has(it.n))))}
   const c=e.target.closest(".qz-opt,.qz-ch button,.qz-ox button");if(c&&!c.disabled)return quizPick(c.dataset.k);
