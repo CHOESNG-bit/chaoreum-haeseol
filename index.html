@@ -507,7 +507,7 @@ const CONCEPTS=[
 ];
 const COVER={"철산중":"cheolsan","광명중":"gwangmyeong","소하중":"soha","하안중":"haan"};
 
-const EXAMS={/* 학교별 기말고사 날짜를 "YYYY-MM-DD"로 넣으면 D-day가 떠요. 예: "철산중":"2026-12-10" */};
+const EXAMS={"광명중":"2026-12-08","철산중":"2026-12-15","하안중":"2026-12-15","소하중":"2026-12-17"};
 const SEEN=(()=>{try{return JSON.parse(localStorage.getItem('chaoreum-seen')||'{}')||{}}catch(e){return {}}})();
 function saveSeen(){try{localStorage.setItem('chaoreum-seen',JSON.stringify(SEEN))}catch(e){}}
 const BOOKS={};
