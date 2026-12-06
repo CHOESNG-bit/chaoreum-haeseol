@@ -282,6 +282,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .fcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(24px,3vw,40px);align-items:start}
 .wtop{background:var(--fog);border-radius:28px;padding:28px 24px;position:sticky;top:76px}
 .wtop h3{font-size:21px;line-height:1.2;margin:0 0 6px}
+.wtabs{display:flex;gap:6px;margin:10px 0 8px}.wtabs button{border:0;border-radius:9999px;background:var(--smoke);padding:6px 14px;font-size:14px;cursor:pointer;min-height:32px;color:inherit}.wtabs button[aria-pressed=true]{background:var(--ink);color:var(--onink)}.wtabs button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .wtop .wsub,.wtop .wempty{margin:0;font-size:14px;color:var(--gray);line-height:1.5}
 .wtop ol{list-style:none;margin:18px 0 0;padding:0}
 .wtop li+li{border-top:1px solid var(--ash)}
@@ -455,7 +456,7 @@ for(const [cls,list] of Object.entries(ROSTER)){
    구간: [영역, 형식, 유형, 정답]  OX·객관식은 글자 하나씩, 빈칸은 배열('|'는 인정 답), 서술형은 문항 수 */
 const RAW=[
  {id:"cs-fin",school:"철산중",type:"파이널 테스트",title:"파이널 테스트 1차",sub:"「동백꽃」·「홍길동전」·문법·추론하며 읽기",seg:[
-  ["문학", "객관식", "「동백꽃」", "43525"],["문학", "객관식", "「홍길동전」", "13442"],["문법", "객관식", "형태소", "5"],["문법", "객관식", "단어의 짜임", "13144"],["문법", "객관식", "어휘의 양상", "5"],["문법", "객관식", "새말", "23"],["독서", "객관식", "「달콤한 광고의 꼼수」", "3215"],["독서", "객관식", "정약용의 편지", "1"],["독서", "객관식", "추론하며 읽기", "2"],["문학", "서술형", "서술형", 1],["문법", "서술형", "서술형", 1],["독서", "서술형", "서술형", 1]]},
+  ["문학","객관식","「동백꽃」","43251"],["문학","객관식","「홍길동전」","14"],["문학","객관식","「동백꽃」·「홍길동전」","2"],["문학","객관식","「동백꽃」","2"],["문법","객관식","형태소","53"],["문법","객관식","단어의 짜임","34"],["문법","객관식","새말","14"],["문법","객관식","어휘의 양상","25"],["독서","객관식","「달콤한 광고의 꼼수」","532145"],["독서","객관식","추론하며 읽기","31"],["문학","서술형","서술형",1],["문법","서술형","서술형",1]]},
  {id:"cs-fin2",school:"철산중",type:"파이널 테스트",title:"파이널 테스트 2차",sub:"「동백꽃」·「홍길동전」·문법·추론하며 읽기",seg:[
   ["문학","객관식","「동백꽃」","15213452"],["문학","객관식","「홍길동전」","2451"],["문법","객관식","단어의 짜임","3"],["문법","객관식","형태소","5"],["문법","객관식","단어의 짜임","243"],["문법","객관식","새말","12"],["문법","객관식","단어의 짜임","3"],["독서","객관식","「달콤한 광고의 꼼수」","45413"],["문법","서술형","서술형",1],["문학","서술형","서술형",1]]},
  {id:"cs-g1",school:"철산중",type:"5주완성 문법숙제",title:"1주 기본 다지기",sub:"단어의 짜임과 새말·어휘의 양상과 쓰임",seg:[
@@ -806,13 +807,19 @@ function search(v){
 }
 let fa="전체";
 /* 오답률: 학원 채점 시스템 학생별 성적표의 문항별 오답률(%) */
-const MISS={"광명중":{t:"gm-fin",d:"12월 5일 시험",r:[[8,66.7],[14,40.0],[7,33.3],[11,33.3],[12,33.3],[15,33.3]]}};
+const MISS={
+ "광명중":[{t:"gm-fin",d:"12월 5~6일, 22명",r:[[8,54.5],[15,40.9],[12,36.4],[7,31.8],[11,31.8]]}],
+ "철산중":[{t:"cs-fin",d:"11월 28~29일, 54명",r:[[18,81.5],[21,35.2],[2,29.6],[9,22.2],[12,22.2]]},{t:"cs-fin2",d:"12월 5~6일, 54명",r:[[13,94.4],[10,53.7],[22,33.3],[17,31.5],[24,25.9]]}]};
+let missI=0;
 function renderWrong(){
-  const w=MISS[fa],el=$("#wrongTop");
-  if(!w){el.innerHTML=`<h3>오답률 TOP 5</h3><p class="wempty">${fa==="전체"?"학교를 고르면 그 학교 파이널 테스트에서 많이 틀린 문항이 보여요.":"채점 결과가 나오면 많이 틀린 문항을 여기에 올려요."}</p>`;return}
-  const t=TESTS.find(x=>x.id===w.t);let rank=0,prev=null;
-  el.innerHTML=`<h3>오답률 TOP 5</h3><p class="wsub">${esc(t.title)}, ${esc(w.d)} 기준</p><ol>${w.r.map(([n,v],i)=>{if(v!==prev){rank=i+1;prev=v}const it=t.items[n-1];return `<li><button class="wi" data-t="${t.id}" data-n="${n-1}" data-s="${esc(fa)}"><span class="wr">${rank}</span><span class="wq"><b>${n}번</b><small>${esc(it.type)}</small></span><span class="wp">${v.toFixed(1)}%</span></button></li>`}).join("")}</ol>`;
-}const UNITS=["소설의 구성과 갈등","소설의 인물과 시점","반어·역설·풍자","품사","형태소와 단어의 짜임","새말과 어휘의 양상","음운과 한글","추론하며 읽기","점검·조정하며 읽기","토의와 주장하는 글","기사문 쓰기"];
+  const L=MISS[fa],el=$("#wrongTop");
+  if(!L){el.innerHTML=`<h3>오답률 TOP 5</h3><p class="wempty">${fa==="전체"?"학교를 고르면 그 학교 파이널 테스트에서 많이 틀린 문항이 보여요.":"채점 결과가 나오면 많이 틀린 문항을 여기에 올려요."}</p>`;return}
+  if(missI>=L.length)missI=L.length-1;
+  const w=L[missI],t=TESTS.find(x=>x.id===w.t);let rank=0,prev=null;
+  const tabs=L.length>1?`<div class="wtabs">${L.map((x,i)=>`<button aria-pressed="${i===missI}" data-m="${i}">${esc(TESTS.find(y=>y.id===x.t).title.replace("파이널 테스트 ",""))}</button>`).join("")}</div>`:"";
+  el.innerHTML=`<h3>오답률 TOP 5</h3>${tabs}<p class="wsub">${esc(t.title)}, ${esc(w.d)} 기준</p><ol>${w.r.map(([n,v],i)=>{if(v!==prev){rank=i+1;prev=v}const it=t.items[n-1];return `<li><button class="wi" data-t="${t.id}" data-n="${n-1}" data-s="${esc(fa)}"><span class="wr">${rank}</span><span class="wq"><b>${n}번</b><small>${esc(it.type)}</small></span><span class="wp">${v.toFixed(1)}%</span></button></li>`}).join("")}</ol>`;
+}
+const UNITS=["소설의 구성과 갈등","소설의 인물과 시점","반어·역설·풍자","품사","형태소와 단어의 짜임","새말과 어휘의 양상","음운과 한글","추론하며 읽기","점검·조정하며 읽기","토의와 주장하는 글","기사문 쓰기"];
 function renderFaq(){
   $("#fbar").innerHTML=["전체",...Object.keys(SCODE)].map(x=>`<button aria-pressed="${x===fa}" data-f="${x}">${x==="전체"?"전체 학교":x}</button>`).join("");
   const fl=FAQ.filter(f=>fa==="전체"||f.s.includes(SCODE[fa]));
@@ -820,8 +827,8 @@ function renderFaq(){
   renderWrong();
 }
 renderFaq();reveal();
-$("#fbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b){fa=b.dataset.f;renderFaq()}});
-$("#wrongTop").addEventListener("click",e=>{const b=e.target.closest(".wi");if(!b)return;if(me&&me.school===b.dataset.s)return open(b.dataset.t,+b.dataset.n);if(!me){scrollTo({top:0,behavior:"smooth"});pick(b.dataset.s)}});
+$("#fbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b){fa=b.dataset.f;missI=0;renderFaq()}});
+$("#wrongTop").addEventListener("click",e=>{const m=e.target.closest("[data-m]");if(m){missI=+m.dataset.m;return renderWrong()}const b=e.target.closest(".wi");if(!b)return;if(me&&me.school===b.dataset.s)return open(b.dataset.t,+b.dataset.n);if(!me){scrollTo({top:0,behavior:"smooth"});pick(b.dataset.s)}});
 let ci=0,clist=[];
 function related(it){const l=me?myC():CONCEPTS;return l.find(c=>c.k.some(k=>it.type.includes(k)))}
 function openC(id){
