@@ -71,14 +71,15 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 <style>
 .nav{position:sticky;top:0;z-index:5;background:var(--navbg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:24px;height:44px;font-size:12px;letter-spacing:-.01em}
-.nav .links{display:flex;gap:clamp(20px,4vw,44px);margin:0 auto}
+.nav .links{display:flex;gap:clamp(18px,2.6vw,32px);margin-left:auto}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .logo img{height:28px;width:auto}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img,:root:not([data-theme=light]) footer img{background:#fff;border-radius:6px;padding:2px 6px;box-sizing:content-box}:root:not([data-theme=light]) .hero .mark{background:#fff;border-radius:22px;padding:14px 18px;box-sizing:content-box}}
 :root[data-theme=dark] .logo img,:root[data-theme=dark] footer img{background:#fff;border-radius:6px;padding:2px 6px;box-sizing:content-box}:root[data-theme=dark] .hero .mark{background:#fff;border-radius:22px;padding:14px 18px;box-sizing:content-box}
 .logo span{font-size:13px;color:var(--gray);padding-left:10px;border-left:1px solid var(--ash)}
 .nav a.l{color:var(--char);text-decoration:none;opacity:.88;transition:opacity .2s}.nav a.l:hover{color:var(--ink);opacity:1}
-.who{display:flex;gap:14px;align-items:center;color:var(--char);margin-left:auto}.who button{background:none;border:0;color:var(--link);cursor:pointer;font-size:12px;padding:12px 0}
+.who{display:flex;gap:14px;align-items:center;color:var(--char);padding-left:clamp(14px,2vw,24px);border-left:1px solid var(--ash);height:16px}
+.sumlink{display:inline-flex;align-items:center;gap:8px;margin-top:22px;text-decoration:none}.who button{background:none;border:0;color:var(--link);cursor:pointer;font-size:12px;padding:12px 0}
 @media(max-width:600px){.who span,.logo span{display:none}.logo img{height:24px}.nav .links{gap:16px}.nav a.l.wide{display:none}}
 </style>
 <nav class="nav"><div class="wrap">
@@ -193,6 +194,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
     </div>
     <div class="results" id="results"></div>
     <div class="stat" id="stat"></div>
+    <a class="ghost sumlink hide" id="sumLink" href="#" target="_blank" rel="noopener">핵심 총정리 정답 PDF 열기 ↗</a>
     <div class="sample">문항별 해설은 차례로 올라와요. 지금은 정답과 출제 유형을 먼저 볼 수 있어요.</div>
   </div></div>
 
@@ -592,6 +594,7 @@ const CONCEPTS=[
   q:[["ㄱ은 혀뿌리가 목구멍을 막는 모양을 본떴다.","O","어금닛소리의 기본자예요."],["ㄹ은 가획의 원리로 만든 글자다.","X","가획을 따르지 않은 이체자예요."],["ㅑ는 재출자다.","O","기본자를 두 번 합쳐 만들었어요."]]}
 ];
 const COVER={"철산중":"cheolsan","광명중":"gwangmyeong","소하중":"soha","하안중":"haan"};
+const SUMMARY={"철산중":"summary-cheolsan.pdf","광명중":"summary-gwangmyeong.pdf","소하중":"summary-soha.pdf"};
 
 const EXAMS={"광명중":"2026-12-08","철산중":"2026-12-15","하안중":"2026-12-15","소하중":"2026-12-17"};
 const SEEN=(()=>{try{return JSON.parse(localStorage.getItem('chaoreum-seen')||'{}')||{}}catch(e){return {}}})();
@@ -731,7 +734,8 @@ function enter(sid){
   unpick();
   me={sid,...s};store.set(sid);$("#msg").textContent="";
   $("#whoTxt").textContent=s.name;$("#who").classList.remove("hide");
-  $("#clsTitle").textContent=s.name+" 해설";$("#myCover").src=`cover-${COVER[s.school]}.jpg`;$("#myCover").alt=`${s.school} 기말 대비 교재 표지`;$("#q").value="";$("#results").innerHTML="";
+  $("#clsTitle").textContent=s.name+" 해설";$("#myCover").src=`cover-${COVER[s.school]}.jpg`;$("#myCover").alt=`${s.school} 기말 대비 교재 표지`;
+  {const sl=$("#sumLink"),f=SUMMARY[s.school];sl.classList.toggle("hide",!f);if(f)sl.href=f}$("#q").value="";$("#results").innerHTML="";
   renderGroups();renderDday();renderStat();show("main");
 }
 function mine(){return TESTS.filter(t=>t.school===me.school)}
