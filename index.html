@@ -711,10 +711,8 @@ function fromText(d){return d.items.map(it=>({...it,a:String(it.a),pk:it.p||null
 const qzLoading=()=>{$("#qzBody").innerHTML='<div class="empty">불러오는 중이에요…</div>'};
 function openQuiz(){
   const slug=GICHUL[me.school];show("quizv");qzLoading();
-  const base={key:slug,title:"작년 기출 랜덤 풀기",random:true,back:null,ask:"작년 기출"};
-  loadJ(`qz/${GCID[slug]}.json`).then(d=>({...base,meta:`${me.school} 2025년 2학기 기말고사`,items:fromText(d)}))
-    .catch(()=>loadJ(`gichul-${slug}.json`).then(d=>({...base,meta:`${me.school} ${d.title}`,items:d.items.map(it=>({n:it.n,f:"객관식",a:String(it.a),x:it.x,imgQ:it.q,pk:it.p||null,P:it.p?{img:it.p}:null}))})))
-    .then(q=>{qz=q;qf="전체";quizStart()}).catch(()=>{$("#qzBody").innerHTML='<div class="empty">기출을 불러오지 못했어요. 잠시 뒤 다시 열어 줘요.</div>'});
+  const base={key:slug,title:"기출 유사문제 풀기",random:true,back:null,ask:"기출 유사문제"};
+  loadJ(`qz/${GCID[slug]}.json`).then(d=>({...base,meta:`${me.school} 기출 유사문제`,items:fromText(d)}))    .then(q=>{qz=q;qf="전체";quizStart()}).catch(()=>{$("#qzBody").innerHTML='<div class="empty">문제를 불러오지 못했어요. 잠시 뒤 다시 열어 줘요.</div>'});
 }
 function openSolve(t){
   show("quizv");qzLoading();
@@ -848,7 +846,7 @@ function renderGroups(){
     ts.filter(t=>t.type===ty).map((t,i)=>`<button style="--d:${i*.08}s" class="rv t${t.open?"":" lock"}" data-t="${esc(t.id)}" ${t.open?"":"aria-disabled=true"}><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${t.items.length}문항</span>${t.open?(t.type==="파이널 테스트"||t.type==="5주완성 문법숙제"?`<i class="tl2"><span>정답·유형 ›</span><span class="tsolve" data-solve="${esc(t.id)}">문제 풀기 ›</span></i>`:"<i>정답·유형 보기 ›</i>"):"<em class=badge>곧 공개</em>"}</button>`).join("")
   }</div></div>`).join(""):`<div class="empty">아직 올라온 시험이 없어요.</div>`;
   $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">개념 공부</h3><div class="cpts">${cs.map((c,i)=>`<button style="--d:${Math.min(i,8)*.05}s" class="rv cp" data-c="${c.id}"><small>${esc(c.area)}</small><b>${esc(c.title)}</b>${SEEN["c:"+c.id]?"<em class=ck>✓ 봤어요</em>":""}</button>`).join("")}</div></div>`);
-  $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">우리 학교 교재</h3><button class="mybook rv" id="openBook"><img src="cover-${COVER[me.school]}.jpg" alt="" width="640" height="905"><span class="mbt"><b>${esc(me.school)} 기말 대비 교재</b><span class="sub">단원별 소단원·대단원 평가, 실전·고난도 문제 정답과 해설</span><i>정답·해설 보기 ›</i></span></button>${GICHUL[me.school]?`<button class="mybook rv" id="openQuiz" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><span class="mbt"><b>작년 기출 랜덤 풀기</b><span class="sub">2025년 2학기 기말고사 문항을 섞어서 풀고 바로 채점해요. 틀린 문제는 모아서 다시 풀 수 있어요.</span><i>문제 풀기 ›</i></span></button>`:""}</div>`);
+  $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">우리 학교 교재</h3><button class="mybook rv" id="openBook"><img src="cover-${COVER[me.school]}.jpg" alt="" width="640" height="905"><span class="mbt"><b>${esc(me.school)} 기말 대비 교재</b><span class="sub">단원별 소단원·대단원 평가, 실전·고난도 문제 정답과 해설</span><i>정답·해설 보기 ›</i></span></button>${GICHUL[me.school]?`<button class="mybook rv" id="openQuiz" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><span class="mbt"><b>기출 유사문제 풀기</b><span class="sub">기출 유형과 비슷한 문제를 섞어서 풀고 바로 채점해요. 틀린 문제는 모아서 다시 풀 수 있어요.</span><i>문제 풀기 ›</i></span></button>`:""}</div>`);
 }
 function open(id,n=0){
   cur=TESTS.find(t=>t.id===id);if(!cur||!cur.open)return;idx=n;
