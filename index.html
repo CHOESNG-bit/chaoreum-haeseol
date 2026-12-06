@@ -394,6 +394,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .qz-bl{display:flex;gap:8px;margin:18px 0}
 .qz-bl input{flex:1;min-width:0;height:52px;border-radius:14px;border:1px solid var(--ash);background:var(--white);color:var(--ink);padding:0 16px;font:inherit;font-size:17px}
 .qz-opt:focus-visible,.qz-ox button:focus-visible,.qz-bl input:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.qz-resume{background:var(--fog);border-radius:22px;padding:18px 22px;margin:0 0 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.qz-resume b{font-size:17px}.qz-resume span{color:var(--gray);font-size:14px;flex:1 1 200px}
 .qz-wr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 22px}.qz-wr span{background:var(--white);border-radius:9999px;padding:4px 12px;font-size:14px}
 </style>
 <style>
@@ -760,17 +761,23 @@ function qpool(){return qz.items.filter(i=>qf==="전체"||i.f===qf)}
 function quizStart(){
   const fs=[...new Set(qz.items.map(i=>i.f))],W=new Set(WRONG[qz.key]||[]),N=qz.items.length;
   if(!fs.includes(qf))qf="전체";
-  const P=qpool(),w=P.filter(i=>W.has(i.n)).length;
+  const P=qpool(),w=P.filter(i=>W.has(i.n)).length,pg=getProg();
   const fbar=fs.length>1?`<h3>어떤 문제를 풀까요?</h3><div class="fbar" id="qzF">${["전체",...fs].map(f=>`<button aria-pressed="${f===qf}" data-f="${f}">${f==="전체"?`전체 ${N}`:`${f} ${qz.items.filter(i=>i.f===f).length}`}</button>`).join("")}</div>`:"";
   const nbar=qz.random?`<h3>몇 문제 풀까요?</h3><div class="fbar" id="qzN">${[...new Set([5,10,P.length])].filter(k=>k<=P.length).map(k=>`<button aria-pressed="${k===Math.min(qcount,P.length)}" data-k="${k}">${k===P.length?`전체 ${k}`:k}문제</button>`).join("")}</div>`:"";
   $("#qzBody").innerHTML=`<h2>${esc(qz.title)}</h2><div class="meta">${esc(qz.meta)} · ${N}문항</div>
   <div class="qz-start">${fbar}${nbar}
-  <div class="row2"><button class="pill" id="qzGo">${qz.random?"랜덤으로 시작":"처음부터 풀기"}</button>${qz.random?"":`<button class="ghost" id="qzMix">섞어서 풀기</button>`}${w?`<button class="ghost" id="qzRetry">틀린 문제만 (${w})</button>`:""}</div>
+  ${pg?`<div class="qz-resume"><b>풀던 문제가 있어요</b><span>${pg.list.length}문제 중 ${pg.qi}문제 풀었어요 · ${fmtD(pg.at)}</span><button class="pill" id="qzResume">이어 풀기 (${pg.qi+1}번째부터)</button></div>`:""}
+  <div class="row2"><button class="${pg?"ghost":"pill"}" id="qzGo">${qz.random?"랜덤으로 시작":"처음부터 풀기"}</button>${qz.random?"":`<button class="ghost" id="qzMix">섞어서 풀기</button>`}${w?`<button class="ghost" id="qzRetry">틀린 문제만 (${w})</button>`:""}</div>
   <p class="note" style="margin-top:18px;color:var(--gray);font-size:13px">틀린 문제는 이 기기에 모아 두었다가 다시 풀 수 있어요.${qz.random?" 문항 순서는 매번 섞여요.":""}</p></div>`;
 }
+function progAll(){try{return JSON.parse(localStorage.getItem("chaoreum-prog")||"{}")||{}}catch(e){return {}}}
+function getProg(){if(!me)return null;const g=(progAll()[me.sid]||{})[qz.key];if(!g||!g.list.every(n=>qz.items.some(i=>i.n===n)))return null;return g.qi>0&&g.qi<g.list.length?g:null}
+function setProg(v){if(!me)return;const A=progAll(),S=A[me.sid]=A[me.sid]||{};if(v)S[qz.key]=v;else delete S[qz.key];try{localStorage.setItem("chaoreum-prog",JSON.stringify(A))}catch(e){}}
+function quizResume(){const g=getProg();if(!g)return quizStart();qset=g.list.map(n=>qz.items.find(i=>i.n===n));qi=g.qi;qscore=g.s;qwrong=g.w.slice();qmode=g.mode||"";pSeen=new Set();quizQ()}
 function quizRun(list){if(!list.length)return;qset=list;qi=0;qscore=0;qwrong=[];pSeen=new Set();quizQ()}
 function quizQ(){
   const it=qset[qi],T=qset.length;
+  setProg(qi>0?{list:qset.map(i=>i.n),qi,s:qscore,w:qwrong,mode:qmode,at:Date.now()}:null);
   let psg="";
   if(it.P){const seen=pSeen.has(it.pk),P=it.P;psg=`<details class="qz-pd"${seen?"":" open"}><summary>${seen?"앞에서 본 지문 다시 보기":"지문 접기 / 펼치기"}</summary>${P.img?`<img class="qz-img" src="${esc(P.img)}" alt="${it.n}번 문항 지문" loading="lazy">`:`<div class="qz-psg">${rich(P)}</div>`}</details>`}
   const stem=it.imgQ?`<img class="qz-img" src="${esc(it.imgQ)}" alt="${it.n}번 문항">`
@@ -810,6 +817,7 @@ function qmark(it,ok){
   WRONG[qz.key]=[...W].sort((a,b)=>a-b);saveWrong();
 }
 function quizEnd(){
+  setProg(null);
   const T=qset.length,W=new Set(WRONG[qz.key]||[]),w=qpool().filter(i=>W.has(i.n)).length;
   $("#qzBody").innerHTML=`<h2>다 풀었어요</h2><div class="meta">${esc(qz.meta)} · ${esc(qz.title.replace(/ 풀기$/,""))}</div><div class="qz-end"><div class="big">${qscore} / ${T}</div><p>${qscore===T?"전부 맞혔어요.":"틀린 문제는 오답 목록에 모아 뒀어요."}</p>
   ${qwrong.length?`<div class="qz-wr">${qwrong.map(n=>`<span>${n}번</span>`).join("")}</div>`:""}
@@ -1071,6 +1079,7 @@ $("#qzBody").addEventListener("click",e=>{
   const n=e.target.closest("#qzN button");if(n){qcount=+n.dataset.k;for(const b of document.querySelectorAll("#qzN button"))b.setAttribute("aria-pressed",String(b===n));return}
   const rnd=()=>{const P=qpool();return shuffle(P).slice(0,Math.min(qcount,P.length))};
   if(e.target.closest("#qzRec"))return openRec();
+  if(e.target.closest("#qzResume"))return quizResume();
   const fl=qf==="전체"?"":` · ${qf}만`;
   if(e.target.closest("#qzGo")){qmode=(qz.random?"랜덤":"처음부터")+fl;return quizRun(qz.random?rnd():qpool())}
   if(e.target.closest("#qzMix")){qmode="섞어서"+fl;return quizRun(shuffle(qpool()))}
