@@ -16,19 +16,22 @@
 :root{color-scheme:light;
 --white:#fff;--fog:#f3f6f6;--paper:#fafafc;--smoke:#e8e8ed;--ash:#dedfe2;
 --gray:#6e6e73;--char:#444545;--ink:#1d1d1f;--blue:#0071e3;--link:#0066cc;--ember:#b64400;
+--page:#fff;--onink:#fff;--navbg:rgba(255,255,255,.8);--line:#d2d2d7;--sel:#cfe3fb;
 --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Pretendard","Apple SD Gothic Neo",sans-serif;
 --fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Pretendard","Apple SD Gothic Neo",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#000;--white:#1c1c1e;--fog:#111;--paper:#161617;--smoke:#2c2c2e;--ash:#3a3a3c;--gray:#98989d;--char:#c7c7cc;--ink:#f5f5f7;--link:#2997ff;--ember:#ff9f45;--onink:#000;--navbg:rgba(22,22,23,.8);--line:#3a3a3c;--sel:#0b3a6e}}
+:root[data-theme=dark]{color-scheme:dark;--page:#000;--white:#1c1c1e;--fog:#111;--paper:#161617;--smoke:#2c2c2e;--ash:#3a3a3c;--gray:#98989d;--char:#c7c7cc;--ink:#f5f5f7;--link:#2997ff;--ember:#ff9f45;--onink:#000;--navbg:rgba(22,22,23,.8);--line:#3a3a3c;--sel:#0b3a6e}
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:clip}
-body{margin:0;background:var(--white);color:var(--ink);font:17px/1.47 var(--f);letter-spacing:-.022em;word-break:keep-all;-webkit-font-smoothing:antialiased}
-::selection{background:#cfe3fb}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.47 var(--f);letter-spacing:-.022em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+::selection{background:var(--sel)}
 h1,h2,h3{margin:0;font-family:var(--fd);font-weight:600;text-wrap:balance}
 img{display:block;max-width:100%;height:auto}
 button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:12px}
 .wrap{max-width:1024px;margin:0 auto;padding:0 max(4vw,20px)}
 .hide{display:none!important}
-.pill{border:0;border-radius:980px;background:var(--blue);color:var(--white);padding:12px 22px;font-size:17px;cursor:pointer;min-height:44px;transition:background-color .2s}
+.pill{border:0;border-radius:980px;background:var(--blue);color:#fff;padding:12px 22px;font-size:17px;cursor:pointer;min-height:44px;transition:background-color .2s}
 .pill:hover{background:#0077ed}
 .tl{background:none;border:0;padding:0;color:var(--link);cursor:pointer;font-size:17px;text-decoration:none;min-height:44px}
 .tl:hover{text-decoration:underline}
@@ -51,10 +54,12 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.nav{position:sticky;top:0;z-index:5;background:var(--navbg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:24px;height:48px;font-size:12px;letter-spacing:-.01em}
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink)}
 .logo img{height:28px;width:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img,:root:not([data-theme=light]) footer img{background:#fff;border-radius:6px;padding:2px 6px;box-sizing:content-box}:root:not([data-theme=light]) .hero .mark{background:#fff;border-radius:22px;padding:14px 18px;box-sizing:content-box}}
+:root[data-theme=dark] .logo img,:root[data-theme=dark] footer img{background:#fff;border-radius:6px;padding:2px 6px;box-sizing:content-box}:root[data-theme=dark] .hero .mark{background:#fff;border-radius:22px;padding:14px 18px;box-sizing:content-box}
 .logo span{font-size:13px;color:var(--gray);padding-left:10px;border-left:1px solid var(--ash)}
 .nav a.l{color:var(--char);text-decoration:none}.nav a.l:hover{color:var(--ink)}
 .who{display:flex;gap:14px;align-items:center;color:var(--char)}
@@ -103,7 +108,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .book:hover img{translate:0 -6px}
 .book figcaption{font-size:14px;color:var(--char)}
 @media(max-width:700px){.books{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}}
-.cover-hero{width:clamp(130px,16vw,170px);margin:0 auto 28px;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 44px -14px rgba(0,0,0,.3)}
+.cover-hero{cursor:pointer;width:clamp(130px,16vw,170px);margin:0 auto 28px;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 44px -14px rgba(0,0,0,.3)}
 </style>
 <section class="shelf"><div class="wrap">
   <h2 class="rv">학교마다, 우리 학교 시험에 맞춰.</h2>
@@ -136,6 +141,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 <section id="main" class="hide">
   <div class="top"><div class="wrap">
     <img class="cover-hero" id="myCover" alt="" width="640" height="905">
+    <div class="dday hide" id="dday"></div>
     <h2 id="clsTitle"></h2>
     <p>몇 주차 몇 번인지 검색하거나, 아래에서 시험을 골라요.</p>
     <div class="search">
@@ -143,6 +149,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
       <input id="q" placeholder="예: 3주차 5번" aria-label="해설 검색">
     </div>
     <div class="results" id="results"></div>
+    <div class="stat" id="stat"></div>
     <div class="sample">문항별 해설은 차례로 올라와요. 지금은 정답과 출제 유형을 먼저 볼 수 있어요.</div>
   </div></div>
 
@@ -171,7 +178,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .nums{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
 .nums button{width:44px;height:44px;border-radius:9999px;border:0;background:var(--smoke);color:var(--ink);cursor:pointer;font-size:15px;font-variant-numeric:tabular-nums;transition:background-color .2s}
 .nums button:hover{background:var(--ash)}
-.nums button[aria-current=true]{background:var(--ink);color:var(--white);font-weight:600}
+.nums button[aria-current=true]{background:var(--ink);color:var(--onink);font-weight:600}
 .card{background:var(--fog);border-radius:28px;padding:clamp(24px,5vw,40px);max-width:820px}
 .card .no{font-size:14px;font-weight:600;color:var(--gray)}.card .no b{color:var(--ink)}
 .card .stem{font-family:var(--fd);font-size:clamp(21px,2.6vw,28px);font-weight:600;margin:10px 0 26px;line-height:1.25}
@@ -188,7 +195,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .ask{display:flex;flex-wrap:wrap;gap:16px;align-items:center;border-top:1px solid var(--ash);padding-top:24px}
 .ask span{color:var(--gray);font-size:15px}
 .ghost{border:1px solid var(--ink);background:none;color:var(--ink);border-radius:32px;padding:8px 18px;cursor:pointer;min-height:44px;font-size:14px;transition:background-color .2s,color .2s}
-.ghost:hover{background:var(--ink);color:var(--white)}
+.ghost:hover{background:var(--ink);color:var(--onink)}
 .pager{display:flex;justify-content:space-between;max-width:820px;margin-top:20px}
 .pager button{background:none;border:0;color:var(--link);cursor:pointer;font-size:17px;min-height:44px}
 .pager button:hover:not(:disabled){text-decoration:underline}
@@ -219,12 +226,12 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .ox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ox button{width:56px;height:44px;border-radius:980px;border:1px solid var(--ink);background:var(--white);font-size:17px;font-weight:600;cursor:pointer;transition:background-color .2s,color .2s}
 .ox button:hover{background:var(--smoke)}
-.ox button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.ox button[aria-pressed=true]{background:var(--ink);color:var(--onink)}
 .ox output{font-size:15px;color:var(--char);flex:1 1 220px}.ox output b{color:var(--ink)}
 .rel{margin:0 0 24px}
 .fbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
 .fbar button{border:0;border-radius:9999px;background:var(--smoke);padding:8px 16px;font-size:14px;cursor:pointer;min-height:36px}
-.fbar button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.fbar button[aria-pressed=true]{background:var(--ink);color:var(--onink)}
 .faq .ar{display:inline-block;font-size:13px;color:var(--gray);font-weight:400;margin-right:8px}
 </style>
 <section id="study" class="hide"><div class="wrap study">
@@ -233,11 +240,56 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
   <div class="meta" id="cMeta"></div>
   <article class="sheetc" id="cBody"></article>
   <div class="quiz" id="cQuiz"></div>
+  <div class="seenbtn"><button class="ghost" id="cSeen">이 개념 다 봤어요</button></div>
   <div class="pager"><button id="cprev">‹ 이전 개념</button><button id="cnext">다음 개념 ›</button></div>
 </div></section>
 
 <style>
-.faq{background:var(--white);padding:clamp(72px,9vw,112px) 0;border-top:1px solid var(--smoke)}
+.bk-hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;margin:10px 0 28px}
+.bk-hd img{width:clamp(84px,12vw,120px);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 30px -12px rgba(0,0,0,.3)}
+.bk-hd h2{font-size:clamp(30px,4.6vw,48px);line-height:1.08;margin:0 0 8px;letter-spacing:-.005em}
+.bk-hd .meta{margin:0 0 12px}
+.bar{height:6px;border-radius:9999px;background:var(--smoke);overflow:hidden;max-width:360px}.bar i{display:block;height:100%;background:var(--ink);border-radius:inherit;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.bk-note{font-size:13px;color:var(--gray);margin:8px 0 0}
+.bsec{background:var(--fog);border-radius:22px;margin-bottom:12px;max-width:900px;overflow:hidden}
+.bsec>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;width:100%;padding:20px 24px;cursor:pointer}
+.bsec>button:focus-visible{outline:2px solid var(--blue);outline-offset:-4px;border-radius:22px}
+.bsec small{font-size:13px;color:var(--gray);grid-column:1}
+.bsec b{font-size:19px;font-weight:600;grid-column:1}
+.bsec .cnt{grid-column:2;grid-row:1/3;font-size:14px;color:var(--gray);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bsec .cnt.done{color:var(--ink);font-weight:600}
+.bsec .body{padding:0 16px 18px}
+.ans-row{display:grid;grid-template-columns:40px 76px minmax(0,1fr);gap:4px 12px;align-items:start;background:var(--white);border-radius:12px;padding:12px 14px;margin-top:8px}
+.ans-row .no{font-variant-numeric:tabular-nums;color:var(--gray);font-size:15px;padding-top:2px}
+.ans-row .a{font-weight:600;font-size:17px;word-break:keep-all}
+.ans-row .xb{all:unset;cursor:pointer;color:var(--link);font-size:15px;justify-self:end;padding:2px 0}
+.ans-row .xb:focus-visible{outline:2px solid var(--blue);border-radius:6px}
+.ans-row p{grid-column:2/4;margin:4px 0 2px;color:var(--char);font-size:15px;line-height:1.6;white-space:pre-line}
+.ans-row.seen .no{color:var(--ink)}.ans-row.seen .no::after{content:" ✓";font-size:12px}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin-top:8px}
+.voc div{background:var(--white);border-radius:12px;padding:10px 14px;font-size:15px}.voc span{color:var(--gray);margin-right:8px;font-variant-numeric:tabular-nums}
+.mybook{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--white);border:0;border-radius:28px;padding:24px 28px;text-align:left;cursor:pointer;width:100%;max-width:640px;transition:scale .3s}
+.mybook:hover{scale:1.01}
+.mybook img{width:92px;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 26px -10px rgba(0,0,0,.3)}
+.mybook b{display:block;font-family:var(--fd);font-size:clamp(22px,3vw,28px);font-weight:600;line-height:1.2;margin-bottom:6px}
+.mybook .sub{display:block;color:var(--gray);font-size:15px;margin-bottom:12px}
+.mybook i{font-style:normal;color:var(--link);font-size:17px}
+.stat{display:flex;gap:clamp(16px,4vw,40px);flex-wrap:wrap;justify-content:center;margin:22px 0 0}
+.stat div{min-width:150px}.stat small{display:block;font-size:13px;color:var(--gray);margin-bottom:6px}.stat .bar{margin:0 auto}
+.dday{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--ember)}
+.seenbtn{margin-top:20px}
+.cp .ck{font-style:normal;font-size:13px;color:var(--ink);font-weight:600}
+@media(max-width:600px){.ans-row{grid-template-columns:54px minmax(0,1fr) auto}.ans-row p{grid-column:1/4}.bsec>button{padding:18px 18px}}
+</style>
+<section id="bookv" class="hide"><div class="wrap study">
+  <button class="back" id="bback">‹ 목록으로</button>
+  <div class="bk-hd"><img id="bkCover" alt="" width="640" height="905"><div><h2 id="bkTitle"></h2><div class="meta" id="bkMeta"></div><div class="bar"><i id="bkBar" style="width:0"></i></div><p class="bk-note">교재 PDF의 정답·해설을 옮겨 왔어요. 문항을 열면 확인한 문항으로 표시돼요.</p></div></div>
+  <div class="fbar" id="bkUnits"></div>
+  <div id="bkList"><div class="empty">불러오는 중이에요…</div></div>
+</div></section>
+
+<style>
+.faq{background:var(--page);padding:clamp(72px,9vw,112px) 0;border-top:1px solid var(--smoke)}
 .faq h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;margin-bottom:32px}
 .faq .list{background:var(--fog);border-radius:28px;padding:8px clamp(22px,4vw,40px);max-width:820px}
 .faq details+details{border-top:1px solid var(--ash)}
@@ -454,6 +506,49 @@ const CONCEPTS=[
   q:[["ㄱ은 혀뿌리가 목구멍을 막는 모양을 본떴다.","O","어금닛소리의 기본자예요."],["ㄹ은 가획의 원리로 만든 글자다.","X","가획을 따르지 않은 이체자예요."],["ㅑ는 재출자다.","O","기본자를 두 번 합쳐 만들었어요."]]}
 ];
 const COVER={"철산중":"cheolsan","광명중":"gwangmyeong","소하중":"soha","하안중":"haan"};
+
+const EXAMS={/* 학교별 기말고사 날짜를 "YYYY-MM-DD"로 넣으면 D-day가 떠요. 예: "철산중":"2026-12-10" */};
+const SEEN=(()=>{try{return JSON.parse(localStorage.getItem('chaoreum-seen')||'{}')||{}}catch(e){return {}}})();
+function saveSeen(){try{localStorage.setItem('chaoreum-seen',JSON.stringify(SEEN))}catch(e){}}
+const BOOKS={};
+function loadBook(slug){return BOOKS[slug]||(BOOKS[slug]=fetch(`book-${slug}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete BOOKS[slug];throw e}))}
+const bkey=(slug,si,n)=>`b:${slug}:${si}:${n}`;
+function bookStats(slug,d){let tot=0,seen=0;d.secs.forEach((s,si)=>{if(s.k==='어휘 평가')return;s.it.forEach(it=>{tot++;if(SEEN[bkey(slug,si,it[0])])seen++})});return {tot,seen}}
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function renderStat(){
+  if(!me)return;const cs=myC(),cseen=cs.filter(c=>SEEN['c:'+c.id]).length;
+  const cHtml=`<div><small>개념 공부 ${cseen}/${cs.length}</small><div class="bar"><i style="width:${pct(cseen,cs.length)}%"></i></div></div>`;
+  $("#stat").innerHTML=cHtml;const slug=COVER[me.school];
+  loadBook(slug).then(d=>{const b=bookStats(slug,d);$("#stat").innerHTML=cHtml+`<div><small>교재 해설 확인 ${b.seen}/${b.tot}</small><div class="bar"><i style="width:${pct(b.seen,b.tot)}%"></i></div></div>`}).catch(()=>{});
+}
+function renderDday(){
+  const d=EXAMS[me.school],el=$("#dday");if(!d){el.classList.add("hide");return}
+  const t=new Date();t.setHours(0,0,0,0);const n=Math.round((new Date(d+"T00:00:00")-t)/864e5);
+  if(n<0){el.classList.add("hide");return}el.textContent=n===0?"오늘이 기말고사예요":`기말고사까지 D-${n}`;el.classList.remove("hide");
+}
+let bk=null,bkU=0,bkSlug='';
+function openBook(){
+  bkSlug=COVER[me.school];bk=null;bkU=0;
+  $("#bkCover").src=`cover-${bkSlug}.jpg`;$("#bkCover").alt=`${me.school} 기말 대비 교재 표지`;
+  $("#bkTitle").textContent="교재 정답·해설";$("#bkMeta").textContent=`${me.school} 기말 대비 교재`;$("#bkUnits").innerHTML="";
+  $("#bkList").innerHTML='<div class="empty">불러오는 중이에요…</div>';show("bookv");
+  loadBook(bkSlug).then(d=>{bk=d;$("#bkTitle").textContent=d.title+" 교재";renderBook()}).catch(()=>{$("#bkList").innerHTML='<div class="empty">교재 해설을 불러오지 못했어요. 잠시 뒤 다시 열어 줘요.</div>'});
+}
+function bookHead(){const st=bookStats(bkSlug,bk);$("#bkMeta").textContent=`확인한 문항 ${st.seen} / ${st.tot}`;$("#bkBar").style.width=pct(st.seen,st.tot)+"%"}
+function renderBook(){
+  const d=bk;bookHead();
+  $("#bkUnits").innerHTML=[[0,"전체"],...Object.keys(d.units).map(k=>[+k,`${k}단원`])].map(([k,l])=>`<button aria-pressed="${k===bkU}" data-u="${k}">${esc(l)}</button>`).join("");
+  $("#bkList").innerHTML=d.secs.map((s,si)=>({s,si})).filter(o=>!bkU||o.s.u===bkU).map(({s,si},i)=>{
+    const voc=s.k==='어휘 평가',sn=s.it.filter(it=>SEEN[bkey(bkSlug,si,it[0])]).length;
+    return `<div class="bsec rv" style="--d:${Math.min(i,6)*.04}s" data-s="${si}"><button aria-expanded="false"><small>${esc(s.k)} · ${s.u}단원 ${esc(d.units[s.u]||'')}</small><b>${esc(s.nm)}</b><span class="cnt${!voc&&sn===s.it.length?' done':''}">${voc?`${s.it.length}문항`:`${sn}/${s.it.length}`}</span></button><div class="body hide"></div></div>`}).join("")||'<div class="empty">이 단원에는 해설이 없어요.</div>';
+  reveal();
+}
+function secBody(si){
+  const s=bk.secs[si];
+  if(s.k==='어휘 평가')return `<div class="voc">${s.it.map(it=>`<div><span>${it[0]}</span>${esc(it[1])}</div>`).join("")}</div>`;
+  return s.it.map(it=>`<div class="ans-row${SEEN[bkey(bkSlug,si,it[0])]?' seen':''}" data-n="${it[0]}"><span class="no">${it[0]}번</span><span class="a">${esc(it[1])}</span>${it[2]?`<button class="xb" aria-expanded="false">해설</button><p class="hide">${esc(it[2])}</p>`:''}</div>`).join("");
+}
+function updCnt(box,si){const s=bk.secs[si],sn=s.it.filter(it=>SEEN[bkey(bkSlug,si,it[0])]).length,c=box.querySelector(".cnt");c.textContent=`${sn}/${s.it.length}`;c.classList.toggle("done",sn===s.it.length);bookHead()}
 const SCODE={"철산중":"철","광명중":"광","소하중":"소","하안중":"하"};
 const FAQ=[
  {a:"문학",q:"위기랑 절정이 자꾸 헷갈려요.",t:"갈등이 ‘가장 높은’ 순간이 절정이에요. 위기는 그 직전에 상황이 꼬이고 긴장이 커지는 단계예요. 절정 다음에는 바로 해결(결말)로 넘어가니까, ‘이 뒤에 바로 풀리나?’로 확인해 봐요."},
@@ -484,14 +579,14 @@ function reveal(){for(const el of document.querySelectorAll('.rv:not(.in)'))io?i
 function replay(el,c){el.classList.remove('view-in','go-next','go-prev');void el.offsetWidth;el.classList.add(c)}
 const store={get(){try{return localStorage.getItem("chaoreum-sid")}catch(e){return null}},set(v){try{v?localStorage.setItem("chaoreum-sid",v):localStorage.removeItem("chaoreum-sid")}catch(e){}}};
 
-function show(id){for(const s of ["gate","main","sheet","study"])$("#"+s).classList.toggle("hide",s!==id);scrollTo(0,0);if(id!=="gate")replay($("#"+id),"view-in");requestAnimationFrame(reveal)}
+function show(id){for(const s of ["gate","main","sheet","study","bookv"])$("#"+s).classList.toggle("hide",s!==id);scrollTo(0,0);if(id!=="gate")replay($("#"+id),"view-in");requestAnimationFrame(reveal)}
 function enter(sid){
   const s=STUDENTS[sid];
   if(!s){$("#msg").textContent=sid.length!==5?"학번 5자리를 넣어줘요. 앞자리 0도 같이 써요.":"명단에 없는 학번이에요. 숫자를 다시 확인하거나 선생님께 물어봐요.";return}
   me={sid,...s};store.set(sid);$("#msg").textContent="";
   $("#whoTxt").textContent=s.name;$("#who").classList.remove("hide");
   $("#clsTitle").textContent=s.name+" 해설";$("#myCover").src=`cover-${COVER[s.school]}.jpg`;$("#myCover").alt=`${s.school} 기말 대비 교재 표지`;$("#q").value="";$("#results").innerHTML="";
-  renderGroups();show("main");
+  renderGroups();renderDday();renderStat();show("main");
 }
 function mine(){return TESTS.filter(t=>t.school===me.school)}
 function myC(){return CONCEPTS.filter(c=>c.s.includes(SCODE[me.school]))}
@@ -500,7 +595,8 @@ function renderGroups(){
   $("#groups").innerHTML=types.length?types.map(ty=>`<div class="group"><h3 class="rv">${esc(ty)}</h3><div class="tiles">${
     ts.filter(t=>t.type===ty).map((t,i)=>`<button style="--d:${i*.08}s" class="rv t${t.open?"":" lock"}" data-t="${esc(t.id)}" ${t.open?"":"aria-disabled=true"}><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${t.items.length}문항</span>${t.open?"<i>정답·유형 보기 ›</i>":"<em class=badge>곧 공개</em>"}</button>`).join("")
   }</div></div>`).join(""):`<div class="empty">아직 올라온 시험이 없어요.</div>`;
-  $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">개념 공부</h3><div class="cpts">${cs.map((c,i)=>`<button style="--d:${Math.min(i,8)*.05}s" class="rv cp" data-c="${c.id}"><small>${esc(c.area)}</small><b>${esc(c.title)}</b></button>`).join("")}</div></div>`);
+  $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">개념 공부</h3><div class="cpts">${cs.map((c,i)=>`<button style="--d:${Math.min(i,8)*.05}s" class="rv cp" data-c="${c.id}"><small>${esc(c.area)}</small><b>${esc(c.title)}</b>${SEEN["c:"+c.id]?"<em class=ck>✓ 봤어요</em>":""}</button>`).join("")}</div></div>`);
+  $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">우리 학교 교재</h3><button class="mybook rv" id="openBook"><img src="cover-${COVER[me.school]}.jpg" alt="" width="640" height="905"><span class="mbt"><b>${esc(me.school)} 기말 대비 교재</b><span class="sub">단원별 소단원·대단원 평가, 실전·고난도 문제 정답과 해설</span><i>정답·해설 보기 ›</i></span></button></div>`);
 }
 function open(id,n=0){
   cur=TESTS.find(t=>t.id===id);if(!cur||!cur.open)return;idx=n;
@@ -564,7 +660,7 @@ function renderC(){
   $("#cTitle").textContent=c.title;$("#cMeta").textContent=`${c.area} · 핵심 개념 ${c.pts.length}개 · 확인 문제 ${c.q.length}개`;
   $("#cBody").innerHTML=`<dl class="dl">${c.pts.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl><div class="trap"><b>헷갈리는 포인트</b>${esc(c.tip)}</div>`;
   $("#cQuiz").innerHTML=`<h3>확인 문제</h3>`+c.q.map(([p,a,w],i)=>`<div class="qi rv" style="--d:${i*.08}s" data-i="${i}"><p>${i+1}. ${esc(p)}</p><div class="ox"><button data-v="O" aria-pressed="false">O</button><button data-v="X" aria-pressed="false">X</button><output></output></div></div>`).join("");
-  $("#cprev").disabled=ci===0;$("#cnext").disabled=ci===clist.length-1;
+  seenLabel();$("#cprev").disabled=ci===0;$("#cnext").disabled=ci===clist.length-1;
 }
 $("#cQuiz").addEventListener("click",e=>{
   const b=e.target.closest(".ox button");if(!b)return;
@@ -574,12 +670,12 @@ $("#cQuiz").addEventListener("click",e=>{
 });
 $("#cprev").addEventListener("click",()=>{if(ci>0){ci--;renderC();scrollTo(0,0);replay($("#study"),"go-prev");reveal()}});
 $("#cnext").addEventListener("click",()=>{if(ci<clist.length-1){ci++;renderC();scrollTo(0,0);replay($("#study"),"go-next");reveal()}});
-$("#sback").addEventListener("click",()=>show(me?"main":"gate"));
+$("#sback").addEventListener("click",()=>{if(me){renderGroups();renderStat()}show(me?"main":"gate")});
 
 $("#keyForm").addEventListener("submit",e=>{e.preventDefault();enter($("#sid").value.replace(/\D/g,""))});
 $("#out").addEventListener("click",()=>{store.set(null);me=null;$("#who").classList.add("hide");$("#sid").value="";show("gate");$("#sid").focus()});
 $("#home").addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate")});
-$("#groups").addEventListener("click",e=>{const c=e.target.closest(".cp");if(c)return openC(c.dataset.c);const b=e.target.closest(".t");if(b)open(b.dataset.t)});
+$("#groups").addEventListener("click",e=>{if(e.target.closest("#openBook"))return openBook();const c=e.target.closest(".cp");if(c)return openC(c.dataset.c);const b=e.target.closest(".t");if(b)open(b.dataset.t)});
 $("#results").addEventListener("click",e=>{const b=e.target.closest(".r");if(!b)return;if(b.dataset.c)return openC(b.dataset.c);open(b.dataset.t,+b.dataset.n)});
 $("#q").addEventListener("input",e=>search(e.target.value));
 $("#nums").addEventListener("click",e=>{const b=e.target.closest("button");if(b){const n=+b.dataset.n;dir=Math.sign(n-idx);idx=n;renderCard()}});
@@ -595,6 +691,21 @@ $("#dlgGo").addEventListener("click",()=>{
   if(!$("#dlgQ").value.trim()){$("#dlgQ").focus();return}
   $("#dlgDone").textContent="아직 전송 연결 전이에요. 구글 폼을 연결하면 선생님께 바로 가요.";
 });
+
+$("#bkList").addEventListener("click",e=>{
+  const h=e.target.closest(".bsec>button");
+  if(h){const box=h.parentElement,body=box.querySelector(".body"),op=h.getAttribute("aria-expanded")==="true";h.setAttribute("aria-expanded",String(!op));if(!op&&!body.dataset.r){body.innerHTML=secBody(+box.dataset.s);body.dataset.r="1"}body.classList.toggle("hide",op);return}
+  const x=e.target.closest(".xb");if(!x)return;
+  const row=x.closest(".ans-row"),p=row.querySelector("p"),box=row.closest(".bsec"),si=+box.dataset.s,open=p.classList.contains("hide");
+  p.classList.toggle("hide",!open);x.textContent=open?"닫기":"해설";x.setAttribute("aria-expanded",String(open));
+  if(open&&!SEEN[bkey(bkSlug,si,row.dataset.n)]){SEEN[bkey(bkSlug,si,row.dataset.n)]=1;saveSeen();row.classList.add("seen");updCnt(box,si)}
+});
+$("#bkUnits").addEventListener("click",e=>{const b=e.target.closest("button");if(b){bkU=+b.dataset.u;renderBook()}});
+$("#bback").addEventListener("click",()=>{renderGroups();renderStat();show("main")});
+$("#myCover").addEventListener("click",()=>{if(me)openBook()});
+for(const f of document.querySelectorAll(".shelf .book")){f.tabIndex=0;f.setAttribute("role","button");const go=()=>{$("#msg").textContent="학번을 넣으면 우리 학교 교재 정답·해설이 열려요.";$("#sid").focus();scrollTo({top:0,behavior:"smooth"})};f.addEventListener("click",go);f.addEventListener("keydown",e=>{if(e.key==="Enter")go()})}
+$("#cSeen").addEventListener("click",()=>{const c=clist[ci],k='c:'+c.id;if(SEEN[k])delete SEEN[k];else SEEN[k]=1;saveSeen();seenLabel()});
+function seenLabel(){const c=clist[ci];$("#cSeen").textContent=SEEN['c:'+c.id]?"다 봤어요 ✓ (취소하려면 누르기)":"이 개념 다 봤어요"}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#dlg").classList.add("hide")});
 const saved=store.get();if(saved&&STUDENTS[saved])enter(saved);
 }
