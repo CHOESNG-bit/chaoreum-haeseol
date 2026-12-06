@@ -92,7 +92,31 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
   </form>
   <div class="msg" id="msg" role="alert"></div>
   <div class="hint">학번은 학원 출결 번호 5자리예요.</div>
+</div>
+<style>
+.shelf{background:var(--fog);padding:clamp(72px,9vw,120px) 0;text-align:center}
+.shelf h2{font-size:clamp(32px,5vw,56px);line-height:1.07;letter-spacing:-.005em}
+.shelf p{color:var(--gray);font-size:clamp(17px,2vw,21px);margin:12px auto 48px;max-width:30em}
+.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);max-width:960px;margin:0 auto}
+.book{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.book img{width:100%;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px -12px rgba(0,0,0,.28);transition:translate .4s cubic-bezier(.2,.7,.2,1)}
+.book:hover img{translate:0 -6px}
+.book figcaption{font-size:14px;color:var(--char)}
+@media(max-width:700px){.books{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}}
+.cover-hero{width:clamp(130px,16vw,170px);margin:0 auto 28px;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 44px -14px rgba(0,0,0,.3)}
+</style>
+<section class="shelf"><div class="wrap">
+  <h2 class="rv">학교마다, 우리 학교 시험에 맞춰.</h2>
+  <p class="rv" style="--d:.1s">차오름 기말 대비 교재로 공부한 내용을 여기서 다시 확인해요.</p>
+  <div class="books">
+    <figure class="book rv" style="--d:.1s"><img src="cover-cheolsan.jpg" alt="철산중 1학년 2학기 기말 대비 교재 표지" width="640" height="905" loading="lazy"><figcaption>철산중 1학년</figcaption></figure>
+    <figure class="book rv" style="--d:.2s"><img src="cover-gwangmyeong.jpg" alt="광명중 1학년 2학기 기말 대비 교재 표지" width="640" height="905" loading="lazy"><figcaption>광명중 1학년</figcaption></figure>
+    <figure class="book rv" style="--d:.3s"><img src="cover-soha.jpg" alt="소하중 1학년 2학기 기말 대비 교재 표지" width="640" height="905" loading="lazy"><figcaption>소하중 1학년</figcaption></figure>
+    <figure class="book rv" style="--d:.4s"><img src="cover-haan.jpg" alt="하안중 2학년 2학기 기말 대비 교재 표지" width="640" height="905" loading="lazy"><figcaption>하안중 2학년</figcaption></figure>
+  </div>
 </div></section>
+</section>
+
 
 <style>
 .top{padding:clamp(64px,9vw,112px) 0 clamp(56px,7vw,80px);text-align:center}
@@ -111,6 +135,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 </style>
 <section id="main" class="hide">
   <div class="top"><div class="wrap">
+    <img class="cover-hero" id="myCover" alt="" width="640" height="905">
     <h2 id="clsTitle"></h2>
     <p>몇 주차 몇 번인지 검색하거나, 아래에서 시험을 골라요.</p>
     <div class="search">
@@ -428,6 +453,7 @@ const CONCEPTS=[
   tip:"ㄹ은 ㄴ에 획을 더한 것처럼 보이지만 소리가 세지는 게 아니라서 이체자예요. 자주 나오는 함정이에요.",
   q:[["ㄱ은 혀뿌리가 목구멍을 막는 모양을 본떴다.","O","어금닛소리의 기본자예요."],["ㄹ은 가획의 원리로 만든 글자다.","X","가획을 따르지 않은 이체자예요."],["ㅑ는 재출자다.","O","기본자를 두 번 합쳐 만들었어요."]]}
 ];
+const COVER={"철산중":"cheolsan","광명중":"gwangmyeong","소하중":"soha","하안중":"haan"};
 const SCODE={"철산중":"철","광명중":"광","소하중":"소","하안중":"하"};
 const FAQ=[
  {a:"문학",q:"위기랑 절정이 자꾸 헷갈려요.",t:"갈등이 ‘가장 높은’ 순간이 절정이에요. 위기는 그 직전에 상황이 꼬이고 긴장이 커지는 단계예요. 절정 다음에는 바로 해결(결말)로 넘어가니까, ‘이 뒤에 바로 풀리나?’로 확인해 봐요."},
@@ -464,7 +490,7 @@ function enter(sid){
   if(!s){$("#msg").textContent=sid.length!==5?"학번 5자리를 넣어줘요. 앞자리 0도 같이 써요.":"명단에 없는 학번이에요. 숫자를 다시 확인하거나 선생님께 물어봐요.";return}
   me={sid,...s};store.set(sid);$("#msg").textContent="";
   $("#whoTxt").textContent=s.name;$("#who").classList.remove("hide");
-  $("#clsTitle").textContent=s.name+" 해설";$("#q").value="";$("#results").innerHTML="";
+  $("#clsTitle").textContent=s.name+" 해설";$("#myCover").src=`cover-${COVER[s.school]}.jpg`;$("#myCover").alt=`${s.school} 기말 대비 교재 표지`;$("#q").value="";$("#results").innerHTML="";
   renderGroups();show("main");
 }
 function mine(){return TESTS.filter(t=>t.school===me.school)}
