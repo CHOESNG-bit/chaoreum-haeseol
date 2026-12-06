@@ -16,11 +16,15 @@
 :root{color-scheme:light;
 --white:#fff;--fog:#f3f6f6;--paper:#fafafc;--smoke:#e8e8ed;--ash:#dedfe2;
 --gray:#6e6e73;--char:#444545;--ink:#1d1d1f;--blue:#0071e3;--link:#0066cc;--ember:#b64400;
---page:#fff;--onink:#fff;--navbg:rgba(255,255,255,.8);--line:#d2d2d7;--sel:#cfe3fb;
+--page:#fff;--onink:#fff;--navbg:rgba(245,245,247,.8);--line:#d2d2d7;--sel:#cfe3fb;
+--press:var(--page);--pressink:var(--ink);--pressgray:var(--gray);--pressline:var(--line);--stagebg:var(--fog);--glow:rgba(255,255,255,.95);--grain:transparent;
+--spine:#c8161d;--spinew:#f7f5f0;--page1:#f6f3ec;--page2:#dcd6ca;
+--fs:var(--fd);--fm:var(--f);
+--tile:var(--fog);--night:#000;--onnight:#f5f5f7;--nightsub:#a1a1a6;--blueh:#0077ed;--bluetext:#0066cc;--bluering:#2997ff;
 --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Pretendard","Apple SD Gothic Neo",sans-serif;
 --fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Pretendard","Apple SD Gothic Neo",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#000;--white:#1c1c1e;--fog:#111;--paper:#161617;--smoke:#2c2c2e;--ash:#3a3a3c;--gray:#98989d;--char:#c7c7cc;--ink:#f5f5f7;--link:#2997ff;--ember:#ff9f45;--onink:#000;--navbg:rgba(22,22,23,.8);--line:#3a3a3c;--sel:#0b3a6e}}
-:root[data-theme=dark]{color-scheme:dark;--page:#000;--white:#1c1c1e;--fog:#111;--paper:#161617;--smoke:#2c2c2e;--ash:#3a3a3c;--gray:#98989d;--char:#c7c7cc;--ink:#f5f5f7;--link:#2997ff;--ember:#ff9f45;--onink:#000;--navbg:rgba(22,22,23,.8);--line:#3a3a3c;--sel:#0b3a6e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#000;--white:#1c1c1e;--fog:#111;--paper:#161617;--smoke:#2c2c2e;--ash:#3a3a3c;--gray:#98989d;--char:#c7c7cc;--ink:#f5f5f7;--link:#2997ff;--ember:#ff9f45;--onink:#000;--navbg:rgba(22,22,23,.8);--line:#3a3a3c;--sel:#0b3a6e;--tile:#1c1c1e;--stagebg:#1c1c1e;--glow:rgba(255,255,255,.07)}}
+:root[data-theme=dark]{color-scheme:dark;--page:#000;--white:#1c1c1e;--fog:#111;--paper:#161617;--smoke:#2c2c2e;--ash:#3a3a3c;--gray:#98989d;--char:#c7c7cc;--ink:#f5f5f7;--link:#2997ff;--ember:#ff9f45;--onink:#000;--navbg:rgba(22,22,23,.8);--line:#3a3a3c;--sel:#0b3a6e;--tile:#1c1c1e;--stagebg:#1c1c1e;--glow:rgba(255,255,255,.07)}
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--page);color:var(--ink);font:17px/1.47 var(--f);letter-spacing:-.022em;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -55,29 +59,38 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 
 <style>
 .nav{position:sticky;top:0;z-index:5;background:var(--navbg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:24px;height:48px;font-size:12px;letter-spacing:-.01em}
-.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:44px;font-size:12px;letter-spacing:-.01em}
+.nav .links{display:flex;gap:clamp(20px,4vw,44px);margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .logo img{height:28px;width:auto}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img,:root:not([data-theme=light]) footer img{background:#fff;border-radius:6px;padding:2px 6px;box-sizing:content-box}:root:not([data-theme=light]) .hero .mark{background:#fff;border-radius:22px;padding:14px 18px;box-sizing:content-box}}
 :root[data-theme=dark] .logo img,:root[data-theme=dark] footer img{background:#fff;border-radius:6px;padding:2px 6px;box-sizing:content-box}:root[data-theme=dark] .hero .mark{background:#fff;border-radius:22px;padding:14px 18px;box-sizing:content-box}
 .logo span{font-size:13px;color:var(--gray);padding-left:10px;border-left:1px solid var(--ash)}
-.nav a.l{color:var(--char);text-decoration:none}.nav a.l:hover{color:var(--ink)}
-.who{display:flex;gap:14px;align-items:center;color:var(--char)}
-.who button{background:none;border:0;color:var(--link);cursor:pointer;font-size:12px;padding:12px 0}
-@media(max-width:600px){.nav a.l,.who span,.logo span{display:none}.logo img{height:24px}}
+.nav a.l{color:var(--char);text-decoration:none;opacity:.88;transition:opacity .2s}.nav a.l:hover{color:var(--ink);opacity:1}
+.who{display:flex;gap:14px;align-items:center;color:var(--char);margin-left:auto}.who button{background:none;border:0;color:var(--link);cursor:pointer;font-size:12px;padding:12px 0}
+@media(max-width:600px){.who span,.logo span{display:none}.logo img{height:24px}.nav .links{gap:16px}.nav a.l.wide{display:none}}
 </style>
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#" id="home"><img src="logo.png" alt="차오름학원" width="110" height="28"><span>해설실</span></a>
-  <a class="l" href="#faq">자주 묻는 질문</a>
+  <div class="links" id="navLinks"><a class="l wide" href="#books" data-gate>학교별 교재</a><a class="l" href="#faq">자주 묻는 질문</a></div>
   <div class="who hide" id="who"><span id="whoTxt"></span><button id="out">학번 바꾸기</button></div>
 </div></nav>
 
 <style>
-.hero{text-align:center;padding:clamp(56px,9vw,104px) 0 clamp(88px,12vw,160px)}
-.hero .mark{width:clamp(150px,20vw,200px);margin:0 auto clamp(32px,5vw,48px)}
-.hero h1{font-size:clamp(44px,8vw,80px);line-height:1.05;letter-spacing:-.015em}
-.hero .sub{font-family:var(--fd);font-weight:600;font-size:clamp(21px,2.8vw,28px);line-height:1.2;margin:14px 0 6px}
-.hero p{font-size:clamp(17px,2vw,21px);color:var(--gray);margin:0 auto 40px;max-width:28em}
+/* 애플 홈의 첫 타일처럼: 안개색 면, 큰 이름 + 한 줄 + 버튼, 아래에 교재 네 권을 부채처럼 */
+.herotile{background:var(--fog);overflow:hidden}
+.hero{text-align:center;padding:clamp(48px,7vw,64px) 0 0}
+.hero h1{font-size:clamp(40px,6vw,56px);line-height:1.07;letter-spacing:-.005em}
+.hero .sub{font-family:var(--fd);font-weight:400;font-size:clamp(21px,2.8vw,28px);line-height:1.14;margin:6px 0 4px}
+.hero p{font-size:17px;color:var(--gray);margin:0 auto 24px;max-width:28em}
+.fan{position:relative;width:min(620px,100%);height:clamp(200px,30vw,330px);margin:clamp(20px,3vw,36px) auto 0}
+.fan img{position:absolute;bottom:-18%;width:34%;left:33%;border-radius:6px;transform-origin:50% 100%;box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 48px -16px rgba(0,0,0,.35);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fan img:nth-child(1){transform:rotate(-21deg) translateX(-58%)}
+.fan img:nth-child(2){transform:rotate(-7deg) translateX(-20%)}
+.fan img:nth-child(3){transform:rotate(7deg) translateX(20%)}
+.fan img:nth-child(4){transform:rotate(21deg) translateX(58%)}
+.herotile:hover .fan img:nth-child(1){transform:rotate(-24deg) translateX(-64%)}
+.herotile:hover .fan img:nth-child(4){transform:rotate(24deg) translateX(64%)}
 .key{display:flex;gap:10px;max-width:420px;margin:0 auto;align-items:center}
 .key input{flex:1;height:50px;border:0;background:var(--fog);box-shadow:inset 0 0 1px rgba(0,0,0,.11);border-radius:980px;padding:0 24px;font-size:17px;outline:none;font-variant-numeric:tabular-nums;transition:box-shadow .2s}
 .key input:focus{box-shadow:inset 0 0 0 2px var(--blue)}
@@ -86,10 +99,9 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .msg{min-height:24px;margin-top:16px;font-size:15px;color:var(--ember)}
 .hint{font-size:12px;color:var(--gray)}
 </style>
-<section id="gate"><div class="wrap hero">
-  <img class="mark" src="logo-stack.png" alt="차오름학원" width="366" height="280">
-  <h1>모르는 문제,<br>여기서 바로.</h1>
-  <div class="sub">차오름 국어 해설실</div>
+<section id="gate"><div class="herotile"><div class="wrap hero">
+  <h1>차오름 해설실</h1>
+  <div class="sub">모르는 문제, 여기서 바로.</div>
   <p>학번을 넣으면 내 반 시험 해설만 모아서 보여줘요.</p>
   <form class="key" id="keyForm" autocomplete="off">
     <input id="sid" inputmode="numeric" maxlength="5" placeholder="학번 5자리" aria-label="학번">
@@ -97,27 +109,71 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
   </form>
   <div class="msg" id="msg" role="alert"></div>
   <div class="hint">학번은 학원 출결 번호 5자리예요.</div>
-</div>
+  <div class="fan" aria-hidden="true"><img src="cover-cheolsan.jpg" alt="" width="640" height="905"><img src="cover-gwangmyeong.jpg" alt="" width="640" height="905"><img src="cover-soha.jpg" alt="" width="640" height="905"><img src="cover-haan.jpg" alt="" width="640" height="905"></div>
+</div></div>
 <style>
-.shelf{background:var(--fog);padding:clamp(72px,9vw,120px) 0;text-align:center}
-.shelf h2{font-size:clamp(32px,5vw,56px);line-height:1.07;letter-spacing:-.005em}
-.shelf p{color:var(--gray);font-size:clamp(17px,2vw,21px);margin:12px auto 48px;max-width:30em}
-.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);max-width:960px;margin:0 auto}
-.book{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
-.book img{width:100%;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px -12px rgba(0,0,0,.28);transition:translate .4s cubic-bezier(.2,.7,.2,1)}
-.book:hover img{translate:0 -6px}
-.book figcaption{font-size:14px;color:var(--char)}
-@media(max-width:700px){.books{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}}
+/* Stripe Press 방식: 종이색 면, 명조 제목 줄, 큰 패널 위에 떠서 도는 책 한 권, 아래 책등 책장 */
+.shelf{background:var(--press);color:var(--pressink);padding:clamp(20px,3vw,28px) 0 clamp(56px,7vw,88px)}
+.press-top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--pressline);padding-bottom:10px}
+.mono{font-family:var(--fm);font-size:14px;color:var(--gray)}
+.press-top h2{font-family:var(--fs);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.005em}
+.press-top p{margin:0;color:var(--pressgray);font-size:17px;text-align:right;max-width:22em}
+.titles{display:flex;gap:clamp(20px,3vw,40px);overflow-x:auto;scrollbar-width:none;padding:clamp(14px,2vw,20px) 0 clamp(12px,1.6vw,16px);scroll-snap-type:x mandatory}
+.titles::-webkit-scrollbar{display:none}
+.titles button{all:unset;cursor:pointer;flex:none;scroll-snap-align:center;font-family:var(--fs);font-size:clamp(30px,4.4vw,52px);line-height:1.1;letter-spacing:-.015em;color:var(--gray);opacity:.7;font-weight:600;white-space:nowrap;transition:color .4s,opacity .4s}
+.titles button:hover,.titles button[aria-selected=true]{opacity:1}
+.titles button:hover{color:var(--pressink)}
+.titles button[aria-selected=true]{color:var(--pressink)}
+.titles button:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+.stage{position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-height:360px;border-radius:3px;overflow:hidden;perspective:1800px;cursor:pointer;background:var(--stagebg);transition:background .8s}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 45%,var(--glow),transparent 70%),repeating-linear-gradient(0deg,transparent 0 3px,var(--grain) 3px 4px);pointer-events:none}
+.b3{--w:clamp(150px,19vw,236px);--h:calc(var(--w)*1.414);--d:clamp(14px,1.8vw,22px);position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-32deg) rotateZ(-9deg);animation:drift 7s ease-in-out infinite alternate}
+.b3>i{position:absolute;display:block;backface-visibility:hidden}
+.b3 .f{inset:0;background:center/cover no-repeat var(--cover);transform:translateZ(calc(var(--d)/2));border-radius:1px 3px 3px 1px;box-shadow:inset 4px 0 6px -4px rgba(0,0,0,.35)}
+.b3 .bk{inset:0;background:var(--spine);transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.b3 .sp{top:0;left:50%;width:var(--d);height:100%;margin-left:calc(var(--d)/-2);background:var(--spine);transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.b3 .pg{top:2px;left:50%;width:calc(var(--d) - 2px);height:calc(100% - 4px);margin-left:calc((var(--d) - 2px)/-2);background:repeating-linear-gradient(90deg,var(--page1) 0 1px,var(--page2) 1px 2px);transform:rotateY(90deg) translateZ(calc(var(--w)/2 - 2px))}
+.b3 .tp{left:2px;top:50%;width:calc(100% - 4px);height:calc(var(--d) - 2px);margin-top:calc((var(--d) - 2px)/-2);background:repeating-linear-gradient(0deg,var(--page1) 0 1px,var(--page2) 1px 2px);transform:rotateX(90deg) translateZ(calc(var(--h)/2 - 2px))}
+.b3 .bt{left:2px;top:50%;width:calc(100% - 4px);height:calc(var(--d) - 2px);margin-top:calc((var(--d) - 2px)/-2);background:var(--page2);transform:rotateX(-90deg) translateZ(calc(var(--h)/2 - 2px))}
+.shadow{position:absolute;bottom:14%;width:calc(var(--sw,200px));height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);filter:blur(6px);animation:shad 7s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(-6px) rotateX(14deg) rotateY(-34deg) rotateZ(-9deg)}to{transform:translateY(8px) rotateX(10deg) rotateY(-14deg) rotateZ(-5deg)}}
+@keyframes shad{from{transform:scaleX(.9);opacity:.8}to{transform:scaleX(1.05);opacity:1}}
+@keyframes spin{from{rotate:y -180deg}to{rotate:y 0deg}}
+.b3.swap{animation:drift 7s ease-in-out infinite alternate,spin .9s cubic-bezier(.2,.7,.2,1)}
+.stage:hover .b3{animation-play-state:paused}
+.stage:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 0}
+.cap .pill{font-size:14px;padding:8px 16px;min-height:36px}
+.rack{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:clamp(40px,6vw,64px);padding-bottom:10px;border-bottom:6px solid var(--pressline)}
+.rack button{all:unset;cursor:pointer;position:relative;width:clamp(38px,4vw,46px);height:var(--sh,210px);background:var(--spine);color:#fff;border-radius:2px 2px 0 0;box-shadow:inset -3px 0 0 rgba(0,0,0,.12),inset 2px 0 0 rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0 12px;box-sizing:border-box;transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+.rack button:hover{translate:0 -8px}
+.rack button[aria-selected=true]{translate:0 -22px}
+.rack button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.rack b{writing-mode:vertical-rl;font-family:var(--fs);font-weight:600;font-size:14px;letter-spacing:.04em}
+.rack small{font-family:var(--fm);font-size:9px;opacity:.8}
+.rack .w{background:var(--spinew);color:var(--spine)}
+@media(max-width:734px){.stage{aspect-ratio:4/5}.press-top p{display:none}}
+@media (prefers-reduced-motion:reduce){.b3,.shadow{animation:none!important}}
 .cover-hero{cursor:pointer;width:clamp(130px,16vw,170px);margin:0 auto 28px;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 44px -14px rgba(0,0,0,.3)}
 </style>
-<section class="shelf"><div class="wrap">
-  <h2 class="rv">학교마다, 우리 학교 시험에 맞춰.</h2>
-  <p class="rv" style="--d:.1s">차오름 기말 대비 교재로 공부한 내용을 여기서 다시 확인해요.</p>
-  <div class="books">
-    <figure class="book rv" style="--d:.1s"><img src="cover-cheolsan.jpg" alt="철산중 1학년 2학기 기말 대비 교재 표지" width="640" height="905" loading="lazy"><figcaption>철산중 1학년</figcaption></figure>
-    <figure class="book rv" style="--d:.2s"><img src="cover-gwangmyeong.jpg" alt="광명중 1학년 2학기 기말 대비 교재 표지" width="640" height="905" loading="lazy"><figcaption>광명중 1학년</figcaption></figure>
-    <figure class="book rv" style="--d:.3s"><img src="cover-soha.jpg" alt="소하중 1학년 2학기 기말 대비 교재 표지" width="640" height="905" loading="lazy"><figcaption>소하중 1학년</figcaption></figure>
-    <figure class="book rv" style="--d:.4s"><img src="cover-haan.jpg" alt="하안중 2학년 2학기 기말 대비 교재 표지" width="640" height="905" loading="lazy"><figcaption>하안중 2학년</figcaption></figure>
+<section class="shelf" id="books"><div class="wrap">
+  <div class="press-top"><h2>학교마다, 우리 학교 시험에 맞춰.</h2><p>차오름 기말 대비 교재로 공부한 내용을 여기서 다시 확인해요.</p></div>
+  <div class="titles" role="tablist" aria-label="학교별 교재">
+    <button role="tab" aria-selected="true" data-i="0">철산중 1학년</button>
+    <button role="tab" aria-selected="false" data-i="1">광명중 1학년</button>
+    <button role="tab" aria-selected="false" data-i="2">소하중 1학년</button>
+    <button role="tab" aria-selected="false" data-i="3">하안중 2학년</button>
+  </div>
+  <div class="stage" id="stage" tabindex="0" role="button" aria-label="철산중 1학년 교재, 학번으로 열기">
+    <div class="shadow"></div>
+    <div class="b3" id="b3" style="--cover:url(cover-cheolsan.jpg)"><i class="bk"></i><i class="sp"></i><i class="pg"></i><i class="tp"></i><i class="bt"></i><i class="f"></i></div>
+  </div>
+  <div class="cap"><span class="mono" id="capT">철산중 1학년 2학기 기말 대비 교재</span><button class="pill" id="capGo">학번으로 열기</button></div>
+  <div class="rack" role="tablist" aria-label="책장">
+    <button role="tab" aria-selected="true" data-i="0" style="--sh:214px"><b>철산중 1학년</b><small>CR</small></button>
+    <button role="tab" aria-selected="false" data-i="1" class="w" style="--sh:204px"><b>광명중 1학년</b><small>CR</small></button>
+    <button role="tab" aria-selected="false" data-i="2" style="--sh:220px"><b>소하중 1학년</b><small>CR</small></button>
+    <button role="tab" aria-selected="false" data-i="3" class="w" style="--sh:228px"><b>하안중 2학년</b><small>CR</small></button>
   </div>
 </div></section>
 </section>
@@ -331,8 +387,12 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .faq details[open] summary::after{content:"−"}
 .faq details p{margin:0 0 24px;color:var(--char);max-width:44em;white-space:pre-line;line-height:1.7}
 .faq .q{display:block;color:var(--gray);font-size:14px;font-weight:400;margin-top:4px}
-footer{background:var(--fog);color:var(--gray);font-size:12px;padding:40px 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;line-height:1.6}
+footer{background:var(--fog);color:var(--gray);font-size:12px;line-height:1.33;padding:20px 0 24px}
+footer .fn{margin:0;padding-bottom:16px;border-bottom:1px solid var(--line)}
+footer .dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+footer .dir h4{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--char)}
+footer .dir a{display:block;color:var(--gray);text-decoration:none;margin-bottom:8px}footer .dir a:hover{color:var(--ink);text-decoration:underline}
+footer .legal{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-top:16px}
 footer img{height:22px;width:auto;opacity:.9}
 </style>
 <section class="faq" id="faq"><div class="wrap">
@@ -340,7 +400,14 @@ footer img{height:22px;width:auto;opacity:.9}
   <div class="fbar rv" id="fbar"></div>
   <div class="list rv" id="faqList"></div>
 </div></section>
-<footer><div class="wrap"><img src="logo.png" alt="차오름학원" width="87" height="22"><span>국어 해설실. 해설을 봐도 모르겠으면 문항 아래 ‘이 문제 질문하기’를 눌러요.</span></div></footer>
+<footer><div class="wrap">
+  <p class="fn">해설을 봐도 모르겠으면 문항 아래 ‘이 문제 질문하기’를 눌러요. 정답과 출제 유형이 먼저 올라오고, 문항별 해설은 차례로 채워져요.</p>
+  <nav class="dir" aria-label="해설실 안내">
+    <div><h4>해설실</h4><a href="#" data-home>내 해설 보기</a><a href="#faq">자주 묻는 질문</a></div>
+    <div data-gate><h4>학교별 교재</h4><a href="#books">철산중 1학년</a><a href="#books">광명중 1학년</a><a href="#books">소하중 1학년</a><a href="#books">하안중 2학년</a></div>
+  </nav>
+  <div class="legal"><img src="logo.png" alt="차오름학원" width="87" height="22"><span>차오름학원 국어 해설실</span></div>
+</div></footer>
 
 <style>
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.32);display:grid;place-items:center;padding:16px;z-index:9}
@@ -657,7 +724,7 @@ function reveal(){for(const el of document.querySelectorAll('.rv:not(.in)'))io?i
 function replay(el,c){el.classList.remove('view-in','go-next','go-prev');void el.offsetWidth;el.classList.add(c)}
 const store={get(){try{return localStorage.getItem("chaoreum-sid")}catch(e){return null}},set(v){try{v?localStorage.setItem("chaoreum-sid",v):localStorage.removeItem("chaoreum-sid")}catch(e){}}};
 
-function show(id){for(const s of ["gate","main","sheet","study","bookv","quizv"])$("#"+s).classList.toggle("hide",s!==id);scrollTo(0,0);if(id!=="gate")replay($("#"+id),"view-in");requestAnimationFrame(reveal)}
+function show(id){for(const s of ["gate","main","sheet","study","bookv","quizv"])$("#"+s).classList.toggle("hide",s!==id);for(const a of document.querySelectorAll("[data-gate]"))a.classList.toggle("hide",id!=="gate");scrollTo(0,0);if(id!=="gate")replay($("#"+id),"view-in");requestAnimationFrame(reveal)}
 function enter(sid){
   const s=STUDENTS[sid];
   if(!s){$("#msg").textContent=sid.length!==5?"학번 5자리를 넣어줘요. 앞자리 0도 같이 써요.":"명단에 없는 학번이에요. 숫자를 다시 확인하거나 선생님께 물어봐요.";return}
@@ -753,6 +820,7 @@ $("#sback").addEventListener("click",()=>{if(me){renderGroups();renderStat()}sho
 $("#keyForm").addEventListener("submit",e=>{e.preventDefault();enter($("#sid").value.replace(/\D/g,""))});
 $("#out").addEventListener("click",()=>{store.set(null);me=null;$("#who").classList.add("hide");$("#sid").value="";show("gate");$("#sid").focus()});
 $("#home").addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate")});
+for(const a of document.querySelectorAll("[data-home]"))a.addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate");if(!me)$("#sid").focus()});
 $("#groups").addEventListener("click",e=>{if(e.target.closest("#openBook"))return openBook();if(e.target.closest("#openQuiz"))return openQuiz();const c=e.target.closest(".cp");if(c)return openC(c.dataset.c);const b=e.target.closest(".t");if(b)open(b.dataset.t)});
 $("#results").addEventListener("click",e=>{const b=e.target.closest(".r");if(!b)return;if(b.dataset.c)return openC(b.dataset.c);open(b.dataset.t,+b.dataset.n)});
 $("#q").addEventListener("input",e=>search(e.target.value));
@@ -781,7 +849,15 @@ $("#bkList").addEventListener("click",e=>{
 $("#bkUnits").addEventListener("click",e=>{const b=e.target.closest("button");if(b){bkU=+b.dataset.u;renderBook()}});
 $("#bback").addEventListener("click",()=>{renderGroups();renderStat();show("main")});
 $("#myCover").addEventListener("click",()=>{if(me)openBook()});
-for(const f of document.querySelectorAll(".shelf .book")){f.tabIndex=0;f.setAttribute("role","button");const go=()=>{$("#msg").textContent="학번을 넣으면 우리 학교 교재 정답·해설이 열려요.";$("#sid").focus();scrollTo({top:0,behavior:"smooth"})};f.addEventListener("click",go);f.addEventListener("keydown",e=>{if(e.key==="Enter")go()})}
+{const SH=[["cheolsan","철산중 1학년"],["gwangmyeong","광명중 1학년"],["soha","소하중 1학년"],["haan","하안중 2학년"]];let si=0;
+const go=()=>{$("#msg").textContent="학번을 넣으면 우리 학교 교재 정답·해설이 열려요.";$("#sid").focus();scrollTo({top:0,behavior:"smooth"})};
+const pick=i=>{if(i===si)return;si=i;const [k,n]=SH[i];for(const b of document.querySelectorAll(".titles [data-i],.rack [data-i]"))b.setAttribute("aria-selected",String(+b.dataset.i===i));
+  const b3=$("#b3");b3.style.setProperty("--cover",`url(cover-${k}.jpg)`);replayCls(b3,"swap");$("#capT").textContent=`${n} 2학기 기말 대비 교재`;$("#stage").setAttribute("aria-label",`${n} 교재, 학번으로 열기`);
+  document.querySelector(`.titles [data-i="${i}"]`).scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"})};
+const replayCls=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+for(const b of document.querySelectorAll(".titles [data-i],.rack [data-i]"))b.addEventListener("click",()=>pick(+b.dataset.i));
+for(const l of document.querySelectorAll(".titles,.rack"))l.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=(si+(e.key==="ArrowRight"?1:3))%4;pick(n);l.querySelector(`[data-i="${n}"]`).focus()}});
+$("#stage").addEventListener("click",go);$("#stage").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});$("#capGo").addEventListener("click",go)}
 $("#cSeen").addEventListener("click",()=>{const c=clist[ci],k='c:'+c.id;if(SEEN[k])delete SEEN[k];else SEEN[k]=1;saveSeen();seenLabel()});
 function seenLabel(){const c=clist[ci];$("#cSeen").textContent=SEEN['c:'+c.id]?"다 봤어요 ✓ (취소하려면 누르기)":"이 개념 다 봤어요"}
 
