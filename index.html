@@ -194,7 +194,6 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
     </div>
     <div class="results" id="results"></div>
     <div class="stat" id="stat"></div>
-    <button class="ghost sumlink hide" id="sumLink">핵심 총정리 정답 넘겨 보기</button>
     <div class="sample">문항별 해설은 차례로 올라와요. 지금은 정답과 출제 유형을 먼저 볼 수 있어요.</div>
   </div></div>
 
@@ -407,7 +406,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 </style>
 <section id="sumv" class="hide"><div class="wrap sv">
   <button class="back" id="svback">‹ 목록으로</button>
-  <h2 id="svTitle">핵심 총정리 정답</h2>
+  <h2 id="svTitle">빈칸 문제 정답</h2>
   <div class="meta" id="svMeta">옆으로 밀거나 아래 버튼으로 넘겨요. 키보드 ← → 도 돼요.</div>
   <div class="sv-stage" id="svStage"><img id="svImg" alt="" width="1100" height="1557"></div>
   <div class="sv-nav"><button class="ghost" id="svPrev">‹ 이전</button><span id="svNum"></span><button class="pill" id="svNext">다음 ›</button></div>
@@ -666,11 +665,11 @@ function svKey(){return "chaoreum-sv-"+sv[0]}
 function openSum(){
   sv=SUMMARY[me.school];if(!sv)return;
   try{svP=Math.min(sv[1],Math.max(1,+localStorage.getItem(svKey())||1))}catch(e){svP=1}
-  $("#svTitle").textContent=`${me.school} 핵심 총정리 정답`;show("sumv");svShow();
+  $("#svTitle").textContent=`${me.school} 빈칸 문제 정답`;show("sumv");svShow();
 }
 function svShow(){
   const src=n=>`sum/${sv[0]}/${String(n).padStart(2,"0")}.jpg`;
-  $("#svImg").src=src(svP);$("#svImg").alt=`핵심 총정리 정답 ${svP}쪽`;
+  $("#svImg").src=src(svP);$("#svImg").alt=`빈칸 문제 정답 ${svP}쪽`;
   $("#svNum").textContent=`${svP} / ${sv[1]}`;$("#svPrev").disabled=svP===1;$("#svNext").disabled=svP===sv[1];
   if(svP<sv[1])new Image().src=src(svP+1);
   try{localStorage.setItem(svKey(),svP)}catch(e){}
@@ -880,7 +879,7 @@ function enter(sid){
   me={sid,...s};store.set(sid);$("#msg").textContent="";
   $("#whoTxt").textContent=s.name;$("#who").classList.remove("hide");
   $("#clsTitle").textContent=s.name+" 해설";$("#myCover").src=`cover-${COVER[s.school]}.jpg`;$("#myCover").alt=`${s.school} 기말 대비 교재 표지`;
-  $("#sumLink").classList.toggle("hide",!SUMMARY[s.school]);$("#q").value="";$("#results").innerHTML="";
+$("#q").value="";$("#results").innerHTML="";
   fa=s.school;renderFaq();renderGroups();renderDday();renderStat();show("main");
 }
 function mine(){return TESTS.filter(t=>t.school===me.school)}
@@ -891,7 +890,7 @@ function renderGroups(){
     ts.filter(t=>t.type===ty).map((t,i)=>`<button style="--d:${i*.08}s" class="rv t${t.open?"":" lock"}" data-t="${esc(t.id)}" ${t.open?"":"aria-disabled=true"}><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${t.items.length}문항</span>${t.open?(t.type==="파이널 테스트"||t.type==="5주완성 문법숙제"?`<i class="tl2"><span>정답·유형 ›</span><span class="tsolve" data-solve="${esc(t.id)}">문제 풀기 ›</span></i>`:"<i>정답·유형 보기 ›</i>"):"<em class=badge>곧 공개</em>"}</button>`).join("")
   }</div></div>`).join(""):`<div class="empty">아직 올라온 시험이 없어요.</div>`;
   $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">개념 공부</h3><div class="cpts">${cs.map((c,i)=>`<button style="--d:${Math.min(i,8)*.05}s" class="rv cp" data-c="${c.id}"><small>${esc(c.area)}</small><b>${esc(c.title)}</b>${SEEN["c:"+c.id]?"<em class=ck>✓ 봤어요</em>":""}</button>`).join("")}</div></div>`);
-  $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">우리 학교 교재</h3><button class="mybook rv" id="openBook"><img src="cover-${COVER[me.school]}.jpg" alt="" width="640" height="905"><span class="mbt"><b>${esc(me.school)} 기말 대비 교재</b><span class="sub">단원별 소단원·대단원 평가, 실전·고난도 문제 정답과 해설</span><i>정답·해설 보기 ›</i></span></button>${GICHUL[me.school]?`<button class="mybook rv" id="openQuiz" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><span class="mbt"><b>기출 유사문제 풀기</b><span class="sub">기출 유형과 비슷한 문제를 섞어서 풀고 바로 채점해요. 틀린 문제는 모아서 다시 풀 수 있어요.</span><i>문제 풀기 ›</i></span></button>`:""}</div>`);
+  $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">우리 학교 교재</h3><button class="mybook rv" id="openBook"><img src="cover-${COVER[me.school]}.jpg" alt="" width="640" height="905"><span class="mbt"><b>${esc(me.school)} 기말 대비 교재</b><span class="sub">단원별 소단원·대단원 평가, 실전·고난도 문제 정답과 해설</span><i>정답·해설 보기 ›</i></span></button>${GICHUL[me.school]?`<button class="mybook rv" id="openQuiz" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><span class="mbt"><b>기출 유사문제 풀기</b><span class="sub">기출 유형과 비슷한 문제를 섞어서 풀고 바로 채점해요. 틀린 문제는 모아서 다시 풀 수 있어요.</span><i>문제 풀기 ›</i></span></button>`:""}${SUMMARY[me.school]?`<button class="mybook rv" id="openSum" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><span class="mbt"><b>빈칸 문제 정답</b><span class="sub">빈칸 문제 정답을 한 쪽씩 넘겨 보며 맞춰 봐요. ${SUMMARY[me.school][1]}쪽이에요.</span><i>넘겨 보기 ›</i></span></button>`:""}</div>`);
 }
 function open(id,n=0){
   cur=TESTS.find(t=>t.id===id);if(!cur||!cur.open)return;idx=n;
@@ -998,7 +997,7 @@ $("#home").addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate"
   sp.addEventListener("animationend",e=>{if(e.animationName==="splashOut")end()});
   sp.addEventListener("click",()=>{document.documentElement.classList.add("skip");end()})}else sp.remove()}
 for(const a of document.querySelectorAll("[data-home]"))a.addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate");if(!me)$("#sid").focus()});
-$("#groups").addEventListener("click",e=>{if(e.target.closest("#openBook"))return openBook();if(e.target.closest("#openQuiz"))return openQuiz();const c=e.target.closest(".cp");if(c)return openC(c.dataset.c);const sv=e.target.closest(".tsolve");if(sv){const t=TESTS.find(x=>x.id===sv.dataset.solve);if(t){cur=t;return openSolve(t)}}const b=e.target.closest(".t");if(b)open(b.dataset.t)});
+$("#groups").addEventListener("click",e=>{if(e.target.closest("#openBook"))return openBook();if(e.target.closest("#openQuiz"))return openQuiz();if(e.target.closest("#openSum"))return openSum();const c=e.target.closest(".cp");if(c)return openC(c.dataset.c);const sv=e.target.closest(".tsolve");if(sv){const t=TESTS.find(x=>x.id===sv.dataset.solve);if(t){cur=t;return openSolve(t)}}const b=e.target.closest(".t");if(b)open(b.dataset.t)});
 $("#results").addEventListener("click",e=>{const b=e.target.closest(".r");if(!b)return;if(b.dataset.c)return openC(b.dataset.c);open(b.dataset.t,+b.dataset.n)});
 $("#q").addEventListener("input",e=>search(e.target.value));
 $("#nums").addEventListener("click",e=>{const b=e.target.closest("button");if(b){const n=+b.dataset.n;dir=Math.sign(n-idx);idx=n;renderCard()}});
@@ -1011,7 +1010,7 @@ $("#card").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(
 $("#dlgX").addEventListener("click",()=>$("#dlg").classList.add("hide"));
 $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").classList.add("hide")});
 // 질문 받는 Apps Script 웹 앱 주소 (배포 후 /exec 로 끝나는 URL)
-const ASK_URL="";
+const ASK_URL="https://script.google.com/macros/s/AKfycbyALsJoYjmqHs8xk8KebffZQq_dvk9HMQMscNBWn-5HKPAk9K9bni55z9ycopRfDv68Wg/exec";
 let lastAsk=0;
 $("#dlgGo").addEventListener("click",()=>{
   const q=$("#dlgQ").value.trim(),go=$("#dlgGo"),done=$("#dlgDone");
@@ -1058,7 +1057,6 @@ $("#qzBody").addEventListener("click",e=>{
 $("#qzBody").addEventListener("submit",e=>{if(e.target.id==="qzBl"){e.preventDefault();quizPick()}});
 $("#qback").addEventListener("click",()=>{if(qz&&qz.back&&!$("#qzBody .qz-start"))return openSolve(TESTS.find(t=>t.id===qz.back));if(qz&&qz.back)return open(qz.back);renderGroups();renderStat();show("main")});
 $("#solveBtn").addEventListener("click",()=>openSolve(cur));
-$("#sumLink").addEventListener("click",openSum);
 $("#svback").addEventListener("click",()=>show("main"));
 $("#svPrev").addEventListener("click",()=>svGo(-1));$("#svNext").addEventListener("click",()=>svGo(1));
 document.addEventListener("keydown",e=>{if($("#sumv").classList.contains("hide"))return;if(e.key==="ArrowRight")svGo(1);else if(e.key==="ArrowLeft")svGo(-1)});
