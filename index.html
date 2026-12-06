@@ -289,6 +289,38 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 </div></section>
 
 <style>
+.qz{padding-block:clamp(40px,6vw,72px) clamp(72px,9vw,112px);max-width:760px}
+.qz h2{font-size:clamp(34px,5vw,52px);line-height:1.07;margin:10px 0 8px;letter-spacing:-.005em}
+.qz .meta{color:var(--gray);font-size:17px;margin-bottom:28px}
+.qz-start{background:var(--fog);border-radius:28px;padding:clamp(24px,5vw,40px)}
+.qz-start h3{font-size:21px;margin:0 0 14px}
+.qz-start .fbar{margin-bottom:24px}
+.qz-start .row2{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.qz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-size:15px;color:var(--gray);font-variant-numeric:tabular-nums}
+.qz-bar{height:4px;border-radius:9999px;background:var(--smoke);margin-bottom:22px;overflow:hidden}.qz-bar i{display:block;height:100%;background:var(--blue);transition:width .4s}
+.qz-img{display:block;width:100%;height:auto;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--ash)}
+.qz details{margin-bottom:14px}.qz summary{cursor:pointer;color:var(--link);font-size:15px;padding:8px 0;list-style:none}.qz summary::-webkit-details-marker{display:none}
+.qz details[open] summary{margin-bottom:8px}
+.qz-ch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+.qz-ch button{height:56px;border-radius:9999px;border:0;background:var(--smoke);color:var(--ink);font-size:22px;cursor:pointer;transition:background-color .2s,color .2s}
+.qz-ch button:hover:not(:disabled){background:var(--ash)}
+.qz-ch button:disabled{cursor:default}
+.qz-ch button.ok{background:var(--ink);color:var(--onink)}
+.qz-ch button.no{box-shadow:inset 0 0 0 2px var(--ember);color:var(--ember);background:transparent}
+.qz-fb{background:var(--fog);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.qz-fb b{font-size:19px;display:block;margin-bottom:6px}.qz-fb p{margin:0;color:var(--char);font-size:15px;line-height:1.7;white-space:pre-line}
+.qz-end{background:var(--fog);border-radius:28px;padding:clamp(24px,5vw,40px);text-align:center}
+.qz-end .big{font-family:var(--fd);font-size:clamp(56px,10vw,80px);font-weight:600;line-height:1}
+.qz-end p{color:var(--gray);margin:10px 0 24px}
+.qz-end .row2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.qz-wr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 22px}.qz-wr span{background:var(--white);border-radius:9999px;padding:4px 12px;font-size:14px}
+</style>
+<section id="quizv" class="hide"><div class="wrap qz">
+  <button class="back" id="qback">‹ 목록으로</button>
+  <div id="qzBody"></div>
+</div></section>
+
+<style>
 .faq{background:var(--page);padding:clamp(72px,9vw,112px) 0;border-top:1px solid var(--smoke)}
 .faq h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;margin-bottom:32px}
 .faq .list{background:var(--fog);border-radius:28px;padding:8px clamp(22px,4vw,40px);max-width:820px}
@@ -549,6 +581,52 @@ function secBody(si){
   return s.it.map(it=>`<div class="ans-row${SEEN[bkey(bkSlug,si,it[0])]?' seen':''}" data-n="${it[0]}"><span class="no">${it[0]}번</span><span class="a">${esc(it[1])}</span>${it[2]?`<button class="xb" aria-expanded="false">해설</button><p class="hide">${esc(it[2])}</p>`:''}</div>`).join("");
 }
 function updCnt(box,si){const s=bk.secs[si],sn=s.it.filter(it=>SEEN[bkey(bkSlug,si,it[0])]).length,c=box.querySelector(".cnt");c.textContent=`${sn}/${s.it.length}`;c.classList.toggle("done",sn===s.it.length);bookHead()}
+
+const GICHUL={"철산중":"cheolsan","광명중":"gwangmyeong"};
+const GC={};
+function loadGc(slug){return GC[slug]||(GC[slug]=fetch(`gichul-${slug}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete GC[slug];throw e}))}
+const WRONG=(()=>{try{return JSON.parse(localStorage.getItem('chaoreum-wrong')||'{}')||{}}catch(e){return {}}})();
+function saveWrong(){try{localStorage.setItem('chaoreum-wrong',JSON.stringify(WRONG))}catch(e){}}
+let gc=null,gcSlug='',qset=[],qi=0,qscore=0,qwrong=[],qcount=10;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function openQuiz(){
+  gcSlug=GICHUL[me.school];show("quizv");$("#qzBody").innerHTML='<div class="empty">불러오는 중이에요…</div>';
+  loadGc(gcSlug).then(d=>{gc=d;quizStart()}).catch(()=>{$("#qzBody").innerHTML='<div class="empty">기출을 불러오지 못했어요. 잠시 뒤 다시 열어 줘요.</div>'});
+}
+function quizStart(){
+  const w=(WRONG[gcSlug]||[]).length,N=gc.items.length;
+  $("#qzBody").innerHTML=`<h2>작년 기출 랜덤 풀기</h2><div class="meta">${esc(me.school)} ${esc(gc.title)} · 객관식 ${N}문항</div>
+  <div class="qz-start"><h3>몇 문제 풀까요?</h3><div class="fbar" id="qzN">${[5,10,N].map(k=>`<button aria-pressed="${k===Math.min(qcount,N)}" data-k="${k}">${k===N?`전체 ${N}`:k}문제</button>`).join("")}</div>
+  <div class="row2"><button class="pill" id="qzGo">랜덤으로 시작</button>${w?`<button class="ghost" id="qzRetry">오답 다시 풀기 (${w})</button>`:""}</div>
+  <p class="note" style="margin-top:18px;color:var(--gray);font-size:13px">문항 순서는 매번 섞여요. 틀린 문제는 이 기기에 모아 두었다가 다시 풀 수 있어요.</p></div>`;
+}
+let pSeen=new Set();
+function quizRun(list){qset=list;qi=0;qscore=0;qwrong=[];pSeen=new Set();quizQ()}
+function quizQ(){
+  const it=qset[qi],T=qset.length;
+  $("#qzBody").innerHTML=`<div class="qz-top"><span>${qi+1} / ${T}</span><span>작년 ${it.n}번</span></div><div class="qz-bar"><i style="width:${qi/T*100}%"></i></div>
+  ${it.p?`<details${pSeen.has(it.p)?"":" open"}><summary>${pSeen.has(it.p)?"앞에서 본 지문 다시 보기":"지문 접기 / 펼치기"}</summary><img class="qz-img" src="${it.p}" alt="${it.n}번 문항 지문" loading="lazy"></details>`:""}
+  <img class="qz-img" src="${it.q}" alt="작년 기말고사 ${it.n}번 문항">
+  <div class="qz-ch" role="group" aria-label="답 고르기">${[1,2,3,4,5].map(k=>`<button data-k="${k}" aria-label="${k}번">${CIRC[k-1]}</button>`).join("")}</div>
+  <div id="qzFb"></div>`;
+  if(it.p)pSeen.add(it.p);replay($("#qzBody"),"go-next");scrollTo({top:0});
+}
+function quizPick(k){
+  const it=qset[qi],ok=k===it.a;
+  for(const b of document.querySelectorAll(".qz-ch button")){b.disabled=true;const v=+b.dataset.k;if(v===it.a)b.classList.add("ok");else if(v===k)b.classList.add("no")}
+  const W=new Set(WRONG[gcSlug]||[]);if(ok){qscore++;W.delete(it.n)}else{qwrong.push(it.n);W.add(it.n)}WRONG[gcSlug]=[...W].sort((a,b)=>a-b);saveWrong();
+  const last=qi===qset.length-1;
+  $("#qzFb").innerHTML=`<div class="qz-fb"><b>${ok?"맞았어요.":`아쉬워요. 정답은 ${CIRC[it.a-1]}이에요.`}</b>${it.x?`<p>${esc(it.x)}</p>`:`<p>해설이 궁금하면 아래에서 질문을 남겨 줘요.</p>`}</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="pill" id="qzNext">${last?"결과 보기":"다음 문제"}</button><button class="tl" id="qzAsk">이 문제 질문하기</button></div>`;
+  $("#qzFb").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function quizEnd(){
+  const T=qset.length,w=(WRONG[gcSlug]||[]).length;
+  $("#qzBody").innerHTML=`<h2>다 풀었어요</h2><div class="meta">${esc(me.school)} 작년 기출</div><div class="qz-end"><div class="big">${qscore} / ${T}</div><p>${qscore===T?"전부 맞혔어요. 다른 문항도 섞어서 풀어 봐요.":"틀린 문제는 오답 목록에 모아 뒀어요."}</p>
+  ${qwrong.length?`<div class="qz-wr">${qwrong.map(n=>`<span>${n}번</span>`).join("")}</div>`:""}
+  <div class="row2"><button class="pill" id="qzAgain">새로 섞어서 풀기</button>${w?`<button class="ghost" id="qzRetry">오답 다시 풀기 (${w})</button>`:""}</div></div>`;
+  scrollTo({top:0});
+}
 const SCODE={"철산중":"철","광명중":"광","소하중":"소","하안중":"하"};
 const FAQ=[
  {a:"문학",q:"위기랑 절정이 자꾸 헷갈려요.",t:"소설의 구성은 발단 → 전개 → 위기 → 절정 → 결말 순서로 진행돼요. 위기는 갈등이 깊어지면서 사건이 새로운 국면으로 넘어가는 단계이고, 절정은 갈등이 가장 높아지면서 해결의 실마리가 드러나는 전환점이에요.\n판별법: 그 장면 바로 뒤에 갈등이 풀리기 시작하면 절정, 상황이 더 꼬이고 긴장만 커지면 위기예요. 「동백꽃」에서 화가 난 ‘나’가 점순이네 닭을 때려죽이는 장면이 절정인 것도, 그 일을 계기로 둘의 갈등이 풀리기 때문이에요.\n시험 선지에서 ‘갈등이 최고조에 이른다’, ‘사건이 전환된다’는 절정, ‘갈등이 심화된다’, ‘새로운 사건이 일어난다’는 위기를 가리키는 표현이에요."},
@@ -579,7 +657,7 @@ function reveal(){for(const el of document.querySelectorAll('.rv:not(.in)'))io?i
 function replay(el,c){el.classList.remove('view-in','go-next','go-prev');void el.offsetWidth;el.classList.add(c)}
 const store={get(){try{return localStorage.getItem("chaoreum-sid")}catch(e){return null}},set(v){try{v?localStorage.setItem("chaoreum-sid",v):localStorage.removeItem("chaoreum-sid")}catch(e){}}};
 
-function show(id){for(const s of ["gate","main","sheet","study","bookv"])$("#"+s).classList.toggle("hide",s!==id);scrollTo(0,0);if(id!=="gate")replay($("#"+id),"view-in");requestAnimationFrame(reveal)}
+function show(id){for(const s of ["gate","main","sheet","study","bookv","quizv"])$("#"+s).classList.toggle("hide",s!==id);scrollTo(0,0);if(id!=="gate")replay($("#"+id),"view-in");requestAnimationFrame(reveal)}
 function enter(sid){
   const s=STUDENTS[sid];
   if(!s){$("#msg").textContent=sid.length!==5?"학번 5자리를 넣어줘요. 앞자리 0도 같이 써요.":"명단에 없는 학번이에요. 숫자를 다시 확인하거나 선생님께 물어봐요.";return}
@@ -596,7 +674,7 @@ function renderGroups(){
     ts.filter(t=>t.type===ty).map((t,i)=>`<button style="--d:${i*.08}s" class="rv t${t.open?"":" lock"}" data-t="${esc(t.id)}" ${t.open?"":"aria-disabled=true"}><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${t.items.length}문항</span>${t.open?"<i>정답·유형 보기 ›</i>":"<em class=badge>곧 공개</em>"}</button>`).join("")
   }</div></div>`).join(""):`<div class="empty">아직 올라온 시험이 없어요.</div>`;
   $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">개념 공부</h3><div class="cpts">${cs.map((c,i)=>`<button style="--d:${Math.min(i,8)*.05}s" class="rv cp" data-c="${c.id}"><small>${esc(c.area)}</small><b>${esc(c.title)}</b>${SEEN["c:"+c.id]?"<em class=ck>✓ 봤어요</em>":""}</button>`).join("")}</div></div>`);
-  $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">우리 학교 교재</h3><button class="mybook rv" id="openBook"><img src="cover-${COVER[me.school]}.jpg" alt="" width="640" height="905"><span class="mbt"><b>${esc(me.school)} 기말 대비 교재</b><span class="sub">단원별 소단원·대단원 평가, 실전·고난도 문제 정답과 해설</span><i>정답·해설 보기 ›</i></span></button></div>`);
+  $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">우리 학교 교재</h3><button class="mybook rv" id="openBook"><img src="cover-${COVER[me.school]}.jpg" alt="" width="640" height="905"><span class="mbt"><b>${esc(me.school)} 기말 대비 교재</b><span class="sub">단원별 소단원·대단원 평가, 실전·고난도 문제 정답과 해설</span><i>정답·해설 보기 ›</i></span></button>${GICHUL[me.school]?`<button class="mybook rv" id="openQuiz" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><span class="mbt"><b>작년 기출 랜덤 풀기</b><span class="sub">2025년 2학기 기말고사 문항을 섞어서 풀고 바로 채점해요. 틀린 문제는 모아서 다시 풀 수 있어요.</span><i>문제 풀기 ›</i></span></button>`:""}</div>`);
 }
 function open(id,n=0){
   cur=TESTS.find(t=>t.id===id);if(!cur||!cur.open)return;idx=n;
@@ -675,7 +753,7 @@ $("#sback").addEventListener("click",()=>{if(me){renderGroups();renderStat()}sho
 $("#keyForm").addEventListener("submit",e=>{e.preventDefault();enter($("#sid").value.replace(/\D/g,""))});
 $("#out").addEventListener("click",()=>{store.set(null);me=null;$("#who").classList.add("hide");$("#sid").value="";show("gate");$("#sid").focus()});
 $("#home").addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate")});
-$("#groups").addEventListener("click",e=>{if(e.target.closest("#openBook"))return openBook();const c=e.target.closest(".cp");if(c)return openC(c.dataset.c);const b=e.target.closest(".t");if(b)open(b.dataset.t)});
+$("#groups").addEventListener("click",e=>{if(e.target.closest("#openBook"))return openBook();if(e.target.closest("#openQuiz"))return openQuiz();const c=e.target.closest(".cp");if(c)return openC(c.dataset.c);const b=e.target.closest(".t");if(b)open(b.dataset.t)});
 $("#results").addEventListener("click",e=>{const b=e.target.closest(".r");if(!b)return;if(b.dataset.c)return openC(b.dataset.c);open(b.dataset.t,+b.dataset.n)});
 $("#q").addEventListener("input",e=>search(e.target.value));
 $("#nums").addEventListener("click",e=>{const b=e.target.closest("button");if(b){const n=+b.dataset.n;dir=Math.sign(n-idx);idx=n;renderCard()}});
@@ -706,6 +784,17 @@ $("#myCover").addEventListener("click",()=>{if(me)openBook()});
 for(const f of document.querySelectorAll(".shelf .book")){f.tabIndex=0;f.setAttribute("role","button");const go=()=>{$("#msg").textContent="학번을 넣으면 우리 학교 교재 정답·해설이 열려요.";$("#sid").focus();scrollTo({top:0,behavior:"smooth"})};f.addEventListener("click",go);f.addEventListener("keydown",e=>{if(e.key==="Enter")go()})}
 $("#cSeen").addEventListener("click",()=>{const c=clist[ci],k='c:'+c.id;if(SEEN[k])delete SEEN[k];else SEEN[k]=1;saveSeen();seenLabel()});
 function seenLabel(){const c=clist[ci];$("#cSeen").textContent=SEEN['c:'+c.id]?"다 봤어요 ✓ (취소하려면 누르기)":"이 개념 다 봤어요"}
+
+$("#qzBody").addEventListener("click",e=>{
+  const n=e.target.closest("#qzN button");if(n){qcount=+n.dataset.k;for(const b of document.querySelectorAll("#qzN button"))b.setAttribute("aria-pressed",String(b===n));return}
+  if(e.target.closest("#qzGo")||e.target.closest("#qzAgain"))return quizRun(shuffle(gc.items).slice(0,Math.min(qcount,gc.items.length)));
+  if(e.target.closest("#qzRetry")){const W=new Set(WRONG[gcSlug]||[]);return quizRun(shuffle(gc.items.filter(it=>W.has(it.n))))}
+  const c=e.target.closest(".qz-ch button");if(c&&!c.disabled)return quizPick(+c.dataset.k);
+  if(e.target.closest("#qzNext")){if(qi<qset.length-1){qi++;quizQ()}else quizEnd();return}
+  if(e.target.closest("#qzAsk")){$("#dlgS").textContent=`${me.name} · 작년 기출 ${qset[qi].n}번 · 학번 ${me.sid}`;$("#dlgQ").value="";$("#dlgDone").textContent="";$("#dlg").classList.remove("hide");$("#dlgQ").focus()}
+});
+$("#qback").addEventListener("click",()=>{renderGroups();renderStat();show("main")});
+document.addEventListener("keydown",e=>{if(!$("#quizv").classList.contains("hide")&&/^[1-5]$/.test(e.key)&&$("#dlg").classList.contains("hide")){const b=document.querySelector(`.qz-ch button[data-k="${e.key}"]`);if(b&&!b.disabled)b.click()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#dlg").classList.add("hide")});
 const saved=store.get();if(saved&&STUDENTS[saved])enter(saved);
 }
