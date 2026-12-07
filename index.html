@@ -385,6 +385,9 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .qz-opt{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;text-align:left;border:0;border-radius:14px;background:var(--smoke);padding:13px 16px;font:inherit;font-size:16px;line-height:1.55;color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s}
 .qz-opt .cn{font-size:18px;line-height:1.4}
 .qz-opt:hover:not(:disabled){background:var(--ash)}
+.qz-opt.sel,.qz-ch button.sel,.qz-ox button.sel{box-shadow:inset 0 0 0 2px var(--blue);background:var(--white)}
+.qz-lock{background:var(--white);border-radius:14px;padding:14px 18px;margin:0 0 20px;font-size:15px;line-height:1.6;color:var(--char)}.qz-lock b{display:block;color:var(--ink);margin-bottom:2px}
+.qz-rv{list-style:none;padding:0;margin:0 0 22px;text-align:left;display:grid;gap:8px}.qz-rv li{background:var(--white);border-radius:12px;padding:12px 16px;font-size:15px}.qz-rv .h{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}.qz-rv .h b{min-width:40px}.qz-rv .x{color:var(--ember);font-weight:600}.qz-rv details{margin-top:6px}.qz-rv summary{cursor:pointer;color:var(--link)}.qz-rv p{margin:6px 0 0;white-space:pre-line;color:var(--char);line-height:1.7}
 .qz-opt:disabled{cursor:default}
 .qz-opt.ok,.qz-ox button.ok{background:var(--ink);color:var(--onink)}
 .qz-opt.no,.qz-ox button.no{box-shadow:inset 0 0 0 2px var(--ember);background:transparent}
@@ -533,8 +536,8 @@ const RAW=[
   ["문법","객관식","품사·형태소","3"],["문법","객관식","품사","223"],["문법","객관식","형태소","4"],["문법","객관식","단어의 짜임","33"],["문법","객관식","품사·단어의 짜임·새말","5"],["화작","객관식","토의","5"],["화작","객관식","주장하는 글 쓰기","1"],["문학","객관식","「하늘은 맑건만」","255"],["독서","객관식","라곰·중용 글","441"],["독서","객관식","「모든 치킨은 옳을까」","1234"],["화작","객관식","매체를 통한 소통","43"],["문법","서술형","서술형",2]]},
  {id:"gm-fin2",school:"광명중",type:"파이널 테스트",title:"파이널 테스트 2차",sub:"문법·토의·「하늘은 맑건만」·2단원",seg:[
   ["문법", "객관식", "품사", "4352142"],["문법", "객관식", "형태소", "5"],["문법", "객관식", "단어의 짜임", "32"],["문법", "객관식", "새말", "14"],["화작", "객관식", "토의", "2"],["화작", "객관식", "주장하는 글 쓰기", "5"],["문학", "객관식", "「하늘은 맑건만」", "14325"],["독서", "객관식", "「모든 치킨은 옳을까」", "4115"],["독서", "객관식", "추론하며 읽기", "323"],["화작", "객관식", "추론하며 듣기", "51"],["화작", "객관식", "매체를 통한 소통", "24"],["문법", "서술형", "서술형", 2],["독서", "서술형", "서술형", 1]]},
- {id:"gm-fin3",school:"광명중",type:"파이널 테스트",title:"파이널 테스트 3차",sub:"문법·토의·「하늘은 맑건만」·2단원",seg:[
-  ["문법","객관식","품사·형태소","2"],["문법","객관식","품사","451"],["문법","객관식","형태소","3"],["문법","객관식","단어의 짜임·새말","5"],["문법","객관식","단어의 짜임","2"],["문법","객관식","품사·단어의 짜임·새말","4"],["화작","객관식","토의","3"],["화작","객관식","주장하는 글 쓰기","5"],["문학","객관식","「하늘은 맑건만」","432"],["독서","객관식","추론하며 읽기","421"],["독서","객관식","「모든 치킨은 옳을까」","5312"],["화작","객관식","매체를 통한 소통","35"],["문법","서술형","서술형",2]]},
+ {id:"gm-fin3",lock:true,school:"광명중",type:"파이널 테스트",title:"파이널 테스트 3차",sub:"문법·토의·「하늘은 맑건만」·2단원",seg:[
+  ["문법","객관식","품사·형태소","0"],["문법","객관식","품사","000"],["문법","객관식","형태소","0"],["문법","객관식","단어의 짜임·새말","0"],["문법","객관식","단어의 짜임","0"],["문법","객관식","품사·단어의 짜임·새말","0"],["화작","객관식","토의","0"],["화작","객관식","주장하는 글 쓰기","0"],["문학","객관식","「하늘은 맑건만」","000"],["독서","객관식","추론하며 읽기","000"],["독서","객관식","「모든 치킨은 옳을까」","0000"],["화작","객관식","매체를 통한 소통","00"],["문법","서술형","서술형",2]]},
  {id:"gm-g1",school:"광명중",type:"5주완성 문법숙제",title:"1주 기본 다지기",sub:"단어의 갈래·단어의 짜임",seg:[
   ["문법", "OX", "품사·단어의 짜임", "OOXOXOXOOX"],["문법", "빈칸", "품사·단어의 짜임", ["체언", "대명사", "용언", "활용", "감탄사", "매우", "손", "웃- / -음|웃-, -음", "합성어", "다듬기|우리말로 다듬기"]],["문법", "객관식", "품사·단어의 짜임", "221511455553154323143312424243"]]},
  {id:"gm-g2",school:"광명중",type:"5주완성 문법숙제",title:"2주 개념 굳히기",sub:"단어의 갈래·단어의 짜임",seg:[
@@ -719,7 +722,19 @@ let qz=null,qset=[],qi=0,qscore=0,qwrong=[],qcount=10,qf="전체",qmode="",qcs=0
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const rich=s=>esc(s==null?"":s).replace(/&lt;(\/?)u&gt;/g,"<$1u>");
 const norm=s=>String(s).toLowerCase().replace(/[\s,.·/()\[\]~'"‘’“”「」『』-]/g,"");
-function fromText(d){return d.items.map(it=>({...it,a:String(it.a),pk:it.p||null,P:it.p?d.passages[it.p]:null}))}
+function unseal(s,k){const b=atob(s),kk=new TextEncoder().encode(k),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^kk[i%kk.length];return JSON.parse(new TextDecoder().decode(u))}
+function fromText(d){return d.items.map(it0=>{const it=it0.e?{...it0,...unseal(it0.e,d.id+":"+it0.n)}:it0;return {...it,a:String(it.a),pk:it.p||null,P:it.p?d.passages[it.p]:null}})}
+/* 과제용 잠금 시험: 전 문항을 다 풀기 전에는 정답·해설을 보여 주지 않음 */
+const DONE=(()=>{try{return JSON.parse(localStorage.getItem('chaoreum-done')||'{}')||{}}catch(e){return {}}})();
+const isLock=t=>!!(t&&t.lock);
+function isDone(key){return !!(me&&(DONE[me.sid]||{})[key])}
+function markDone(key){if(!me)return;(DONE[me.sid]=DONE[me.sid]||{})[key]=1;try{localStorage.setItem('chaoreum-done',JSON.stringify(DONE))}catch(e){}}
+const objN=t=>t.items.filter(i=>i.f!=="서술형").length;
+function serverDone(t){
+  if(!ASK_URL||!me)return Promise.resolve(false);const sid=me.sid;
+  return fetch(`${ASK_URL}?sid=${sid}`).then(r=>r.json()).then(srv=>{const ok=Array.isArray(srv)&&srv.some(r=>r.key===t.id&&+r.t>=objN(t));if(ok&&me&&me.sid===sid)markDone(t.id);return ok}).catch(()=>false);
+}
+let qans={};
 const qzLoading=()=>{$("#qzBody").innerHTML='<div class="empty">불러오는 중이에요…</div>'};
 function openQuiz(){
   const slug=GICHUL[me.school];show("quizv");qzLoading();
@@ -728,11 +743,19 @@ function openQuiz(){
 }
 function openSolve(t){
   show("quizv");qzLoading();
-  loadJ(`qz/${t.id}.json`).then(d=>{qz={key:t.id,title:`${t.title} 풀기`,meta:`${me.school} ${t.type}`,random:false,back:t.id,ask:t.title,items:fromText(d)};qf="전체";qr=0;quizStart()})
+  loadJ(`qz/${t.id}.json`).then(d=>{qz={key:t.id,title:`${t.title} 풀기`,meta:`${me.school} ${t.type}`,random:false,back:t.id,ask:t.title,items:fromText(d),lock:isLock(t)};qf="전체";qr=0;quizStart()})
     .catch(()=>{$("#qzBody").innerHTML='<div class="empty">이 시험은 아직 문제가 올라오지 않았어요. 정답·유형은 시험 목록에서 볼 수 있어요.</div>'});
 }
 function qpool(){return qz.items.filter(i=>qf==="전체"||i.f===qf)}
 function quizStart(){
+  if(qz.lock&&!isDone(qz.key)){
+    const pg=getProg(),N=qz.items.length;
+    $("#qzBody").innerHTML=`<h2>${esc(qz.title)}</h2><div class="meta">${esc(qz.meta)} · ${N}문항 · 과제</div>
+    <div class="qz-start"><div class="qz-lock"><b>${N}문제를 끝까지 다 풀어야 채점돼요</b>푸는 동안에는 맞았는지 알려 주지 않아요. 마지막 문제까지 고르고 제출하면 점수와 정답·해설이 한꺼번에 열려요. 앞 문제로 돌아가 답을 바꿀 수 있어요.</div>
+    ${pg?`<div class="qz-resume"><b>풀던 문제가 있어요</b><span>${pg.list.length}문제 중 ${pg.qi}문제 풀었어요 · ${fmtD(pg.at)}</span><button class="pill" id="qzResume">이어 풀기 (${pg.qi+1}번째부터)</button></div>`:""}
+    <div class="row2"><button class="${pg?"ghost":"pill"}" id="qzLockGo">처음부터 풀기</button></div></div>`;
+    return;
+  }
   const fs=[...new Set(qz.items.map(i=>i.f))],W=new Set(WRONG[qz.key]||[]),N=qz.items.length;
   if(!fs.includes(qf))qf="전체";
   const P=qpool(),w=P.filter(i=>W.has(i.n)).length,pg=getProg();
@@ -751,11 +774,11 @@ function qsel(){const g=qsegs(qpool());return g[Math.min(qr,g.length-1)]}
 function progAll(){try{return JSON.parse(localStorage.getItem("chaoreum-prog")||"{}")||{}}catch(e){return {}}}
 function getProg(){if(!me)return null;const g=(progAll()[me.sid]||{})[qz.key];if(!g||!g.list.every(n=>qz.items.some(i=>i.n===n)))return null;return g.qi>0&&g.qi<g.list.length?g:null}
 function setProg(v){if(!me)return;const A=progAll(),S=A[me.sid]=A[me.sid]||{};if(v)S[qz.key]=v;else delete S[qz.key];try{localStorage.setItem("chaoreum-prog",JSON.stringify(A))}catch(e){}}
-function quizResume(){const g=getProg();if(!g)return quizStart();qset=g.list.map(n=>qz.items.find(i=>i.n===n));qi=g.qi;qscore=g.s;qwrong=g.w.slice();qmode=g.mode||"";pSeen=new Set();quizQ()}
-function quizRun(list){if(!list.length)return;qset=list;qi=0;qscore=0;qwrong=[];pSeen=new Set();quizQ()}
+function quizResume(){const g=getProg();if(!g)return quizStart();qset=g.list.map(n=>qz.items.find(i=>i.n===n));qi=g.qi;qscore=g.s;qwrong=g.w.slice();qmode=g.mode||"";qans=g.ans||{};qz.blind=!!g.blind&&!isDone(qz.key);pSeen=new Set();quizQ()}
+function quizRun(list){if(!list.length)return;qset=list;qi=0;qscore=0;qwrong=[];qans={};qz.blind=!!(qz.lock&&!isDone(qz.key));pSeen=new Set();quizQ()}
 function quizQ(){
   const it=qset[qi],T=qset.length;
-  setProg(qi>0?{list:qset.map(i=>i.n),qi,s:qscore,w:qwrong,mode:qmode,at:Date.now()}:null);
+  setProg(qi>0?{list:qset.map(i=>i.n),qi,s:qscore,w:qwrong,mode:qmode,at:Date.now(),ans:qans,blind:!!qz.blind}:null);
   let psg="";
   if(it.P){const seen=pSeen.has(it.pk),P=it.P;psg=`<details class="qz-pd"${seen?"":" open"}><summary>${seen?"앞에서 본 지문 다시 보기":"지문 접기 / 펼치기"}</summary>${P.img?`<img class="qz-img" src="${esc(P.img)}" alt="${it.n}번 문항 지문" loading="lazy">`:`<div class="qz-psg">${rich(P)}</div>`}</details>`}
   const stem=it.imgQ?`<img class="qz-img" src="${esc(it.imgQ)}" alt="${it.n}번 문항">`
@@ -767,6 +790,7 @@ function quizQ(){
   else ans=`<div class="qz-ch" role="group" aria-label="답 고르기">${[1,2,3,4,5].map(k=>`<button data-k="${k}" aria-label="${k}번">${CIRC[k-1]}</button>`).join("")}</div>`;
   $("#qzBody").innerHTML=`<div class="qz-top"><span>${qi+1} / ${T}</span><span>${esc(it.f)}</span></div><div class="qz-bar"><i style="width:${qi/T*100}%"></i></div>${psg}${stem}${ans}<div id="qzFb"></div>`;
   if(it.pk)pSeen.add(it.pk);replay($("#qzBody"),"go-next");scrollTo({top:0});
+  if(qz.blind){if(it.f==="빈칸"&&qans[it.n]!=null)$("#qzIn").value=qans[it.n];blindFb(it)}
   if(it.f==="빈칸")setTimeout(()=>$("#qzIn")&&$("#qzIn").focus({preventScroll:true}),50);
 }
 function showAns(it){
@@ -774,8 +798,14 @@ function showAns(it){
   if(it.f==="빈칸")return it.a.split("|")[0];
   return it.a;
 }
+function blindFb(it){
+  const has=qans[it.n]!=null,last=qi===qset.length-1;
+  for(const b of document.querySelectorAll(".qz-opt,.qz-ch button,.qz-ox button"))b.classList.toggle("sel",has&&b.dataset.k===qans[it.n]);
+  $("#qzFb").innerHTML=`<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">${has?`<button class="pill" id="qzNext">${last?"제출하고 채점하기":"다음 문제"}</button>`:""}${qi>0?`<button class="ghost" id="qzPrev">이전 문제</button>`:""}</div>`;
+}
 function quizPick(k){
   const it=qset[qi];let ok,mine="";
+  if(qz.blind){if(it.f==="빈칸"){const v=$("#qzIn").value.trim();if(!v)return $("#qzIn").focus();qans[it.n]=v}else qans[it.n]=String(k);setProg({list:qset.map(i=>i.n),qi,s:0,w:[],mode:qmode,at:Date.now(),ans:qans,blind:true});return blindFb(it)}
   if(it.f==="빈칸"){
     const v=$("#qzIn").value.trim();if(!v)return $("#qzIn").focus();mine=v;
     ok=it.a.split("|").some(a=>norm(a)===norm(v));$("#qzIn").disabled=true;$("#qzBl button").disabled=true;
@@ -796,10 +826,20 @@ function qmark(it,ok){
 }
 function quizEnd(){
   setProg(null);
+  let review="";
+  if(qz.blind){
+    if(qset.some(it=>qans[it.n]==null)){qi=qset.findIndex(it=>qans[it.n]==null);return quizQ()}
+    qscore=0;qwrong=[];
+    const rows=qset.map(it=>{const v=qans[it.n],ok=it.f==="빈칸"?it.a.split("|").some(a=>norm(a)===norm(v)):(it.f==="OX"?[it.a]:it.a.split("·")).includes(v);qmark(it,ok);
+      const sh=x=>it.f==="객관식"?String(x).split("·").map(k=>CIRC[k-1]||k).join(", "):String(x).split("|")[0];
+      return `<li><div class="h"><b>${it.n}번</b><span>내 답 ${esc(sh(v))}</span><span>정답 ${esc(showAns(it))}</span>${ok?"<span>맞음</span>":`<span class="x">틀림</span>`}</div>${it.x?`<details${ok?"":" open"}><summary>해설</summary><p>${rich(it.x.replace(/(\S) (?=[①②③④⑤] )/g,"$1\n"))}</p></details>`:""}</li>`}).join("");
+    review=`<h3 style="text-align:left;margin:8px 0 12px">문항별 정답과 해설</h3><ul class="qz-rv">${rows}</ul>`;
+    qz.blind=false;markDone(qz.key);qans={};
+  }
   const T=qset.length,W=new Set(WRONG[qz.key]||[]),w=qpool().filter(i=>W.has(i.n)).length;
   $("#qzBody").innerHTML=`<h2>다 풀었어요</h2><div class="meta">${esc(qz.meta)} · ${esc(qz.title.replace(/ 풀기$/,""))}</div><div class="qz-end"><div class="big">${qscore} / ${T}</div><p>${qscore===T?"전부 맞혔어요.":"틀린 문제는 오답 목록에 모아 뒀어요."}</p>
   ${qwrong.length?`<div class="qz-wr">${qwrong.map(n=>`<span>${n}번</span>`).join("")}</div>`:""}
-  <div class="row2"><button class="pill" id="qzAgain">${qz.random?"새로 섞어서 풀기":"처음 화면으로"}</button>${w?`<button class="ghost" id="qzRetry">틀린 문제만 (${w})</button>`:""}<button class="tl" id="qzRec">내 기록 보기</button></div></div>`;
+  <div class="row2"><button class="pill" id="qzAgain">${qz.random?"새로 섞어서 풀기":"처음 화면으로"}</button>${w?`<button class="ghost" id="qzRetry">틀린 문제만 (${w})</button>`:""}<button class="tl" id="qzRec">내 기록 보기</button></div>${review}</div>`;
   scrollTo({top:0});
   const name=(/-g\d$/.test(qz.key)?"문법숙제 ":"")+qz.ask,wr=qwrong.slice().sort((a,b)=>a-b);
   if(me){const H=loadHist();(H[me.sid]=H[me.sid]||[]).push({at:Date.now(),key:qz.key,name,mode:qmode,s:qscore,t:T,w:wr});H[me.sid]=H[me.sid].slice(-300);saveHist(H)}
@@ -815,7 +855,7 @@ function openRec(){
     if(!me||me.sid!==sid||!Array.isArray(srv))throw 0;
     const same=(a,b)=>a.name===b.name&&a.s===b.s&&a.t===b.t&&Math.abs(a.at-b.at)<15*60000;
     const all=[...srv.map(r=>({...r,key:r.key||(local.find(l=>same(l,r))||{}).key||""})),...local.filter(l=>!srv.some(r=>same(l,r)))].sort((a,b)=>a.at-b.at);
-    for(const r of all)if(r.key&&!(r.key in WRONG))WRONG[r.key]=r.w.slice();
+    for(const r of all){if(r.key&&!(r.key in WRONG))WRONG[r.key]=r.w.slice();const lt=TESTS.find(x=>x.id===r.key);if(isLock(lt)&&+r.t>=objN(lt))markDone(r.key)}
     renderRec(all,false);
   }).catch(()=>renderRec(local,false));
 }
@@ -900,13 +940,16 @@ function myC(){return CONCEPTS.filter(c=>c.s.includes(SCODE[me.school]))}
 function renderGroups(){
   const cs=myC(),ts=mine(),types=[...new Set(ts.map(t=>t.type))];
   $("#groups").innerHTML=types.length?types.map(ty=>`<div class="group"><h3 class="rv">${esc(ty)}</h3><div class="tiles">${
-    ts.filter(t=>t.type===ty).map((t,i)=>`<button style="--d:${i*.08}s" class="rv t${t.open?"":" lock"}" data-t="${esc(t.id)}" ${t.open?"":"aria-disabled=true"}><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${t.items.length}문항</span>${t.open?(t.type==="파이널 테스트"||t.type==="5주완성 문법숙제"||t.type==="단원별 OX"||t.type==="소단원별 객관식"?`<i class="tl2"><span>정답·유형 ›</span><span class="tsolve" data-solve="${esc(t.id)}">문제 풀기 ›</span></i>`:"<i>정답·유형 보기 ›</i>"):"<em class=badge>곧 공개</em>"}</button>`).join("")
+    ts.filter(t=>t.type===ty).map((t,i)=>`<button style="--d:${i*.08}s" class="rv t${t.open?"":" lock"}" data-t="${esc(t.id)}" ${t.open?"":"aria-disabled=true"}><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${t.items.length}문항</span>${t.open?(t.type==="파이널 테스트"||t.type==="5주완성 문법숙제"||t.type==="단원별 OX"||t.type==="소단원별 객관식"?`<i class="tl2"><span>${isLock(t)&&!isDone(t.id)?"정답은 다 풀면 열려요":"정답·유형 ›"}</span><span class="tsolve" data-solve="${esc(t.id)}">문제 풀기 ›</span></i>`:"<i>정답·유형 보기 ›</i>"):"<em class=badge>곧 공개</em>"}</button>`).join("")
   }</div></div>`).join(""):`<div class="empty">아직 올라온 시험이 없어요.</div>`;
   $("#groups").insertAdjacentHTML("beforeend",`<div class="group"><h3 class="rv">개념 공부</h3><div class="cpts">${cs.map((c,i)=>`<button style="--d:${Math.min(i,8)*.05}s" class="rv cp" data-c="${c.id}"><small>${esc(c.area)}</small><b>${esc(c.title)}</b>${SEEN["c:"+c.id]?"<em class=ck>✓ 봤어요</em>":""}</button>`).join("")}</div></div>`);
   $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">우리 학교 교재</h3><button class="mybook rv" id="openBook"><img src="cover-${COVER[me.school]}.jpg" alt="" width="640" height="905"><span class="mbt"><b>${esc(me.school)} 기말 대비 교재</b><span class="sub">단원별 소단원·대단원 평가, 실전·고난도 문제 정답과 해설</span><i>정답·해설 보기 ›</i></span></button>${GICHUL[me.school]?`<button class="mybook rv" id="openQuiz" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><span class="mbt"><b>기출 유사문제 풀기</b><span class="sub">기출 유형과 비슷한 문제를 섞어서 풀고 바로 채점해요. 틀린 문제는 모아서 다시 풀 수 있어요.</span><i>문제 풀기 ›</i></span></button>`:""}${SUMMARY[me.school]?`<button class="mybook rv" id="openSum" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><span class="mbt"><b>빈칸 문제 정답</b><span class="sub">빈칸 문제 정답을 한 쪽씩 넘겨 보며 맞춰 봐요. ${SUMMARY[me.school][1]}쪽이에요.</span><i>넘겨 보기 ›</i></span></button>`:""}</div>`);
 }
 function open(id,n=0){
-  cur=TESTS.find(t=>t.id===id);if(!cur||!cur.open)return;idx=n;
+  const t0=TESTS.find(t=>t.id===id);if(!t0||!t0.open)return;
+  if(isLock(t0)&&!isDone(id)){cur=t0;show("quizv");$("#qzBody").innerHTML='<div class="empty">확인하는 중이에요…</div>';qz={back:null};return serverDone(t0).then(ok=>ok?open(id,n):openSolve(t0))}
+  if(isLock(t0)&&!t0.filled){return loadJ(`qz/${id}.json`).then(d=>{const m=fromText(d);t0.items.forEach(it=>{const q=m.find(x=>x.n===it.no);if(q)it.a=q.a});t0.filled=1;open(id,n)}).catch(()=>{})}
+  cur=t0;idx=n;
   $("#sTitle").textContent=`${me.school} ${cur.type==="5주완성 문법숙제"?"문법숙제 "+cur.title:"기말 "+cur.title}`;
   $("#sMeta").textContent=`${cur.sub} · ${cur.items.length}문항`;
   {const sb=$("#solveBtn"),tid=cur.id;sb.classList.add("hide");loadJ(`qz/${tid}.json`).then(()=>{if(cur&&cur.id===tid)sb.classList.remove("hide")}).catch(()=>{})}
@@ -1031,7 +1074,7 @@ $("#dlgGo").addEventListener("click",()=>{
   if(!ASK_URL){done.textContent="아직 전송 연결 전이에요. 선생님께 직접 물어봐 줘요.";return}
   if(Date.now()-lastAsk<20000){done.textContent="방금 보냈어요. 20초 뒤에 다시 보낼 수 있어요.";return}
   go.disabled=true;done.textContent="보내는 중이에요…";
-  fetch(ASK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({sid:me.sid,where:$("#dlgS").textContent,q})})
+  fetch(ASK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({sid:`${NAMES[me.sid]||""} ${me.sid}`.trim(),name:NAMES[me.sid]||"",where:$("#dlgS").textContent,q})})
     .then(()=>{lastAsk=Date.now();$("#dlgQ").value="";done.textContent="선생님께 보냈어요. 확인하고 답해 줄게요."})
     .catch(()=>{done.textContent="보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 줘요."})
     .finally(()=>{go.disabled=false});
@@ -1060,6 +1103,8 @@ $("#qzBody").addEventListener("click",e=>{
   const rnd=()=>{const P=qpool();return shuffle(P).slice(0,Math.min(qcount,P.length))};
   if(e.target.closest("#qzRec"))return openRec();
   if(e.target.closest("#qzResume"))return quizResume();
+  if(e.target.closest("#qzLockGo")){qmode="처음부터";return quizRun(qz.items.slice())}
+  if(e.target.closest("#qzPrev")){if(qi>0){qi--;quizQ()}return}
   const sg=qz.random?null:qsel(),fl=(qf==="전체"?"":` · ${qf}만`)+(sg&&sg.label!=="전체"?` · ${sg.label}`:"");
   if(e.target.closest("#qzGo")){qmode=(qz.random?"랜덤":"처음부터")+fl;return quizRun(qz.random?rnd():sg.list)}
   if(e.target.closest("#qzMix")){qmode="섞어서"+fl;return quizRun(shuffle(sg.list))}
@@ -1071,7 +1116,7 @@ $("#qzBody").addEventListener("click",e=>{
   if(e.target.closest("#qzAsk")){$("#dlgS").textContent=`${me.name} · ${qz.ask} ${qset[qi].n}번 · 학번 ${me.sid}`;$("#dlgQ").value="";$("#dlgDone").textContent="";$("#dlg").classList.remove("hide");$("#dlgQ").focus()}
 });
 $("#qzBody").addEventListener("submit",e=>{if(e.target.id==="qzBl"){e.preventDefault();quizPick()}});
-$("#qback").addEventListener("click",()=>{if(qz&&qz.back&&!$("#qzBody .qz-start"))return openSolve(TESTS.find(t=>t.id===qz.back));if(qz&&qz.back)return open(qz.back);renderGroups();renderStat();show("main")});
+$("#qback").addEventListener("click",()=>{if(!qz||!qz.back||(qz.lock&&!isDone(qz.key)&&$("#qzBody .qz-start"))){renderGroups();renderStat();return show("main")}if(qz&&qz.back&&!$("#qzBody .qz-start"))return openSolve(TESTS.find(t=>t.id===qz.back));if(qz&&qz.back)return open(qz.back);renderGroups();renderStat();show("main")});
 $("#solveBtn").addEventListener("click",()=>openSolve(cur));
 $("#svback").addEventListener("click",()=>show("main"));
 $("#svPrev").addEventListener("click",()=>svGo(-1));$("#svNext").addEventListener("click",()=>svGo(1));
