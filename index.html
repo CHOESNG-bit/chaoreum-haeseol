@@ -730,9 +730,11 @@ const isLock=t=>!!(t&&t.lock);
 function isDone(key){return !!(me&&(DONE[me.sid]||{})[key])}
 function markDone(key){if(!me)return;(DONE[me.sid]=DONE[me.sid]||{})[key]=1;try{localStorage.setItem('chaoreum-done',JSON.stringify(DONE))}catch(e){}}
 const objN=t=>t.items.filter(i=>i.f!=="서술형").length;
+const sidTag=sid=>`${NAMES[sid]||""} ${sid}`.trim();
+function fetchRecs(sid){const ks=[...new Set([sid,sidTag(sid)])];return Promise.all(ks.map(k=>fetch(`${ASK_URL}?sid=${encodeURIComponent(k)}`).then(r=>r.json()).then(a=>Array.isArray(a)?a:[]).catch(()=>[]))).then(L=>L.flat())}
 function serverDone(t){
   if(!ASK_URL||!me)return Promise.resolve(false);const sid=me.sid;
-  return fetch(`${ASK_URL}?sid=${sid}`).then(r=>r.json()).then(srv=>{const ok=Array.isArray(srv)&&srv.some(r=>r.key===t.id&&+r.t>=objN(t));if(ok&&me&&me.sid===sid)markDone(t.id);return ok}).catch(()=>false);
+  return fetchRecs(sid).then(srv=>{const ok=Array.isArray(srv)&&srv.some(r=>r.key===t.id&&+r.t>=objN(t));if(ok&&me&&me.sid===sid)markDone(t.id);return ok}).catch(()=>false);
 }
 let qans={};
 const qzLoading=()=>{$("#qzBody").innerHTML='<div class="empty">불러오는 중이에요…</div>'};
@@ -843,7 +845,7 @@ function quizEnd(){
   scrollTo({top:0});
   const name=(/-g\d$/.test(qz.key)?"문법숙제 ":"")+qz.ask,wr=qwrong.slice().sort((a,b)=>a-b);
   if(me){const H=loadHist();(H[me.sid]=H[me.sid]||[]).push({at:Date.now(),key:qz.key,name,mode:qmode,s:qscore,t:T,w:wr});H[me.sid]=H[me.sid].slice(-300);saveHist(H)}
-  if(ASK_URL&&me)fetch(ASK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"result",sid:me.sid,cls:`${me.ban} ${NAMES[me.sid]||""}`.trim(),test:name,mode:qmode,score:qscore,total:T,wrong:wr,key:qz.key})}).catch(()=>{});
+  if(ASK_URL&&me)fetch(ASK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"result",sid:sidTag(me.sid),name:NAMES[me.sid]||"",cls:`${me.ban} ${NAMES[me.sid]||""}`.trim(),test:name,mode:qmode,score:qscore,total:T,wrong:wr,key:qz.key})}).catch(()=>{});
 }
 function loadHist(){try{return JSON.parse(localStorage.getItem("chaoreum-hist")||"{}")||{}}catch(e){return {}}}
 function saveHist(H){try{localStorage.setItem("chaoreum-hist",JSON.stringify(H))}catch(e){}}
@@ -851,7 +853,7 @@ const fmtD=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${St
 function openRec(){
   const local=loadHist()[me.sid]||[],sid=me.sid;show("recv");renderRec(local,!!ASK_URL);
   if(!ASK_URL)return;
-  fetch(`${ASK_URL}?sid=${sid}`).then(r=>r.json()).then(srv=>{
+  fetchRecs(sid).then(srv=>{
     if(!me||me.sid!==sid||!Array.isArray(srv))throw 0;
     const same=(a,b)=>a.name===b.name&&a.s===b.s&&a.t===b.t&&Math.abs(a.at-b.at)<15*60000;
     const all=[...srv.map(r=>({...r,key:r.key||(local.find(l=>same(l,r))||{}).key||""})),...local.filter(l=>!srv.some(r=>same(l,r)))].sort((a,b)=>a.at-b.at);
@@ -1074,7 +1076,7 @@ $("#dlgGo").addEventListener("click",()=>{
   if(!ASK_URL){done.textContent="아직 전송 연결 전이에요. 선생님께 직접 물어봐 줘요.";return}
   if(Date.now()-lastAsk<20000){done.textContent="방금 보냈어요. 20초 뒤에 다시 보낼 수 있어요.";return}
   go.disabled=true;done.textContent="보내는 중이에요…";
-  fetch(ASK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({sid:`${NAMES[me.sid]||""} ${me.sid}`.trim(),name:NAMES[me.sid]||"",where:$("#dlgS").textContent,q})})
+  fetch(ASK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({sid:sidTag(me.sid),name:NAMES[me.sid]||"",where:$("#dlgS").textContent,q})})
     .then(()=>{lastAsk=Date.now();$("#dlgQ").value="";done.textContent="선생님께 보냈어요. 확인하고 답해 줄게요."})
     .catch(()=>{done.textContent="보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 줘요."})
     .finally(()=>{go.disabled=false});
