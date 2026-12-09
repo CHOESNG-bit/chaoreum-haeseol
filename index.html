@@ -80,7 +80,8 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .nav a.l{color:var(--char);text-decoration:none;opacity:.88;transition:opacity .2s}.nav a.l:hover{color:var(--ink);opacity:1}
 .who{display:flex;gap:14px;align-items:center;color:var(--char);padding-left:clamp(14px,2vw,24px);border-left:1px solid var(--ash);height:16px}
 .sumlink{display:inline-flex;align-items:center;gap:8px;margin-top:22px;text-decoration:none}.who button{background:none;border:0;color:var(--link);cursor:pointer;font-size:12px;padding:12px 0}
-@media(max-width:600px){.who span,.logo span{display:none}.logo img{height:24px}.nav .links{gap:16px}.nav a.l.wide{display:none}}
+.nav a.l,.who button{white-space:nowrap}
+@media(max-width:600px){.who span,.logo span{display:none}.logo img{height:24px}.nav .wrap{gap:14px}.nav .links{gap:16px}.nav a.l.wide{display:none}.nav:has(.who:not(.hide)) .links{display:none}.who{margin-left:auto;border-left:0;padding-left:0;gap:16px}.who button{font-size:13px}}
 </style>
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#" id="home"><img src="logo.png" alt="차오름학원" width="110" height="28"><span>자습실</span></a>
@@ -91,7 +92,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 <style>
 /* 애플 홈의 첫 타일처럼: 안개색 면, 큰 이름 + 한 줄 + 버튼, 아래에 교재 네 권을 부채처럼 */
 .herotile{background:var(--fog);overflow:hidden}
-.hero{text-align:center;padding:clamp(48px,7vw,64px) 0 0}
+.hero{text-align:center;padding-top:clamp(48px,7vw,64px);padding-bottom:0}
 .hero h1{font-size:clamp(40px,6vw,56px);line-height:1.07;letter-spacing:-.005em}
 .hero .sub{font-family:var(--fd);font-weight:400;font-size:clamp(21px,2.8vw,28px);line-height:1.14;margin:6px 0 4px}
 .hero p{font-size:17px;color:var(--gray);margin:0 auto 24px;max-width:28em}
@@ -168,9 +169,23 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 
 
 <style>
-.top{padding:clamp(64px,9vw,112px) 0 clamp(56px,7vw,80px);text-align:center}
+.top{padding:clamp(40px,5vw,56px) 0 clamp(56px,7vw,80px);text-align:center}
+.top .cover-hero{width:clamp(96px,10vw,120px);margin-bottom:20px}
 .top h2{font-size:clamp(40px,6vw,56px);line-height:1.07;letter-spacing:-.005em}
 .top p{color:var(--gray);font-size:19px;margin:14px 0 32px}
+.top .sfind{font-size:15px;margin:40px 0 12px}
+.howto{list-style:none;counter-reset:st;margin:28px auto 0;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}
+.howto li{counter-increment:st;background:var(--fog);border-radius:20px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:4px}
+.howto li::before{content:counter(st);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--onink);font-size:14px;font-weight:600;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.howto b{font-size:17px}.howto span{font-size:15px;color:var(--char);line-height:1.5}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0;max-width:760px}
+.jump button{border:0;border-radius:980px;background:var(--smoke);color:var(--ink);padding:10px 18px;font-size:15px;min-height:44px;cursor:pointer;transition:background-color .2s}
+.jump button:hover{background:var(--ash)}
+.jump .pill{background:var(--blue);color:#fff;font-weight:600}.jump .pill:hover{background:var(--blueh)}
+.group,#faq{scroll-margin-top:64px}
+@media(max-width:734px){.top{padding:36px 0 48px}.top .cover-hero{width:96px;margin-bottom:16px}.top h2{font-size:32px}
+.howto{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:20px}.howto li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:16px 18px}.howto li::before{grid-row:span 2;margin:0}
+.jump{justify-content:flex-start}}
 .search{max-width:560px;margin:0 auto;position:relative}
 .search input{width:100%;height:50px;border:0;background:var(--fog);box-shadow:inset 0 0 1px rgba(0,0,0,.11);border-radius:980px;padding:0 24px 0 50px;font-size:17px;outline:none}
 .search input:focus{box-shadow:inset 0 0 0 2px var(--blue)}
@@ -187,7 +202,13 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
     <img class="cover-hero" id="myCover" alt="" width="640" height="905">
     <div class="dday hide" id="dday"></div>
     <h2 id="clsTitle"></h2>
-    <p>몇 주 몇 번인지 검색하거나, 아래에서 시험을 골라요.</p>
+    <ol class="howto" aria-label="자습실 사용법">
+      <li><b>시험 고르기</b><span>아래 ‘문제 풀기’에서 풀 시험을 눌러요.</span></li>
+      <li><b>끝까지 풀고 제출</b><span>10문제씩 나눠 풀어도 돼요. 마지막 문제에서 ‘제출하고 채점하기’를 눌러요.</span></li>
+      <li><b>정답·해설 보기</b><span>한 시험을 다 풀면 ‘정답 모음’에 정답과 해설이 열려요.</span></li>
+    </ol>
+    <div class="jump" id="jump" aria-label="바로 가기"><button class="pill" data-j="tests">문제 풀기</button><button data-j="ans">정답 모음</button><button data-j="cpt">개념 공부</button><button data-j="book">교재 해설</button><button data-j="faq">자주 묻는 질문</button></div>
+    <p class="sfind">교재 문항 해설은 몇 주 몇 번으로 찾아요.</p>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" placeholder="예: 3주 5번, 파이널 12번" aria-label="해설 검색">
@@ -208,7 +229,10 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .t span{color:var(--gray);font-size:17px;margin-top:4px}
 .t i{margin-top:auto;font-style:normal;color:var(--link);font-size:17px}
 .t i.tl2{display:flex;flex-wrap:wrap;gap:6px 16px}
-.t .tsolve{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.t i.tl2{align-items:center;justify-content:space-between}
+.t .tsolve{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:980px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;transition:background-color .2s}.t:hover .tsolve{background:var(--blueh)}
+.t i.tl2>span:first-child{color:var(--gray);font-size:15px}
+@media(max-width:734px){.t{padding:24px 22px 22px;min-height:0;gap:2px;border-radius:22px}.t b{font-size:28px}.t span{font-size:15px}.t i{margin-top:16px}}
 .t.lock{cursor:default;background:var(--paper)}.t.lock:hover{scale:1}.t.lock b{color:var(--gray)}
 .badge{margin-top:auto;font-style:normal;font-size:14px;font-weight:600;color:var(--ember)}
 </style>
@@ -734,7 +758,7 @@ const GC={};
 function loadJ(u){return GC[u]||(GC[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete GC[u];throw e}))}
 const WRONG=(()=>{try{return JSON.parse(localStorage.getItem('chaoreum-wrong')||'{}')||{}}catch(e){return {}}})();
 function saveWrong(){try{localStorage.setItem('chaoreum-wrong',JSON.stringify(WRONG))}catch(e){}}
-let qz=null,qset=[],qi=0,qscore=0,qwrong=[],qcount=10,qf="전체",qmode="",qcs=0,qr=0,pSeen=new Set();
+let qz=null,qset=[],qi=0,qscore=0,qwrong=[],qcount=10,qf="전체",qmode="",qcs=10,qr=0,pSeen=new Set();
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const rich=s=>esc(s==null?"":s).replace(/&lt;(\/?)u&gt;/g,"<$1u>");
 const norm=s=>String(s).toLowerCase().replace(/[\s,.·/()\[\]~'"‘’“”「」『』-]/g,"");
@@ -793,7 +817,7 @@ function qpool(){return qz.items.filter(i=>qf==="전체"||i.f===qf)}
 function quizStart(){
   if(blindOn()){
     const pg=getProg(),N=qz.items.length,P=qpool(),segs=qz.split?qsegs(P):null;
-    const sbar=qz.split?`<h3>몇 문제씩 풀까요?</h3><div class="fbar" id="qzC">${[10,20,50,0].filter(k=>k<P.length).map(k=>`<button aria-pressed="${k===qcs}" data-c="${k}">${k?`${k}문제씩`:`한 번에 ${P.length}문제`}</button>`).join("")}</div>${segs.length>1?`<h3>어디를 풀까요?</h3><div class="fbar" id="qzR">${segs.map((g,i)=>`<button aria-pressed="${i===qr}" data-r="${i}">${g.label}</button>`).join("")}</div>`:""}`:"";
+    const sbar=qz.split?`<h3>몇 문제씩 풀까요?</h3><div class="fbar" id="qzC">${[10,20,50,0].filter(k=>k<P.length).map(k=>`<button aria-pressed="${k===qcs||(!k&&qcs>=P.length)}" data-c="${k}">${k?`${k}문제씩`:`한 번에 ${P.length}문제`}</button>`).join("")}</div>${segs.length>1?`<h3>어디를 풀까요?</h3><div class="fbar" id="qzR">${segs.map((g,i)=>`<button aria-pressed="${i===qr}" data-r="${i}">${g.label}</button>`).join("")}</div>`:""}`:"";
     $("#qzBody").innerHTML=`<h2>${esc(qz.title)}</h2><div class="meta">${esc(qz.meta)} · ${N}문항 · 과제</div>
     <div class="qz-start"><div class="qz-lock"><b>${qz.split?"고른 문제를 끝까지 다 풀어야 채점돼요":`${N}문제를 끝까지 다 풀어야 채점돼요`}</b>푸는 동안에는 맞았는지 알려 주지 않아요. 마지막 문제까지 고르고 제출하면 점수와 정답·해설이 한꺼번에 열려요. 앞 문제로 돌아가 답을 바꿀 수 있어요.</div>${sbar}
     ${pg?`<div class="qz-resume"><b>풀던 문제가 있어요</b><span>${pg.list.length}문제 중 ${pg.qi}문제 풀었어요 · ${fmtD(pg.at)}</span><button class="pill" id="qzResume">이어 풀기 (${pg.qi+1}번째부터)</button></div>`:""}
@@ -805,7 +829,7 @@ function quizStart(){
   const P=qpool(),w=P.filter(i=>W.has(i.n)).length,pg=getProg();
   const fbar=fs.length>1?`<h3>어떤 문제를 풀까요?</h3><div class="fbar" id="qzF">${["전체",...fs].map(f=>`<button aria-pressed="${f===qf}" data-f="${f}">${f==="전체"?`전체 ${N}`:`${f} ${qz.items.filter(i=>i.f===f).length}`}</button>`).join("")}</div>`:"";
   const segs=qsegs(P);
-  const sbar=!qz.random&&P.length>12?`<h3>나눠 풀기</h3><div class="fbar" id="qzC">${[0,10,20].filter(k=>k<P.length).map(k=>`<button aria-pressed="${k===qcs}" data-c="${k}">${k?`${k}문제씩`:`한 번에 ${P.length}문제`}</button>`).join("")}</div>${segs.length>1?`<h3>어디를 풀까요?</h3><div class="fbar" id="qzR">${segs.map((g,i)=>`<button aria-pressed="${i===qr}" data-r="${i}">${g.label}</button>`).join("")}</div>`:""}`:"";
+  const sbar=!qz.random&&P.length>12?`<h3>나눠 풀기</h3><div class="fbar" id="qzC">${[0,10,20].filter(k=>k<P.length).map(k=>`<button aria-pressed="${k===qcs||(!k&&qcs>=P.length)}" data-c="${k}">${k?`${k}문제씩`:`한 번에 ${P.length}문제`}</button>`).join("")}</div>${segs.length>1?`<h3>어디를 풀까요?</h3><div class="fbar" id="qzR">${segs.map((g,i)=>`<button aria-pressed="${i===qr}" data-r="${i}">${g.label}</button>`).join("")}</div>`:""}`:"";
   const nbar=qz.random?`<h3>몇 문제 풀까요?</h3><div class="fbar" id="qzN">${[...new Set([5,10,P.length])].filter(k=>k<=P.length).map(k=>`<button aria-pressed="${k===Math.min(qcount,P.length)}" data-k="${k}">${k===P.length?`전체 ${k}`:k}문제</button>`).join("")}</div>`:"";
   $("#qzBody").innerHTML=`<h2>${esc(qz.title)}</h2><div class="meta">${esc(qz.meta)} · ${N}문항</div>
   <div class="qz-start">${fbar}${sbar}${nbar}
@@ -1085,6 +1109,9 @@ $("#cprev").addEventListener("click",()=>{if(ci>0){ci--;renderC();scrollTo(0,0);
 $("#cnext").addEventListener("click",()=>{if(ci<clist.length-1){ci++;renderC();scrollTo(0,0);replay($("#study"),"go-next");reveal()}});
 $("#sback").addEventListener("click",()=>{if(me){renderGroups();renderStat()}show(me?"main":"gate")});
 
+$("#jump").addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(!b)return;const j=b.dataset.j,g=s=>{const el=document.querySelector(s);return el&&el.closest(".group")};
+  const t=j==="faq"?$("#faq"):j==="tests"?g("#groups [data-t]"):j==="ans"?[...document.querySelectorAll("#groups .group")].find(x=>x.querySelector("h3").textContent==="정답 모음"):j==="cpt"?g("#groups .cpts"):g("#openBook");
+  if(t){document.querySelectorAll(".rv").forEach(x=>x.classList.add("in"));t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}});
 $("#keyForm").addEventListener("submit",e=>{e.preventDefault();enter($("#sid").value.replace(/\D/g,""))});
 for(const b of document.querySelectorAll("#fan button"))b.addEventListener("click",()=>{if(!pickSch)pick(b.dataset.school)});
 $("#pickBack").addEventListener("click",()=>{unpick();$("#fan button").focus()});
