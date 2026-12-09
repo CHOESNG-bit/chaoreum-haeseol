@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>차오름 자습실 · 선생님</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;
+--page:#fff;--fog:#f5f5f7;--line:#d2d2d7;--soft:#e8e8ed;--gray:#6e6e73;--ink:#1d1d1f;--blue:#0071e3;--link:#0066cc;--warn:#b64400;--good:#1a7f37;
+--f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Pretendard","Apple SD Gothic Neo",sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#000;--fog:#1c1c1e;--line:#3a3a3c;--soft:#2c2c2e;--gray:#98989d;--ink:#f5f5f7;--link:#2997ff;--warn:#ff9f45;--good:#30d158}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 var(--f);letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 85%,transparent);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--soft)}
+header .wrap{display:flex;align-items:center;gap:12px;height:52px}
+header b{font-size:17px}
+header .sp{flex:1}
+header small{color:var(--gray);font-size:13px}
+.tl{background:none;border:0;padding:6px 0;color:var(--link);cursor:pointer;font-size:15px}
+.tl:hover{text-decoration:underline}
+.pill{border:0;border-radius:980px;background:var(--blue);color:#fff;padding:11px 22px;cursor:pointer;min-height:44px}
+.pill:disabled{opacity:.5}
+#gate{min-height:80vh;display:grid;place-items:center;text-align:center}
+#gate h1{font-size:32px;margin:0 0 6px}
+#gate p{color:var(--gray);margin:0 0 24px}
+#gate form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#gate input{border:1px solid var(--line);border-radius:12px;padding:10px 14px;width:220px;background:var(--page)}
+#gateMsg{color:var(--warn);min-height:24px;margin-top:12px}
+h2{font-size:24px;margin:32px 0 4px}
+.sub{color:var(--gray);font-size:14px;margin:0 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px}
+.bar select,.bar input{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--page)}
+.bar input{flex:1;min-width:160px}
+.tw{overflow-x:auto;border:1px solid var(--soft);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--soft)}
+tr:last-child td{border-bottom:0}
+th{background:var(--fog);font-weight:600;font-size:13px;color:var(--gray)}
+th[data-k]{cursor:pointer;user-select:none}
+th[data-k]:hover{color:var(--ink)}
+th.on::after{content:" ↓"}th.on.asc::after{content:" ↑"}
+td.n,th.n{text-align:right}
+tbody tr.go{cursor:pointer}
+tbody tr.go:hover{background:var(--fog)}
+td.wr{white-space:normal;color:var(--gray);min-width:120px}
+.low{color:var(--warn);font-weight:600}
+.dim{color:var(--gray)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--fog);color:var(--gray);margin-left:6px}
+.tag.ask{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 8px}
+.stats div{background:var(--fog);border-radius:14px;padding:14px 16px}
+.stats small{display:block;color:var(--gray);font-size:13px}
+.stats b{font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.back{margin-top:16px}
+.empty{color:var(--gray);padding:24px;text-align:center}
+.q{border:1px solid var(--soft);border-radius:14px;padding:12px 16px;margin-bottom:8px}
+.q small{color:var(--gray);display:block;font-size:13px}
+footer{color:var(--gray);font-size:13px;padding:40px 0;margin-top:24px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>차오름 자습실 · 선생님</b><span class="sp"></span><small id="stamp"></small><button class="tl hide" id="reload">새로고침</button><button class="tl hide" id="out">나가기</button></div></header>
+
+<section id="gate"><div>
+  <h1>학생별 풀이 기록</h1>
+  <p>선생님 비밀번호를 넣어 주세요.</p>
+  <form id="gateF"><input type="password" id="pw" autocomplete="current-password" placeholder="비밀번호" required><button class="pill" id="go">열기</button></form>
+  <div id="gateMsg" role="status"></div>
+</div></section>
+
+<main id="list" class="wrap hide">
+  <h2>학생별 현황</h2>
+  <p class="sub">정답률은 처음 푼 기록만으로 계산해요. ‘틀린 문제만’ 다시 풀기는 빼요. 학생을 누르면 자세히 볼 수 있어요.</p>
+  <div class="bar">
+    <select id="fSchool" aria-label="학교"></select>
+    <select id="fClass" aria-label="반"></select>
+    <input id="fName" type="search" placeholder="이름 검색" aria-label="이름 검색">
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th data-k="cls">학교·반</th><th data-k="name">이름</th><th class="n" data-k="cnt">푼 횟수</th><th class="n" data-k="rate">정답률</th><th class="n" data-k="today">오늘</th><th class="n" data-k="week">최근 7일</th><th class="n" data-k="tests">푼 시험</th><th data-k="last">최근 학습</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="sub" id="count" style="margin-top:10px"></p>
+</main>
+
+<main id="detail" class="wrap hide">
+  <button class="tl back" id="back">← 학생 목록</button>
+  <h2 id="dName"></h2>
+  <p class="sub" id="dCls"></p>
+  <div class="stats" id="dStats"></div>
+  <h2>시험별 성적</h2>
+  <p class="sub">첫 풀이 기준이에요. 여러 구간으로 나눠 푼 시험은 합쳐서 계산해요.</p>
+  <div class="tw"><table><thead><tr><th>시험</th><th class="n">푼 횟수</th><th class="n">정답률</th><th>최근 풀이</th></tr></thead><tbody id="dTests"></tbody></table></div>
+  <div id="dQs"></div>
+  <h2>전체 풀이 기록</h2>
+  <p class="sub">최신순이에요.</p>
+  <div class="tw"><table><thead><tr><th>푼 시각</th><th>시험</th><th>방식</th><th class="n">점수</th><th class="n">정답률</th><th>틀린 문항</th></tr></thead><tbody id="dRecs"></tbody></table></div>
+</main>
+
+<footer class="wrap">기록은 ‘자습실 질문·풀이 기록’ 시트에서 읽어 와요. 이 페이지는 시트를 고치지 않아요.</footer>
+
+<script>
+// 선생님 페이지용 Apps Script 웹 앱 주소 (tools/teacher-api.gs 를 배포한 뒤 /exec 주소를 넣으세요)
+const API_URL = "https://script.google.com/macros/s/AKfycby4IDJmuOqukRsRObJfL7wKrmxIWJZiHJLdsKIoKfg0yGmGMsHJDn-WNNyP9Lp0che04w/exec";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const pct = v => v == null ? "–" : Math.round(v * 100) + "%";
+const fmt = t => { if (!t) return "–"; const d = new Date(t); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
+const digits = v => { const m = String(v == null ? "" : v).match(/\d{3,}/g); return m ? m[m.length - 1] : ""; };
+const isRetry = mode => /^틀린 문제만/.test(String(mode || ""));
+const PWKEY = "chaoreum-teacher-pw";
+
+let STU = [], BY = {}, QS = [], sortK = "cls", sortAsc = true;
+
+function parseCls(c) {
+  const m = String(c).match(/^(\S+)\s+(\d학년)\s+(\S+반)\s+(.+)$/);
+  return m ? { school: m[1], grade: m[2], ban: m[3], name: m[4].trim() } : { school: "기타", grade: "", ban: "", name: String(c) };
+}
+
+function build(rec, qs) {
+  BY = {}; QS = qs || [];
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), week = today - 6 * 864e5;
+  for (const r of rec) {
+    const [t, sid, cls, test, mode, s, n, , wrong, key] = r;
+    const k = String(cls || "").trim();
+    if (!k || k === "연결 테스트") continue;
+    const st = BY[k] || (BY[k] = { key: k, ...parseCls(k), recs: [], sids: new Set() });
+    st.recs.push({ t: +t || 0, test: String(test || ""), mode: String(mode || ""), s: +s || 0, n: +n || 0, wrong: String(wrong || ""), tkey: key || "" });
+    const d = digits(sid); if (d) st.sids.add(d);
+  }
+  STU = Object.values(BY).map(st => {
+    st.recs.sort((a, b) => b.t - a.t);
+    const first = st.recs.filter(r => !isRetry(r.mode));
+    const S = first.reduce((a, r) => a + r.s, 0), N = first.reduce((a, r) => a + r.n, 0);
+    st.cls = `${st.school} ${st.grade} ${st.ban}`.trim();
+    st.cnt = st.recs.length;
+    st.rate = N ? S / N : null;
+    st.today = st.recs.filter(r => r.t >= today).length;
+    st.week = st.recs.filter(r => r.t >= week).length;
+    st.tests = new Set(st.recs.map(r => r.test)).size;
+    st.last = st.recs.length ? st.recs[0].t : 0;
+    st.qs = QS.filter(q => st.sids.has(digits(q[1])));
+    st.openQ = st.qs.filter(q => q[4] !== true && String(q[4]).toUpperCase() !== "TRUE").length;
+    return st;
+  });
+  const schools = [...new Set(STU.map(s => s.school))].sort();
+  $("#fSchool").innerHTML = `<option value="">모든 학교</option>` + schools.map(s => `<option>${esc(s)}</option>`).join("");
+  fillClass();
+}
+
+function fillClass() {
+  const sc = $("#fSchool").value, keep = $("#fClass").value;
+  const cl = [...new Set(STU.filter(s => !sc || s.school === sc).map(s => `${s.grade} ${s.ban}`.trim()))].sort();
+  $("#fClass").innerHTML = `<option value="">모든 반</option>` + cl.map(c => `<option${c === keep ? " selected" : ""}>${esc(c)}</option>`).join("");
+}
+
+function renderList() {
+  const sc = $("#fSchool").value, cl = $("#fClass").value, q = $("#fName").value.replace(/\s+/g, "");
+  let L = STU.filter(s => (!sc || s.school === sc) && (!cl || `${s.grade} ${s.ban}`.trim() === cl) && (!q || s.name.replace(/\s+/g, "").includes(q)));
+  const dir = sortAsc ? 1 : -1;
+  L.sort((a, b) => {
+    let x = a[sortK], y = b[sortK];
+    if (x == null) return 1; if (y == null) return -1;
+    const c = typeof x === "string" ? x.localeCompare(y, "ko") : x - y;
+    return c * dir || a.name.localeCompare(b.name, "ko");
+  });
+  for (const th of document.querySelectorAll("th[data-k]")) { th.classList.toggle("on", th.dataset.k === sortK); th.classList.toggle("asc", th.dataset.k === sortK && sortAsc); }
+  $("#rows").innerHTML = L.length ? L.map(s => `<tr class="go" data-k="${esc(s.key)}" tabindex="0">
+    <td>${esc(s.cls)}</td><td><b>${esc(s.name)}</b>${s.openQ ? `<span class="tag ask">질문 ${s.openQ}</span>` : ""}</td>
+    <td class="n">${s.cnt}</td><td class="n${s.rate != null && s.rate < .7 ? " low" : ""}">${pct(s.rate)}</td>
+    <td class="n${s.today ? "" : " dim"}">${s.today}</td><td class="n${s.week ? "" : " dim"}">${s.week}</td><td class="n">${s.tests}</td><td>${fmt(s.last)}</td></tr>`).join("")
+    : `<tr><td colspan="8" class="empty">조건에 맞는 학생이 없어요.</td></tr>`;
+  $("#count").textContent = `${L.length}명`;
+}
+
+function openStu(k) {
+  const s = BY[k]; if (!s) return;
+  $("#dName").textContent = s.name;
+  $("#dCls").textContent = s.cls + (s.sids.size ? ` · 학번 ${[...s.sids].join(", ")}` : "");
+  $("#dStats").innerHTML = [["푼 횟수", s.cnt], ["정답률(첫 풀이)", pct(s.rate)], ["오늘", s.today], ["최근 7일", s.week], ["푼 시험", s.tests], ["최근 학습", fmt(s.last)]]
+    .map(([l, v]) => `<div><small>${l}</small><b>${esc(v)}</b></div>`).join("");
+  const T = {};
+  for (const r of s.recs) {
+    const t = T[r.test] || (T[r.test] = { test: r.test, cnt: 0, S: 0, N: 0, last: 0 });
+    t.cnt++; t.last = Math.max(t.last, r.t);
+    if (!isRetry(r.mode)) { t.S += r.s; t.N += r.n; }
+  }
+  $("#dTests").innerHTML = Object.values(T).sort((a, b) => b.last - a.last).map(t => {
+    const rate = t.N ? t.S / t.N : null;
+    return `<tr><td>${esc(t.test)}</td><td class="n">${t.cnt}</td><td class="n${rate != null && rate < .7 ? " low" : ""}">${pct(rate)}</td><td>${fmt(t.last)}</td></tr>`;
+  }).join("");
+  $("#dRecs").innerHTML = s.recs.map(r => `<tr><td>${fmt(r.t)}</td><td>${esc(r.test)}</td><td>${esc(r.mode)}${isRetry(r.mode) ? "" : ""}</td>
+    <td class="n">${r.s} / ${r.n}</td><td class="n">${pct(r.n ? r.s / r.n : null)}</td><td class="wr">${esc(r.wrong) || "–"}</td></tr>`).join("");
+  $("#dQs").innerHTML = s.qs.length ? `<h2>보낸 질문</h2><p class="sub">학번으로 찾은 질문이에요. 답했는지는 시트의 ‘답했나’ 칸 기준이에요.</p>` +
+    s.qs.slice().sort((a, b) => b[0] - a[0]).map(q => {
+      const done = q[4] === true || String(q[4]).toUpperCase() === "TRUE";
+      return `<div class="q"><small>${fmt(q[0])} · ${esc(q[2])}${done ? "" : ` <span class="tag ask">아직 답 안 함</span>`}</small>${esc(q[3])}</div>`;
+    }).join("") : "";
+  $("#list").classList.add("hide"); $("#detail").classList.remove("hide");
+  history.replaceState(null, "", "#" + encodeURIComponent(k));
+  scrollTo(0, 0);
+}
+
+function backToList() {
+  $("#detail").classList.add("hide"); $("#list").classList.remove("hide");
+  history.replaceState(null, "", location.pathname + location.search);
+}
+
+async function load(pw) {
+  if (!API_URL) throw new Error("setup");
+  const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ pw }) });
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || "fail");
+  return j;
+}
+
+async function enter(pw, quiet) {
+  const msg = $("#gateMsg"), go = $("#go");
+  go.disabled = true; msg.textContent = quiet ? "" : "불러오는 중이에요…";
+  try {
+    const j = await load(pw);
+    sessionStorage.setItem(PWKEY, pw);
+    build(j.rec || [], j.qs || []);
+    renderList();
+    $("#stamp").textContent = fmt(j.at || Date.now()) + " 기준";
+    $("#gate").classList.add("hide"); $("#list").classList.remove("hide");
+    $("#reload").classList.remove("hide"); $("#out").classList.remove("hide");
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h && BY[h]) openStu(h);
+  } catch (e) {
+    sessionStorage.removeItem(PWKEY);
+    msg.textContent = e.message === "pw" ? "비밀번호가 맞지 않아요." : e.message === "setup" ? "아직 연결 설정 전이에요. 원장님께 알려 주세요." : "불러오지 못했어요. 잠시 뒤 다시 해 주세요.";
+  } finally { go.disabled = false; }
+}
+
+$("#gateF").addEventListener("submit", e => { e.preventDefault(); enter($("#pw").value.trim()); });
+$("#fSchool").addEventListener("change", () => { fillClass(); renderList(); });
+$("#fClass").addEventListener("change", renderList);
+$("#fName").addEventListener("input", renderList);
+document.querySelector("thead").addEventListener("click", e => {
+  const th = e.target.closest("th[data-k]"); if (!th) return;
+  const k = th.dataset.k;
+  if (sortK === k) sortAsc = !sortAsc; else { sortK = k; sortAsc = ["cls", "name"].includes(k); }
+  renderList();
+});
+$("#rows").addEventListener("click", e => { const tr = e.target.closest("tr[data-k]"); if (tr) openStu(tr.dataset.k); });
+$("#rows").addEventListener("keydown", e => { if (e.key === "Enter") { const tr = e.target.closest("tr[data-k]"); if (tr) openStu(tr.dataset.k); } });
+$("#back").addEventListener("click", backToList);
+$("#reload").addEventListener("click", async () => {
+  const pw = sessionStorage.getItem(PWKEY); if (!pw) return location.reload();
+  $("#reload").textContent = "불러오는 중…";
+  try { const j = await load(pw); build(j.rec || [], j.qs || []); renderList(); $("#stamp").textContent = fmt(j.at) + " 기준"; backToList(); }
+  catch (e) { alert("불러오지 못했어요."); }
+  $("#reload").textContent = "새로고침";
+});
+$("#out").addEventListener("click", () => { sessionStorage.removeItem(PWKEY); location.href = location.pathname; });
+
+const saved = sessionStorage.getItem(PWKEY);
+if (saved) enter(saved, true);
+</script>
+</body>
+</html>
