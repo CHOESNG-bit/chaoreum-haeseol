@@ -1125,7 +1125,7 @@ $("#card").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(
 $("#dlgX").addEventListener("click",()=>$("#dlg").classList.add("hide"));
 $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").classList.add("hide")});
 // 질문 받는 Apps Script 웹 앱 주소 (배포 후 /exec 로 끝나는 URL)
-const AI_URL=""; /* tools/ai-explain.gs 배포 주소(/exec). 비어 있으면 버튼이 안 보임 */
+const AI_URL="https://script.google.com/macros/s/AKfycbzkzAQxMCEHNgsZXuc6l_Ch2Y15i6mzTdggDHE489B9jOvezbkbgdm2eqe93NZChkFF/exec"; /* tools/ai-explain.gs 배포 주소(/exec). 비어 있으면 버튼이 안 보임 */
 const ASK_URL="https://script.google.com/macros/s/AKfycbyALsJoYjmqHs8xk8KebffZQq_dvk9HMQMscNBWn-5HKPAk9K9bni55z9ycopRfDv68Wg/exec";
 let lastAsk=0;
 $("#dlgGo").addEventListener("click",()=>{
