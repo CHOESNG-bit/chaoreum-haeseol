@@ -518,104 +518,104 @@ for(const [cls,list] of Object.entries(ROSTER)){
 /* 시험 (차오름 클리닉 시험 목록에서 정답·유형을 가져옴)
    구간: [영역, 형식, 유형, 정답]  OX·객관식은 글자 하나씩, 빈칸은 배열('|'는 인정 답), 서술형은 문항 수 */
 const RAW=[
- {id:"cs-fin",school:"철산중",type:"파이널 테스트",title:"파이널 테스트 1차",sub:"「동백꽃」·「홍길동전」·문법·추론하며 읽기",seg:[
-  ["문학","객관식","「동백꽃」","43251"],["문학","객관식","「홍길동전」","14"],["문학","객관식","「동백꽃」·「홍길동전」","2"],["문학","객관식","「동백꽃」","2"],["문법","객관식","형태소","53"],["문법","객관식","단어의 짜임","34"],["문법","객관식","새말","14"],["문법","객관식","어휘의 양상","25"],["독서","객관식","「달콤한 광고의 꼼수」","532145"],["독서","객관식","추론하며 읽기","31"],["문학","서술형","서술형",1],["문법","서술형","서술형",1]]},
- {id:"cs-fin2",school:"철산중",type:"파이널 테스트",title:"파이널 테스트 2차",sub:"「동백꽃」·「홍길동전」·문법·추론하며 읽기",seg:[
-  ["문학","객관식","「동백꽃」","15213452"],["문학","객관식","「홍길동전」","2451"],["문법","객관식","단어의 짜임","3"],["문법","객관식","형태소","5"],["문법","객관식","단어의 짜임","243"],["문법","객관식","새말","12"],["문법","객관식","단어의 짜임","3"],["독서","객관식","「달콤한 광고의 꼼수」","45413"],["문법","서술형","서술형",1],["문학","서술형","서술형",1]]},
- {id:"cs-sim",lock:true,school:"철산중",type:"기출 유사문제",title:"작년 기출 유사문제",sub:"「동백꽃」·「홍길동전」·문법·추론하며 읽기",seg:[
+ {id:"cs-fin",lock:true,split:true,school:"철산중",type:"파이널 테스트",title:"파이널 테스트 1차",sub:"「동백꽃」·「홍길동전」·문법·추론하며 읽기",seg:[
+  ["문학","객관식","「동백꽃」","00000"],["문학","객관식","「홍길동전」","00"],["문학","객관식","「동백꽃」·「홍길동전」","0"],["문학","객관식","「동백꽃」","0"],["문법","객관식","형태소","00"],["문법","객관식","단어의 짜임","00"],["문법","객관식","새말","00"],["문법","객관식","어휘의 양상","00"],["독서","객관식","「달콤한 광고의 꼼수」","000000"],["독서","객관식","추론하며 읽기","00"],["문학","서술형","서술형",1],["문법","서술형","서술형",1]]},
+ {id:"cs-fin2",lock:true,split:true,school:"철산중",type:"파이널 테스트",title:"파이널 테스트 2차",sub:"「동백꽃」·「홍길동전」·문법·추론하며 읽기",seg:[
+  ["문학","객관식","「동백꽃」","00000000"],["문학","객관식","「홍길동전」","0000"],["문법","객관식","단어의 짜임","0"],["문법","객관식","형태소","0"],["문법","객관식","단어의 짜임","000"],["문법","객관식","새말","00"],["문법","객관식","단어의 짜임","0"],["독서","객관식","「달콤한 광고의 꼼수」","00000"],["문법","서술형","서술형",1],["문학","서술형","서술형",1]]},
+ {id:"cs-sim",lock:true,split:true,school:"철산중",type:"기출 유사문제",title:"작년 기출 유사문제",sub:"「동백꽃」·「홍길동전」·문법·추론하며 읽기",seg:[
   ["문학","객관식","「동백꽃」","00000"],["문학","객관식","「홍길동전」","000"],["문학","객관식","「동백꽃」·「홍길동전」","0"],["문법","객관식","형태소","00"],["문법","객관식","단어의 짜임","00"],["문법","객관식","어휘의 양상","0"],["문법","객관식","새말","00"],["문법","객관식","어휘의 양상","0"],["독서","객관식","「달콤한 광고의 꼼수」","0000"],["독서","객관식","정약용의 편지","00"],["독서","객관식","공익 광고(헌혈)","00"],["문학","서술형","서술형",1],["문법","서술형","서술형",1],["독서","서술형","서술형",1]]},
  {id:"cs-h1",lock:true,split:true,school:"철산중",type:"100문항으로 100점",title:"100문항으로 100점 1회",sub:"「동백꽃」·「홍길동전」·문법·추론하며 읽기",seg:[
-  ["문학","객관식","「동백꽃」","000000000000000000000000"],["문학","객관식","「홍길동전」","000000000000"],["독서","객관식","「달콤한 광고의 꼼수」","00000000000000000000"],["문법","객관식","형태소","0000000000000000000"],["문법","객관식","단어의 짜임","000000000000000000000"],["문법","객관식","새말","3413"]]},
+  ["문학","객관식","「동백꽃」","000000000000000000000000"],["문학","객관식","「홍길동전」","000000000000"],["독서","객관식","「달콤한 광고의 꼼수」","00000000000000000000"],["문법","객관식","형태소","0000000000000000000"],["문법","객관식","단어의 짜임","000000000000000000000"],["문법","객관식","새말","0000"]]},
  {id:"cs-h2",lock:true,split:true,school:"철산중",type:"100문항으로 100점",title:"100문항으로 100점 2회",sub:"「동백꽃」·「홍길동전」·문법·추론하며 읽기",seg:[
-  ["문학","객관식","「동백꽃」","000000000000000000000000"],["문학","객관식","「홍길동전」","000000000000"],["독서","객관식","「달콤한 광고의 꼼수」","00000000000000000000"],["문법","객관식","형태소","0000000000000000000"],["문법","객관식","단어의 짜임","000000000000000000000"],["문법","객관식","새말","4311"]]},
+  ["문학","객관식","「동백꽃」","000000000000000000000000"],["문학","객관식","「홍길동전」","000000000000"],["독서","객관식","「달콤한 광고의 꼼수」","00000000000000000000"],["문법","객관식","형태소","0000000000000000000"],["문법","객관식","단어의 짜임","000000000000000000000"],["문법","객관식","새말","0000"]]},
  {id:"cs-h3",lock:true,split:true,school:"철산중",type:"100문항으로 100점",title:"100문항으로 100점 3회",sub:"「동백꽃」·「홍길동전」·문법·추론하며 읽기",seg:[
-  ["문학","객관식","「동백꽃」","000000000000000000000000"],["문학","객관식","「홍길동전」","000000000000"],["독서","객관식","「달콤한 광고의 꼼수」","00000000000000000000"],["문법","객관식","형태소","0000000000000000000"],["문법","객관식","단어의 짜임","000000000000000000000"],["문법","객관식","새말","5123"]]},
- {id:"cs-g1",school:"철산중",type:"5주완성 문법숙제",title:"1주 기본 다지기",sub:"단어의 짜임과 새말·어휘의 양상과 쓰임",seg:[
-  ["문법", "OX", "단어의 짜임·새말·어휘의 양상", "OOXXOOOXXO"],["문법", "빈칸", "단어의 짜임·새말·어휘의 양상", ["단어", "형태소", "자립", "의존", "실질", "형식", "눈, 실-|눈,실-", "합성어", "일부", "동물 찻길 사고"]],["문법", "객관식", "단어의 짜임·새말·어휘의 양상", "241211425432132511334142355343"]]},
- {id:"cs-g2",school:"철산중",type:"5주완성 문법숙제",title:"2주 개념 굳히기",sub:"단어의 짜임과 새말·어휘의 양상과 쓰임",seg:[
-  ["문법", "OX", "단어의 짜임·새말·어휘의 양상", "OOOXXOOOXO"],["문법", "빈칸", "단어의 짜임·새말·어휘의 양상", ["어간", "분리", "어근", "접사", "접두사", "접미사", "소문, 헛-|소문,헛-", "합성어", "일부", "도로 살얼음"]],["문법", "객관식", "단어의 짜임·새말·어휘의 양상", "134531532121144224311434251522"]]},
- {id:"cs-g3",school:"철산중",type:"5주완성 문법숙제",title:"3주 기출 따라잡기",sub:"단어의 짜임과 새말·어휘의 양상과 쓰임",seg:[
-  ["문법", "OX", "단어의 짜임·새말·어휘의 양상", "OXXOXOXOXO"],["문법", "빈칸", "단어의 짜임·새말·어휘의 양상", ["단일어", "복합어", "합성어", "파생어", "접두사, 접미사|접두사,접미사", "통사적", "베-, -개|베-,-개", "합성어", "첫머리 글자", "타이어 밀린 자국"]],["문법", "객관식", "단어의 짜임·새말·어휘의 양상", "424311313232331554512513541533"]]},
- {id:"cs-g4",school:"철산중",type:"5주완성 문법숙제",title:"4주 실력 올리기",sub:"단어의 짜임과 새말·어휘의 양상과 쓰임",seg:[
-  ["문법", "OX", "단어의 짜임·새말·어휘의 양상", "OXOXOXOOOX"],["문법", "빈칸", "단어의 짜임·새말·어휘의 양상", ["비통사적", "융합", "종속", "새말", "차용", "일부", "소문, 헛-|소문,헛-", "합성어", "일부", "땅꺼짐"]],["문법", "객관식", "단어의 짜임·새말·어휘의 양상", "532453444155115432115352253112"]]},
- {id:"cs-g5",school:"철산중",type:"5주완성 문법숙제",title:"5주 실전 마무리",sub:"단어의 짜임과 새말·어휘의 양상과 쓰임",seg:[
-  ["문법", "OX", "단어의 짜임·새말·어휘의 양상", "OOOXOXOXOX"],["문법", "빈칸", "단어의 짜임·새말·어휘의 양상", ["첫머리 글자", "전문어", "다의성", "세대", "발음 나는 대로", "상대", "달리-, -기|달리-,-기", "합성어", "일부", "승차 구매"]],["문법", "객관식", "단어의 짜임·새말·어휘의 양상", "535153453335113452444142454542"]]},
- {id:"cs-ox1",school:"철산중",type:"단원별 OX",title:"1-(1) 「동백꽃」·「홍길동전」",sub:"문학 소단원 정리",seg:[
-  ["문학","OX","「동백꽃」","XOXOXXXOXOXOXOXOOXOOXOXOXXXOOX"],["문학","OX","「홍길동전」","OXOXOOXXOOXOXO"],["문학","OX","두 작품 비교","OOXXOX"]]},
- {id:"cs-ox2",school:"철산중",type:"단원별 OX",title:"3-(1) 단어의 짜임과 새말",sub:"문법 소단원 정리",seg:[
-  ["문법","OX","단어와 형태소","OXOXOXXOXOXXO"],["문법","OX","어근과 접사","OXXOOXOOXOXX"],["문법","OX","단일어 · 합성어 · 파생어","OXOOXOOOXOOXOXX"],["문법","OX","새말","OOXOXOXOXX"]]},
- {id:"cs-ox3",school:"철산중",type:"단원별 OX",title:"3-(2) 어휘의 양상과 쓰임",sub:"문법 소단원 정리",seg:[
-  ["문법","OX","세대에 따른 어휘","OXOXOXXOOXXXXO"],["문법","OX","분야에 따른 어휘(전문어)","OXOXOOXXOXXOXO"],["문법","OX","매체에 따른 어휘(인터넷 언어)","OXXOOXOXOOX"],["문법","OX","새말과 사회·문화적 맥락 · 바람직한 태도","OOXOXXOOOXO"]]},
- {id:"cs-ox4",school:"철산중",type:"단원별 OX",title:"4-(1) 추론하며 읽기",sub:"독서 소단원 정리",seg:[
-  ["독서","OX","추론하며 읽기 개념","OXOOXOXXXOX"],["독서","OX","「달콤한 광고의 꼼수」","OXOXOXXOOXXOOXOXOXOXXOO"],["독서","OX","공익 광고(헌혈)","OXOOXO"],["독서","OX","정약용의 편지","XXOXOXO"],["독서","OX","만화 「귀여워서 슬픈 동물」","XOO"]]},
- {id:"gm-fin",school:"광명중",type:"파이널 테스트",title:"파이널 테스트 1차",sub:"문법·토의·「하늘은 맑건만」·2단원",seg:[
-  ["문법","객관식","품사·형태소","3"],["문법","객관식","품사","223"],["문법","객관식","형태소","4"],["문법","객관식","단어의 짜임","33"],["문법","객관식","품사·단어의 짜임·새말","5"],["화작","객관식","토의","5"],["화작","객관식","주장하는 글 쓰기","1"],["문학","객관식","「하늘은 맑건만」","255"],["독서","객관식","라곰·중용 글","441"],["독서","객관식","「모든 치킨은 옳을까」","1234"],["화작","객관식","매체를 통한 소통","43"],["문법","서술형","서술형",2]]},
- {id:"gm-fin2",school:"광명중",type:"파이널 테스트",title:"파이널 테스트 2차",sub:"문법·토의·「하늘은 맑건만」·2단원",seg:[
-  ["문법", "객관식", "품사", "4352142"],["문법", "객관식", "형태소", "5"],["문법", "객관식", "단어의 짜임", "32"],["문법", "객관식", "새말", "14"],["화작", "객관식", "토의", "2"],["화작", "객관식", "주장하는 글 쓰기", "5"],["문학", "객관식", "「하늘은 맑건만」", "14325"],["독서", "객관식", "「모든 치킨은 옳을까」", "4115"],["독서", "객관식", "추론하며 읽기", "323"],["화작", "객관식", "추론하며 듣기", "51"],["화작", "객관식", "매체를 통한 소통", "24"],["문법", "서술형", "서술형", 2],["독서", "서술형", "서술형", 1]]},
- {id:"gm-fin3",lock:true,school:"광명중",type:"파이널 테스트",title:"파이널 테스트 3차",sub:"문법·토의·「하늘은 맑건만」·2단원",seg:[
+  ["문학","객관식","「동백꽃」","000000000000000000000000"],["문학","객관식","「홍길동전」","000000000000"],["독서","객관식","「달콤한 광고의 꼼수」","00000000000000000000"],["문법","객관식","형태소","0000000000000000000"],["문법","객관식","단어의 짜임","000000000000000000000"],["문법","객관식","새말","0000"]]},
+ {id:"cs-g1",lock:true,split:true,school:"철산중",type:"5주완성 문법숙제",title:"1주 기본 다지기",sub:"단어의 짜임과 새말·어휘의 양상과 쓰임",seg:[
+  ["문법", "OX", "단어의 짜임·새말·어휘의 양상", "0000000000"],["문법", "빈칸", "단어의 짜임·새말·어휘의 양상", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "단어의 짜임·새말·어휘의 양상", "000000000000000000000000000000"]]},
+ {id:"cs-g2",lock:true,split:true,school:"철산중",type:"5주완성 문법숙제",title:"2주 개념 굳히기",sub:"단어의 짜임과 새말·어휘의 양상과 쓰임",seg:[
+  ["문법", "OX", "단어의 짜임·새말·어휘의 양상", "0000000000"],["문법", "빈칸", "단어의 짜임·새말·어휘의 양상", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "단어의 짜임·새말·어휘의 양상", "000000000000000000000000000000"]]},
+ {id:"cs-g3",lock:true,split:true,school:"철산중",type:"5주완성 문법숙제",title:"3주 기출 따라잡기",sub:"단어의 짜임과 새말·어휘의 양상과 쓰임",seg:[
+  ["문법", "OX", "단어의 짜임·새말·어휘의 양상", "0000000000"],["문법", "빈칸", "단어의 짜임·새말·어휘의 양상", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "단어의 짜임·새말·어휘의 양상", "000000000000000000000000000000"]]},
+ {id:"cs-g4",lock:true,split:true,school:"철산중",type:"5주완성 문법숙제",title:"4주 실력 올리기",sub:"단어의 짜임과 새말·어휘의 양상과 쓰임",seg:[
+  ["문법", "OX", "단어의 짜임·새말·어휘의 양상", "0000000000"],["문법", "빈칸", "단어의 짜임·새말·어휘의 양상", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "단어의 짜임·새말·어휘의 양상", "000000000000000000000000000000"]]},
+ {id:"cs-g5",lock:true,split:true,school:"철산중",type:"5주완성 문법숙제",title:"5주 실전 마무리",sub:"단어의 짜임과 새말·어휘의 양상과 쓰임",seg:[
+  ["문법", "OX", "단어의 짜임·새말·어휘의 양상", "0000000000"],["문법", "빈칸", "단어의 짜임·새말·어휘의 양상", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "단어의 짜임·새말·어휘의 양상", "000000000000000000000000000000"]]},
+ {id:"cs-ox1",lock:true,split:true,school:"철산중",type:"단원별 OX",title:"1-(1) 「동백꽃」·「홍길동전」",sub:"문학 소단원 정리",seg:[
+  ["문학","OX","「동백꽃」","000000000000000000000000000000"],["문학","OX","「홍길동전」","00000000000000"],["문학","OX","두 작품 비교","000000"]]},
+ {id:"cs-ox2",lock:true,split:true,school:"철산중",type:"단원별 OX",title:"3-(1) 단어의 짜임과 새말",sub:"문법 소단원 정리",seg:[
+  ["문법","OX","단어와 형태소","0000000000000"],["문법","OX","어근과 접사","000000000000"],["문법","OX","단일어 · 합성어 · 파생어","000000000000000"],["문법","OX","새말","0000000000"]]},
+ {id:"cs-ox3",lock:true,split:true,school:"철산중",type:"단원별 OX",title:"3-(2) 어휘의 양상과 쓰임",sub:"문법 소단원 정리",seg:[
+  ["문법","OX","세대에 따른 어휘","00000000000000"],["문법","OX","분야에 따른 어휘(전문어)","00000000000000"],["문법","OX","매체에 따른 어휘(인터넷 언어)","00000000000"],["문법","OX","새말과 사회·문화적 맥락 · 바람직한 태도","00000000000"]]},
+ {id:"cs-ox4",lock:true,split:true,school:"철산중",type:"단원별 OX",title:"4-(1) 추론하며 읽기",sub:"독서 소단원 정리",seg:[
+  ["독서","OX","추론하며 읽기 개념","00000000000"],["독서","OX","「달콤한 광고의 꼼수」","00000000000000000000000"],["독서","OX","공익 광고(헌혈)","000000"],["독서","OX","정약용의 편지","0000000"],["독서","OX","만화 「귀여워서 슬픈 동물」","000"]]},
+ {id:"gm-fin",lock:true,split:true,school:"광명중",type:"파이널 테스트",title:"파이널 테스트 1차",sub:"문법·토의·「하늘은 맑건만」·2단원",seg:[
+  ["문법","객관식","품사·형태소","0"],["문법","객관식","품사","000"],["문법","객관식","형태소","0"],["문법","객관식","단어의 짜임","00"],["문법","객관식","품사·단어의 짜임·새말","0"],["화작","객관식","토의","0"],["화작","객관식","주장하는 글 쓰기","0"],["문학","객관식","「하늘은 맑건만」","000"],["독서","객관식","라곰·중용 글","000"],["독서","객관식","「모든 치킨은 옳을까」","0000"],["화작","객관식","매체를 통한 소통","00"],["문법","서술형","서술형",2]]},
+ {id:"gm-fin2",lock:true,split:true,school:"광명중",type:"파이널 테스트",title:"파이널 테스트 2차",sub:"문법·토의·「하늘은 맑건만」·2단원",seg:[
+  ["문법", "객관식", "품사", "0000000"],["문법", "객관식", "형태소", "0"],["문법", "객관식", "단어의 짜임", "00"],["문법", "객관식", "새말", "00"],["화작", "객관식", "토의", "0"],["화작", "객관식", "주장하는 글 쓰기", "0"],["문학", "객관식", "「하늘은 맑건만」", "00000"],["독서", "객관식", "「모든 치킨은 옳을까」", "0000"],["독서", "객관식", "추론하며 읽기", "000"],["화작", "객관식", "추론하며 듣기", "00"],["화작", "객관식", "매체를 통한 소통", "00"],["문법", "서술형", "서술형", 2],["독서", "서술형", "서술형", 1]]},
+ {id:"gm-fin3",lock:true,split:true,school:"광명중",type:"파이널 테스트",title:"파이널 테스트 3차",sub:"문법·토의·「하늘은 맑건만」·2단원",seg:[
   ["문법","객관식","품사·형태소","0"],["문법","객관식","품사","000"],["문법","객관식","형태소","0"],["문법","객관식","단어의 짜임·새말","0"],["문법","객관식","단어의 짜임","0"],["문법","객관식","품사·단어의 짜임·새말","0"],["화작","객관식","토의","0"],["화작","객관식","주장하는 글 쓰기","0"],["문학","객관식","「하늘은 맑건만」","000"],["독서","객관식","추론하며 읽기","000"],["독서","객관식","「모든 치킨은 옳을까」","0000"],["화작","객관식","매체를 통한 소통","00"],["문법","서술형","서술형",2]]},
- {id:"gm-g1",school:"광명중",type:"5주완성 문법숙제",title:"1주 기본 다지기",sub:"단어의 갈래·단어의 짜임",seg:[
-  ["문법", "OX", "품사·단어의 짜임", "OOXOXOXOOX"],["문법", "빈칸", "품사·단어의 짜임", ["체언", "대명사", "용언", "활용", "감탄사", "매우", "손", "웃- / -음|웃-, -음", "합성어", "다듬기|우리말로 다듬기"]],["문법", "객관식", "품사·단어의 짜임", "221511455553154323143312424243"]]},
- {id:"gm-g2",school:"광명중",type:"5주완성 문법숙제",title:"2주 개념 굳히기",sub:"단어의 갈래·단어의 짜임",seg:[
-  ["문법", "OX", "품사·단어의 짜임", "OXOOXOOXOO"],["문법", "빈칸", "품사·단어의 짜임", ["불변어", "이다", "체언", "어간", "-다", "먹-", "앞", "잔- / 소리|잔-, 소리", "일부", "-꾼"]],["문법", "객관식", "품사·단어의 짜임", "245423532525141251344335113142"]]},
- {id:"gm-g3",school:"광명중",type:"5주완성 문법숙제",title:"3주 기출 따라잡기",sub:"단어의 갈래·단어의 짜임",seg:[
-  ["문법", "OX", "품사·단어의 짜임", "XOOXOXOOXX"],["문법", "빈칸", "품사·단어의 짜임", ["구체적", "수량", "관형사", "명령", "조사", "대등", "융합", "통사적", "접두사", "날- / -개|날-, -개"]],["문법", "객관식", "품사·단어의 짜임", "213552533421424514311215424353"]]},
- {id:"gm-g4",school:"광명중",type:"5주완성 문법숙제",title:"4주 실력 올리기",sub:"단어의 갈래·단어의 짜임",seg:[
-  ["문법", "OX", "품사·단어의 짜임", "OOXOXOXXOO"],["문법", "빈칸", "품사·단어의 짜임", ["직접 구성 요소", "파생어", "짜임", "어미", "-하다", "형용사", "부사", "종속", "파생어", "합성"]],["문법", "객관식", "품사·단어의 짜임", "325234253443115524331142142551"]]},
- {id:"gm-g5",school:"광명중",type:"5주완성 문법숙제",title:"5주 실전 마무리",sub:"단어의 갈래·단어의 짜임",seg:[
-  ["문법", "OX", "품사·단어의 짜임", "OXOXOXOOOX"],["문법", "빈칸", "품사·단어의 짜임", ["접두사", "명사", "형용사", "대등", "비통사적", "독립언", "어간", "재롱 / -둥이|재롱, -둥이", "첫 글자|첫머리 글자", "정착"]],["문법", "객관식", "품사·단어의 짜임", "432533542524431221133524151135"]]},
- {id:"gm-ox1",school:"광명중",type:"단원별 OX",title:"1-(1) 「하늘은 맑건만」",sub:"문학 소단원 정리",seg:[
-  ["문학","OX","「하늘은 맑건만」","OXXOXOXOXXXXOOOXXOXOXOOXOXXOOOXXXOXOXOOXOXOXXOXOXO"]]},
- {id:"gm-ox2",school:"광명중",type:"단원별 OX",title:"2-(1) 추론하며 이해하기",sub:"독서 소단원 정리",seg:[
-  ["독서","OX","추론하며 이해하기","OOXXOXOXXXOXXXOXXOXXOXOXOXOOXOXOXXOXOOXOXXOOXXOXOO"]]},
- {id:"gm-ox3",school:"광명중",type:"단원별 OX",title:"2-(2) 매체를 통한 소통",sub:"화작 소단원 정리",seg:[
-  ["화작","OX","매체를 통한 소통","OXOXOOXOXXOXOXXOOXOOOOXXOXOXXOXOXOXOOXOOXXOOXXOXXX"]]},
- {id:"gm-ox4",school:"광명중",type:"단원별 OX",title:"3-(1) 단어의 갈래(품사)",sub:"문법 소단원 정리",seg:[
-  ["문법","OX","단어의 갈래(품사)","OXOOXXOXXXOXOXOXXOOXXOXXOXOOXOOXXOXOOXOXOXOXOXOXOX"]]},
- {id:"gm-ox5",school:"광명중",type:"단원별 OX",title:"3-(2) 단어의 짜임",sub:"문법 소단원 정리",seg:[
-  ["문법","OX","단어의 짜임","OXXOXOXOXXOOXOXOXOXOXOXOOXOXXOXXOOXOXOOXXOOXXOXOXO"]]},
- {id:"gm-ox6",school:"광명중",type:"단원별 OX",title:"4-(1) 문제 해결을 위한 토의",sub:"화작 소단원 정리",seg:[
-  ["화작","OX","문제 해결을 위한 토의","OXOXXOXOXOOXOOXOXOXOXOXOOXOXOXOXOXOXOXOXOXXOXOXOXX"]]},
- {id:"gm-ox7",school:"광명중",type:"단원별 OX",title:"4-(2) 주장하는 글 쓰기",sub:"화작 소단원 정리",seg:[
-  ["화작","OX","주장하는 글 쓰기","OXOXXXOXOXOOXOXXOOXXOXOOOOXOOXOXOXOXOXOOXXOXOXOXOO"]]},
- {id:"gm-sd1",school:"광명중",type:"소단원별 객관식",title:"1-(1) 「하늘은 맑건만」",sub:"문학 소단원 20제",seg:[
-  ["문학","객관식","「하늘은 맑건만」","35214521345123451324"]]},
- {id:"gm-sd2",school:"광명중",type:"소단원별 객관식",title:"2-(1) 추론하며 이해하기",sub:"독서 소단원 20제",seg:[
-  ["독서","객관식","추론하며 이해하기","35241352413524125341"]]},
- {id:"gm-sd3",school:"광명중",type:"소단원별 객관식",title:"2-(2) 매체를 통한 소통",sub:"화작 소단원 20제",seg:[
-  ["화작","객관식","매체를 통한 소통","24153152425314523143"]]},
- {id:"gm-sd4",school:"광명중",type:"소단원별 객관식",title:"3-(1) 단어의 갈래(품사)",sub:"문법 소단원 20제",seg:[
-  ["문법","객관식","단어의 갈래(품사)","34512531423514213452"]]},
- {id:"gm-sd5",school:"광명중",type:"소단원별 객관식",title:"3-(2) 단어의 짜임",sub:"문법 소단원 20제",seg:[
-  ["문법","객관식","단어의 짜임","42553134412513254132"]]},
- {id:"gm-sd6",school:"광명중",type:"소단원별 객관식",title:"4-(1) 문제 해결을 위한 토의",sub:"화작 소단원 20제",seg:[
-  ["화작","객관식","문제 해결을 위한 토의","45132514235142351234"]]},
- {id:"gm-sd7",school:"광명중",type:"소단원별 객관식",title:"4-(2) 주장하는 글 쓰기",sub:"화작 소단원 20제",seg:[
-  ["화작","객관식","주장하는 글 쓰기","25431524314523145231"]]},
- {id:"sh-fin",school:"소하중",type:"파이널 테스트",title:"파이널 테스트",sub:"추론하며 읽기·「하늘은 맑건만」·토의·문법",seg:[
-  ["독서", "객관식", "추론하며 읽기", "4253"],["문학", "객관식", "「하늘은 맑건만」", "1425313"],["화작", "객관식", "토의", "4252"],["문법", "객관식", "품사", "1433152"],["문법", "객관식", "형태소", "4"],["문법", "객관식", "단어의 짜임", "13"],["문법", "객관식", "새말", "512"],["문학", "서술형", "서술형", 1],["문법", "서술형", "서술형", 1]]},
- {id:"sh-g1",school:"소하중",type:"5주완성 문법숙제",title:"1주 기본 다지기",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
-  ["문법", "OX", "품사·단어의 짜임과 새말", "OOXOXOXOOX"],["문법", "빈칸", "품사·단어의 짜임과 새말", ["가변어", "대명사", "수사", "형용사", "수식언", "형태소", "어근", "접두사", "합성어", "새말"]],["문법", "객관식", "품사·단어의 짜임과 새말", "543231512433435322511244124551"]]},
- {id:"sh-g2",school:"소하중",type:"5주완성 문법숙제",title:"2주 개념 굳히기",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
-  ["문법", "OX", "품사·단어의 짜임과 새말", "OXOOXOOOXO"],["문법", "빈칸", "품사·단어의 짜임과 새말", ["동사", "용언", "활용", "관형사", "마찬가지로", "먼저", "실질", "의존", "-꾼", "떡볶이"]],["문법", "객관식", "품사·단어의 짜임과 새말", "131152423545233341421452524153"]]},
- {id:"sh-g3",school:"소하중",type:"5주완성 문법숙제",title:"3주 기출 따라잡기",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
-  ["문법", "OX", "품사·단어의 짜임과 새말", "OXXOOOXOOX"],["문법", "빈칸", "품사·단어의 짜임과 새말", ["부사", "한번", "하게|히", "동사", "형용사", "높-", "단일어", "선생", "파생어", "순화"]],["문법", "객관식", "품사·단어의 짜임과 새말", ["2", "4", "3", "5", "5", "2", "4", "5", "1", "4", "1", "4·5", "3", "3", "4", "3", "4", "4", "1", "1", "2", "3", "1", "1", "5", "2", "2", "3", "2", "5"]]]},
- {id:"sh-g4",school:"소하중",type:"5주완성 문법숙제",title:"4주 실력 올리기",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
-  ["문법", "OX", "품사·단어의 짜임과 새말", "OXXOOXOXOX"],["문법", "빈칸", "품사·단어의 짜임과 새말", ["형용사", "잡-", "이다", "개", "10", "시-", "선생", "글자|음절", "우리말샘", "고유어"]],["문법", "객관식", "품사·단어의 짜임과 새말", "325351544112355341331142242452"]]},
- {id:"sh-g5",school:"소하중",type:"5주완성 문법숙제",title:"5주 실전 마무리",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
-  ["문법", "OX", "품사·단어의 짜임과 새말", "OXOOXOOXOX"],["문법", "빈칸", "품사·단어의 짜임과 새말", ["관형사", "가변어", "이다", "명령", "5", "5", "명사|부사", "뜻|의미", "합성어", "쓰담 달리기"]],["문법", "객관식", "품사·단어의 짜임과 새말", "415352113543223235425154314124"]]},
- {id:"ha-fin",school:"하안중",type:"파이널 테스트",title:"파이널 테스트",sub:"「양반전」·2단원·음운·한글·시와 소설",seg:[
-  ["문학", "객관식", "「양반전」", "13413"],["독서", "객관식", "점검·조정하며 읽기", "5"],["독서", "객관식", "목표 설정·열등감", "2"],["화작", "객관식", "기사문 쓰기", "154"],["문법", "객관식", "음운", "4"],["문법", "객관식", "모음 체계", "2"],["문법", "객관식", "자음 체계", "13"],["문법", "객관식", "모음 체계", "4"],["문법", "객관식", "음운", "5"],["문법", "객관식", "한글 창제 원리 자음자·모음자", "25"],["문학", "객관식", "「먼 후일」", "14"],["문학", "객관식", "「모든 벽은 문이다」", "32"],["문학", "객관식", "「카멜레온」", "532"],["문학", "서술형", "서술형", 1],["문법", "서술형", "서술형", 1]]},
- {id:"ha-g1",school:"하안중",type:"5주완성 문법숙제",title:"1주 기본 다지기",sub:"국어의 음운 체계·국어의 문자 체계",seg:[
-  ["문법", "OX", "음운·모음 체계·자음 체계", "OOXOXOOXOO"],["문법", "빈칸", "음운·모음 체계·자음 체계", ["음운", "단모음", "11", "19", "1443", "1446", "입술소리", "전설, 중, 원순|전설,중,원순", "ㅂ", "파열음"]],["문법", "객관식", "음운·모음 체계·자음 체계", "413525312445231451234153242351"]]},
- {id:"ha-g2",school:"하안중",type:"5주완성 문법숙제",title:"2주 개념 굳히기",sub:"국어의 음운 체계·국어의 문자 체계",seg:[
-  ["문법", "OX", "음운·모음 체계·자음 체계", "OXOOOXOOXO"],["문법", "빈칸", "음운·모음 체계·자음 체계", ["음절", "전설", "원순", "비음", "애민", "상형", "잇몸소리", "후설, 중, 평순|후설,중,평순", "ㅈ", "파열음"]],["문법", "객관식", "음운·모음 체계·자음 체계", "543531312244551341222413553142"]]},
- {id:"ha-g3",school:"하안중",type:"5주완성 문법숙제",title:"3주 기출 따라잡기",sub:"국어의 음운 체계·국어의 문자 체계",seg:[
-  ["문법", "OX", "음운·모음 체계·자음 체계", "OOXOOOXOOX"],["문법", "빈칸", "음운·모음 체계·자음 체계", ["길이", "고모음", "평순", "파열음", "가획", "초출자", "센입천장소리", "전설, 고, 원순|전설,고,원순", "ㄷ", "파찰음"]],["문법", "객관식", "음운·모음 체계·자음 체계", "141225435133243451253415212354"]]},
- {id:"ha-g4",school:"하안중",type:"5주완성 문법숙제",title:"4주 실력 올리기",sub:"국어의 음운 체계·국어의 문자 체계",seg:[
-  ["문법", "OX", "음운·모음 체계·자음 체계", "XOOXXOXOOO"],["문법", "빈칸", "음운·모음 체계·자음 체계", ["파찰음", "마찰음", "거센소리", "이체자", "재출자", "모아쓰기", "여린입천장소리", "전설, 저, 평순|전설,저,평순", "ㅍ", "파열음"]],["문법", "객관식", "음운·모음 체계·자음 체계", "544525432331124531542122135431"]]},
- {id:"ha-g5",school:"하안중",type:"5주완성 문법숙제",title:"5주 실전 마무리",sub:"국어의 음운 체계·국어의 문자 체계",seg:[
-  ["문법", "OX", "음운·모음 체계·자음 체계", "OOOOXOXOXO"],["문법", "빈칸", "음운·모음 체계·자음 체계", ["울림소리", "된소리", "유음", "병서", "합성", "자주", "잇몸소리", "후설, 중, 원순|후설,중,원순", "ㅊ", "비음"]],["문법", "객관식", "음운·모음 체계·자음 체계", "544231451232541532521341534132"]]}
+ {id:"gm-g1",lock:true,split:true,school:"광명중",type:"5주완성 문법숙제",title:"1주 기본 다지기",sub:"단어의 갈래·단어의 짜임",seg:[
+  ["문법", "OX", "품사·단어의 짜임", "0000000000"],["문법", "빈칸", "품사·단어의 짜임", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "품사·단어의 짜임", "000000000000000000000000000000"]]},
+ {id:"gm-g2",lock:true,split:true,school:"광명중",type:"5주완성 문법숙제",title:"2주 개념 굳히기",sub:"단어의 갈래·단어의 짜임",seg:[
+  ["문법", "OX", "품사·단어의 짜임", "0000000000"],["문법", "빈칸", "품사·단어의 짜임", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "품사·단어의 짜임", "000000000000000000000000000000"]]},
+ {id:"gm-g3",lock:true,split:true,school:"광명중",type:"5주완성 문법숙제",title:"3주 기출 따라잡기",sub:"단어의 갈래·단어의 짜임",seg:[
+  ["문법", "OX", "품사·단어의 짜임", "0000000000"],["문법", "빈칸", "품사·단어의 짜임", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "품사·단어의 짜임", "000000000000000000000000000000"]]},
+ {id:"gm-g4",lock:true,split:true,school:"광명중",type:"5주완성 문법숙제",title:"4주 실력 올리기",sub:"단어의 갈래·단어의 짜임",seg:[
+  ["문법", "OX", "품사·단어의 짜임", "0000000000"],["문법", "빈칸", "품사·단어의 짜임", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "품사·단어의 짜임", "000000000000000000000000000000"]]},
+ {id:"gm-g5",lock:true,split:true,school:"광명중",type:"5주완성 문법숙제",title:"5주 실전 마무리",sub:"단어의 갈래·단어의 짜임",seg:[
+  ["문법", "OX", "품사·단어의 짜임", "0000000000"],["문법", "빈칸", "품사·단어의 짜임", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "품사·단어의 짜임", "000000000000000000000000000000"]]},
+ {id:"gm-ox1",lock:true,split:true,school:"광명중",type:"단원별 OX",title:"1-(1) 「하늘은 맑건만」",sub:"문학 소단원 정리",seg:[
+  ["문학","OX","「하늘은 맑건만」","00000000000000000000000000000000000000000000000000"]]},
+ {id:"gm-ox2",lock:true,split:true,school:"광명중",type:"단원별 OX",title:"2-(1) 추론하며 이해하기",sub:"독서 소단원 정리",seg:[
+  ["독서","OX","추론하며 이해하기","00000000000000000000000000000000000000000000000000"]]},
+ {id:"gm-ox3",lock:true,split:true,school:"광명중",type:"단원별 OX",title:"2-(2) 매체를 통한 소통",sub:"화작 소단원 정리",seg:[
+  ["화작","OX","매체를 통한 소통","00000000000000000000000000000000000000000000000000"]]},
+ {id:"gm-ox4",lock:true,split:true,school:"광명중",type:"단원별 OX",title:"3-(1) 단어의 갈래(품사)",sub:"문법 소단원 정리",seg:[
+  ["문법","OX","단어의 갈래(품사)","00000000000000000000000000000000000000000000000000"]]},
+ {id:"gm-ox5",lock:true,split:true,school:"광명중",type:"단원별 OX",title:"3-(2) 단어의 짜임",sub:"문법 소단원 정리",seg:[
+  ["문법","OX","단어의 짜임","00000000000000000000000000000000000000000000000000"]]},
+ {id:"gm-ox6",lock:true,split:true,school:"광명중",type:"단원별 OX",title:"4-(1) 문제 해결을 위한 토의",sub:"화작 소단원 정리",seg:[
+  ["화작","OX","문제 해결을 위한 토의","00000000000000000000000000000000000000000000000000"]]},
+ {id:"gm-ox7",lock:true,split:true,school:"광명중",type:"단원별 OX",title:"4-(2) 주장하는 글 쓰기",sub:"화작 소단원 정리",seg:[
+  ["화작","OX","주장하는 글 쓰기","00000000000000000000000000000000000000000000000000"]]},
+ {id:"gm-sd1",lock:true,split:true,school:"광명중",type:"소단원별 객관식",title:"1-(1) 「하늘은 맑건만」",sub:"문학 소단원 20제",seg:[
+  ["문학","객관식","「하늘은 맑건만」","00000000000000000000"]]},
+ {id:"gm-sd2",lock:true,split:true,school:"광명중",type:"소단원별 객관식",title:"2-(1) 추론하며 이해하기",sub:"독서 소단원 20제",seg:[
+  ["독서","객관식","추론하며 이해하기","00000000000000000000"]]},
+ {id:"gm-sd3",lock:true,split:true,school:"광명중",type:"소단원별 객관식",title:"2-(2) 매체를 통한 소통",sub:"화작 소단원 20제",seg:[
+  ["화작","객관식","매체를 통한 소통","00000000000000000000"]]},
+ {id:"gm-sd4",lock:true,split:true,school:"광명중",type:"소단원별 객관식",title:"3-(1) 단어의 갈래(품사)",sub:"문법 소단원 20제",seg:[
+  ["문법","객관식","단어의 갈래(품사)","00000000000000000000"]]},
+ {id:"gm-sd5",lock:true,split:true,school:"광명중",type:"소단원별 객관식",title:"3-(2) 단어의 짜임",sub:"문법 소단원 20제",seg:[
+  ["문법","객관식","단어의 짜임","00000000000000000000"]]},
+ {id:"gm-sd6",lock:true,split:true,school:"광명중",type:"소단원별 객관식",title:"4-(1) 문제 해결을 위한 토의",sub:"화작 소단원 20제",seg:[
+  ["화작","객관식","문제 해결을 위한 토의","00000000000000000000"]]},
+ {id:"gm-sd7",lock:true,split:true,school:"광명중",type:"소단원별 객관식",title:"4-(2) 주장하는 글 쓰기",sub:"화작 소단원 20제",seg:[
+  ["화작","객관식","주장하는 글 쓰기","00000000000000000000"]]},
+ {id:"sh-fin",lock:true,split:true,school:"소하중",type:"파이널 테스트",title:"파이널 테스트",sub:"추론하며 읽기·「하늘은 맑건만」·토의·문법",seg:[
+  ["독서", "객관식", "추론하며 읽기", "0000"],["문학", "객관식", "「하늘은 맑건만」", "0000000"],["화작", "객관식", "토의", "0000"],["문법", "객관식", "품사", "0000000"],["문법", "객관식", "형태소", "0"],["문법", "객관식", "단어의 짜임", "00"],["문법", "객관식", "새말", "000"],["문학", "서술형", "서술형", 1],["문법", "서술형", "서술형", 1]]},
+ {id:"sh-g1",lock:true,split:true,school:"소하중",type:"5주완성 문법숙제",title:"1주 기본 다지기",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
+  ["문법", "OX", "품사·단어의 짜임과 새말", "0000000000"],["문법", "빈칸", "품사·단어의 짜임과 새말", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "품사·단어의 짜임과 새말", "000000000000000000000000000000"]]},
+ {id:"sh-g2",lock:true,split:true,school:"소하중",type:"5주완성 문법숙제",title:"2주 개념 굳히기",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
+  ["문법", "OX", "품사·단어의 짜임과 새말", "0000000000"],["문법", "빈칸", "품사·단어의 짜임과 새말", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "품사·단어의 짜임과 새말", "000000000000000000000000000000"]]},
+ {id:"sh-g3",lock:true,split:true,school:"소하중",type:"5주완성 문법숙제",title:"3주 기출 따라잡기",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
+  ["문법", "OX", "품사·단어의 짜임과 새말", "0000000000"],["문법", "빈칸", "품사·단어의 짜임과 새말", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "품사·단어의 짜임과 새말", ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]]]},
+ {id:"sh-g4",lock:true,split:true,school:"소하중",type:"5주완성 문법숙제",title:"4주 실력 올리기",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
+  ["문법", "OX", "품사·단어의 짜임과 새말", "0000000000"],["문법", "빈칸", "품사·단어의 짜임과 새말", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "품사·단어의 짜임과 새말", "000000000000000000000000000000"]]},
+ {id:"sh-g5",lock:true,split:true,school:"소하중",type:"5주완성 문법숙제",title:"5주 실전 마무리",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
+  ["문법", "OX", "품사·단어의 짜임과 새말", "0000000000"],["문법", "빈칸", "품사·단어의 짜임과 새말", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "품사·단어의 짜임과 새말", "000000000000000000000000000000"]]},
+ {id:"ha-fin",lock:true,split:true,school:"하안중",type:"파이널 테스트",title:"파이널 테스트",sub:"「양반전」·2단원·음운·한글·시와 소설",seg:[
+  ["문학", "객관식", "「양반전」", "00000"],["독서", "객관식", "점검·조정하며 읽기", "0"],["독서", "객관식", "목표 설정·열등감", "0"],["화작", "객관식", "기사문 쓰기", "000"],["문법", "객관식", "음운", "0"],["문법", "객관식", "모음 체계", "0"],["문법", "객관식", "자음 체계", "00"],["문법", "객관식", "모음 체계", "0"],["문법", "객관식", "음운", "0"],["문법", "객관식", "한글 창제 원리 자음자·모음자", "00"],["문학", "객관식", "「먼 후일」", "00"],["문학", "객관식", "「모든 벽은 문이다」", "00"],["문학", "객관식", "「카멜레온」", "000"],["문학", "서술형", "서술형", 1],["문법", "서술형", "서술형", 1]]},
+ {id:"ha-g1",lock:true,split:true,school:"하안중",type:"5주완성 문법숙제",title:"1주 기본 다지기",sub:"국어의 음운 체계·국어의 문자 체계",seg:[
+  ["문법", "OX", "음운·모음 체계·자음 체계", "0000000000"],["문법", "빈칸", "음운·모음 체계·자음 체계", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "음운·모음 체계·자음 체계", "000000000000000000000000000000"]]},
+ {id:"ha-g2",lock:true,split:true,school:"하안중",type:"5주완성 문법숙제",title:"2주 개념 굳히기",sub:"국어의 음운 체계·국어의 문자 체계",seg:[
+  ["문법", "OX", "음운·모음 체계·자음 체계", "0000000000"],["문법", "빈칸", "음운·모음 체계·자음 체계", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "음운·모음 체계·자음 체계", "000000000000000000000000000000"]]},
+ {id:"ha-g3",lock:true,split:true,school:"하안중",type:"5주완성 문법숙제",title:"3주 기출 따라잡기",sub:"국어의 음운 체계·국어의 문자 체계",seg:[
+  ["문법", "OX", "음운·모음 체계·자음 체계", "0000000000"],["문법", "빈칸", "음운·모음 체계·자음 체계", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "음운·모음 체계·자음 체계", "000000000000000000000000000000"]]},
+ {id:"ha-g4",lock:true,split:true,school:"하안중",type:"5주완성 문법숙제",title:"4주 실력 올리기",sub:"국어의 음운 체계·국어의 문자 체계",seg:[
+  ["문법", "OX", "음운·모음 체계·자음 체계", "0000000000"],["문법", "빈칸", "음운·모음 체계·자음 체계", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "음운·모음 체계·자음 체계", "000000000000000000000000000000"]]},
+ {id:"ha-g5",lock:true,split:true,school:"하안중",type:"5주완성 문법숙제",title:"5주 실전 마무리",sub:"국어의 음운 체계·국어의 문자 체계",seg:[
+  ["문법", "OX", "음운·모음 체계·자음 체계", "0000000000"],["문법", "빈칸", "음운·모음 체계·자음 체계", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "음운·모음 체계·자음 체계", "000000000000000000000000000000"]]}
 ];
 const TESTS=RAW.map(t=>{
   const items=[];
@@ -746,6 +746,28 @@ const isLock=t=>!!(t&&t.lock);
 function isDone(key){return !!(me&&(DONE[me.sid]||{})[key])}
 /* 나눠 푸는 잠금 시험: 풀 때마다 다 풀어야 채점, 전 문항을 한 번씩 다 풀면 정답·유형 공개 */
 const blindOn=()=>!!(qz.lock&&(qz.split||!isDone(qz.key)));
+function getCov(key){try{return ((JSON.parse(localStorage.getItem("chaoreum-cov")||"{}")||{})[me.sid]||{})[key]||[]}catch(e){return []}}
+/* 정답 모음: 학생은 다 푼 시험만, 선생님(#teacher)은 비밀번호로 전체 */
+function ansRows(items){return `<ul class="qz-rv">${items.map(it=>`<li><div class="h"><b>${it.n}번</b><span>${esc(it.f)}</span><span>정답 ${esc(showAns(it))}</span></div>${it.x?`<details><summary>해설</summary><p>${rich(it.x.replace(/(\S) (?=[①②③④⑤] )/g,"$1\n"))}</p></details>`:""}</li>`).join("")}</ul>`}
+function openAns(id){
+  const t=TESTS.find(x=>x.id===id);if(!t)return;
+  if(isLock(t)&&!isDone(id))return openSolve(t);
+  show("quizv");qzLoading();qz={back:null};
+  loadJ(`qz/${id}.json`).then(d=>{$("#qzBody").innerHTML=`<h2>${esc(t.title)} 정답</h2><div class="meta">${esc(me.school)} ${esc(t.type)} · ${d.items.length}문항</div>${ansRows(fromText(d))}`})
+    .catch(()=>{$("#qzBody").innerHTML='<div class="empty">정답을 불러오지 못했어요. 잠시 뒤 다시 열어 줘요.</div>'});
+}
+const T_HASH="6236e5fbe8e0ab0f0f3e90c4e9f6be811103edff6fa7edabfd3fa2e7214d88e1";
+async function sha(v){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function openTeacher(){
+  show("quizv");qz={back:null,teacher:true};
+  $("#qzBody").innerHTML=`<h2>선생님용 정답 모음</h2><div class="meta">비밀번호를 넣어 주세요</div><form class="key" id="tForm" autocomplete="off"><input id="tPw" type="password" placeholder="비밀번호" aria-label="비밀번호"><button class="pill">열기</button></form><div class="msg" id="tMsg" role="alert"></div>`;
+  $("#tForm").addEventListener("submit",async e=>{e.preventDefault();if(await sha($("#tPw").value.trim())!==T_HASH){$("#tMsg").textContent="비밀번호가 달라요.";return}teacherList()});
+}
+function teacherList(){
+  const schools=[...new Set(TESTS.map(t=>t.school))];
+  $("#qzBody").innerHTML=`<h2>선생님용 정답 모음</h2><div class="meta">학교 → 시험을 펼치면 정답과 해설이 나와요</div>${schools.map(sc=>`<h3 style="margin:28px 0 10px">${esc(sc)}</h3>${TESTS.filter(t=>t.school===sc).map(t=>`<details class="qz-pd tans" data-id="${esc(t.id)}"><summary>${esc(t.type)} · ${esc(t.title)}</summary><div class="tbody"></div></details>`).join("")}`).join("")}`;
+  for(const el of document.querySelectorAll(".tans"))el.addEventListener("toggle",()=>{const b=el.querySelector(".tbody");if(!el.open||b.dataset.ok)return;b.dataset.ok=1;b.innerHTML='<div class="empty">불러오는 중이에요…</div>';loadJ(`qz/${el.dataset.id}.json`).then(d=>{b.innerHTML=ansRows(fromText(d))}).catch(()=>{b.innerHTML='<div class="empty">불러오지 못했어요.</div>';delete b.dataset.ok})});
+}
 function addCov(key,ns,N){if(!me)return;let C={};try{C=JSON.parse(localStorage.getItem("chaoreum-cov")||"{}")||{}}catch(e){}const S=C[me.sid]=C[me.sid]||{},set=new Set([...(S[key]||[]),...ns]);S[key]=[...set];try{localStorage.setItem("chaoreum-cov",JSON.stringify(C))}catch(e){}if(set.size>=N)markDone(key)}
 function markDone(key){if(!me)return;(DONE[me.sid]=DONE[me.sid]||{})[key]=1;try{localStorage.setItem('chaoreum-done',JSON.stringify(DONE))}catch(e){}}
 const objN=t=>t.items.filter(i=>i.f!=="서술형").length;
@@ -964,6 +986,7 @@ function renderGroups(){
   $("#groups").innerHTML=types.length?types.map(ty=>`<div class="group"><h3 class="rv">${esc(ty)}</h3><div class="tiles">${
     ts.filter(t=>t.type===ty).map((t,i)=>`<button style="--d:${i*.08}s" class="rv t${t.open?"":" lock"}" data-t="${esc(t.id)}" ${t.open?"":"aria-disabled=true"}><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${t.items.length}문항</span>${t.open?(t.type==="파이널 테스트"||t.type==="5주완성 문법숙제"||t.type==="단원별 OX"||t.type==="소단원별 객관식"||t.type==="100문항으로 100점"?`<i class="tl2"><span>${isLock(t)&&!isDone(t.id)?"정답은 다 풀면 열려요":"정답·유형 ›"}</span><span class="tsolve" data-solve="${esc(t.id)}">문제 풀기 ›</span></i>`:"<i>정답·유형 보기 ›</i>"):"<em class=badge>곧 공개</em>"}</button>`).join("")
   }</div></div>`).join(""):`<div class="empty">아직 올라온 시험이 없어요.</div>`;
+  {const ats=ts.filter(t=>t.open);$("#groups").insertAdjacentHTML("beforeend",`<div class="group"><h3 class="rv">정답 모음</h3><p class="rv" style="color:var(--gray);margin:-8px 0 20px">시험을 끝까지 다 풀면 여기서 정답과 해설을 모아 볼 수 있어요.</p><div class="tiles">${ats.map((t,i)=>{const ok=isDone(t.id),N=objN(t),c=Math.min(getCov(t.id).length,N);return `<button style="--d:${Math.min(i,8)*.05}s" class="rv t${ok?"":" lock"}" data-ans="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.type)}</span><i>${ok?"정답·해설 보기 ›":c?`${c}/${N}문제 풀었어요 · 다 풀면 열려요`:"다 풀면 열려요"}</i></button>`}).join("")}</div></div>`)}
   $("#groups").insertAdjacentHTML("beforeend",`<div class="group"><h3 class="rv">개념 공부</h3><div class="cpts">${cs.map((c,i)=>`<button style="--d:${Math.min(i,8)*.05}s" class="rv cp" data-c="${c.id}"><small>${esc(c.area)}</small><b>${esc(c.title)}</b>${SEEN["c:"+c.id]?"<em class=ck>✓ 봤어요</em>":""}</button>`).join("")}</div></div>`);
   $("#groups").insertAdjacentHTML("afterbegin",`<div class="group"><h3 class="rv">우리 학교 교재</h3><button class="mybook rv" id="openBook"><img src="cover-${COVER[me.school]}.jpg" alt="" width="640" height="905"><span class="mbt"><b>${esc(me.school)} 기말 대비 교재</b><span class="sub">단원별 소단원·대단원 평가, 실전·고난도 문제 정답과 해설</span><i>정답·해설 보기 ›</i></span></button>${GICHUL[me.school]?`<button class="mybook rv" id="openQuiz" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><span class="mbt"><b>기출 유사문제 풀기</b><span class="sub">기출 유형과 비슷한 문제를 섞어서 풀고 바로 채점해요. 틀린 문제는 모아서 다시 풀 수 있어요.</span><i>문제 풀기 ›</i></span></button>`:""}${SUMMARY[me.school]?`<button class="mybook rv" id="openSum" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><span class="mbt"><b>빈칸 문제 정답</b><span class="sub">빈칸 문제 정답을 한 쪽씩 넘겨 보며 맞춰 봐요. ${SUMMARY[me.school][1]}쪽이에요.</span><i>넘겨 보기 ›</i></span></button>`:""}</div>`);
 }
@@ -1075,7 +1098,7 @@ $("#home").addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate"
   sp.addEventListener("animationend",e=>{if(e.animationName==="splashOut")end()});
   sp.addEventListener("click",()=>{document.documentElement.classList.add("skip");end()})}else sp.remove()}
 for(const a of document.querySelectorAll("[data-home]"))a.addEventListener("click",e=>{e.preventDefault();show(me?"main":"gate");if(!me)$("#sid").focus()});
-$("#groups").addEventListener("click",e=>{if(e.target.closest("#openBook"))return openBook();if(e.target.closest("#openQuiz"))return openQuiz();if(e.target.closest("#openSum"))return openSum();const c=e.target.closest(".cp");if(c)return openC(c.dataset.c);const sv=e.target.closest(".tsolve");if(sv){const t=TESTS.find(x=>x.id===sv.dataset.solve);if(t){cur=t;return openSolve(t)}}const b=e.target.closest(".t");if(b)open(b.dataset.t)});
+$("#groups").addEventListener("click",e=>{const ak=e.target.closest("[data-ans]");if(ak)return openAns(ak.dataset.ans);if(e.target.closest("#openBook"))return openBook();if(e.target.closest("#openQuiz"))return openQuiz();if(e.target.closest("#openSum"))return openSum();const c=e.target.closest(".cp");if(c)return openC(c.dataset.c);const sv=e.target.closest(".tsolve");if(sv){const t=TESTS.find(x=>x.id===sv.dataset.solve);if(t){cur=t;return openSolve(t)}}const b=e.target.closest(".t");if(b)open(b.dataset.t)});
 $("#results").addEventListener("click",e=>{const b=e.target.closest(".r");if(!b)return;if(b.dataset.c)return openC(b.dataset.c);open(b.dataset.t,+b.dataset.n)});
 $("#q").addEventListener("input",e=>search(e.target.value));
 $("#nums").addEventListener("click",e=>{const b=e.target.closest("button");if(b){const n=+b.dataset.n;dir=Math.sign(n-idx);idx=n;renderCard()}});
@@ -1127,7 +1150,7 @@ $("#qzBody").addEventListener("click",e=>{
   if(e.target.closest("#qzResume"))return quizResume();
   if(e.target.closest("#qzLockGo")){if(qz.split){const g=qsel();qmode="처음부터"+(g.label!=="전체"?` · ${g.label}`:"");return quizRun(g.list.slice())}qmode="처음부터";return quizRun(qz.items.slice())}
   if(e.target.closest("#qzPrev")){if(qi>0){qi--;quizQ()}return}
-  const sg=qz.random?null:qsel(),fl=(qf==="전체"?"":` · ${qf}만`)+(sg&&sg.label!=="전체"?` · ${sg.label}`:"");
+  if(!qz.items)return;const sg=qz.random?null:qsel(),fl=(qf==="전체"?"":` · ${qf}만`)+(sg&&sg.label!=="전체"?` · ${sg.label}`:"");
   if(e.target.closest("#qzGo")){qmode=(qz.random?"랜덤":"처음부터")+fl;return quizRun(qz.random?rnd():sg.list)}
   if(e.target.closest("#qzMix")){qmode="섞어서"+fl;return quizRun(shuffle(sg.list))}
   if(e.target.closest("#qzAgain")){qmode="랜덤"+fl;return qz.random?quizRun(rnd()):quizStart()}
@@ -1138,7 +1161,7 @@ $("#qzBody").addEventListener("click",e=>{
   if(e.target.closest("#qzAsk")){$("#dlgS").textContent=`${me.name} · ${qz.ask} ${qset[qi].n}번 · 학번 ${me.sid}`;$("#dlgQ").value="";$("#dlgDone").textContent="";$("#dlg").classList.remove("hide");$("#dlgQ").focus()}
 });
 $("#qzBody").addEventListener("submit",e=>{if(e.target.id==="qzBl"){e.preventDefault();quizPick()}});
-$("#qback").addEventListener("click",()=>{if(!qz||!qz.back||(qz.lock&&blindOn()&&$("#qzBody .qz-start"))){renderGroups();renderStat();return show("main")}if(qz&&qz.back&&!$("#qzBody .qz-start"))return openSolve(TESTS.find(t=>t.id===qz.back));if(qz&&qz.back)return open(qz.back);renderGroups();renderStat();show("main")});
+$("#qback").addEventListener("click",()=>{if(qz&&qz.teacher){history.replaceState(null,"",location.pathname);return show("gate")}if(!qz||!qz.back||(qz.lock&&blindOn()&&$("#qzBody .qz-start"))){renderGroups();renderStat();return show("main")}if(qz&&qz.back&&!$("#qzBody .qz-start"))return openSolve(TESTS.find(t=>t.id===qz.back));if(qz&&qz.back)return open(qz.back);renderGroups();renderStat();show("main")});
 $("#solveBtn").addEventListener("click",()=>openSolve(cur));
 $("#svback").addEventListener("click",()=>show("main"));
 $("#svPrev").addEventListener("click",()=>svGo(-1));$("#svNext").addEventListener("click",()=>svGo(1));
@@ -1146,7 +1169,7 @@ document.addEventListener("keydown",e=>{if($("#sumv").classList.contains("hide")
 {let x0=null,y0=0;const st=$("#svStage");st.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});st.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)svGo(dx<0?1:-1)})}
 document.addEventListener("keydown",e=>{if($("#quizv").classList.contains("hide")||!$("#dlg").classList.contains("hide")||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toUpperCase();if(!/^[1-5OX]$/.test(k))return;const b=document.querySelector(`#qzBody .qz-opt[data-k="${k}"],#qzBody .qz-ch [data-k="${k}"],#qzBody .qz-ox [data-k="${k}"]`);if(b&&!b.disabled)b.click()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#dlg").classList.add("hide")});
-const saved=store.get();if(saved&&STUDENTS[saved])enter(saved);
+const saved=store.get();if(location.hash==="#teacher")openTeacher();else if(saved&&STUDENTS[saved])enter(saved);
 }
 </script>
 </body>
