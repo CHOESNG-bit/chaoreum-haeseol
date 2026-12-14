@@ -1234,7 +1234,7 @@ $("#dlgGo").addEventListener("click",()=>{
   if(ASK_URL)fetch(ASK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({sid:sidTag(me.sid),name:NAMES[me.sid]||"",where,q})}).catch(()=>{});
   if(!AI_URL){lastAsk=Date.now();$("#dlgQ").value="";done.textContent="선생님께 보냈어요. 확인하고 답해 줄게요.";go.disabled=false;askBusy=false;return}
   $("#dlgQ").value="";
-  box.insertAdjacentHTML("beforeend",`<div class="me">${esc(q)}</div><div class="ai wait">AI가 답을 쓰는 중이에요… (10초쯤 걸려요)</div>`);
+  box.insertAdjacentHTML("beforeend",`<div class="me">${esc(q)}</div><div class="ai wait">AI가 답을 쓰는 중이에요… (10~15초쯤 걸려요)</div>`);
   const w=box.lastElementChild;w.scrollIntoView({block:"nearest"});
   const hist=askHist.slice(-3);
   const fin=(t,ok)=>{w.classList.remove("wait");w.innerHTML=ok?`${esc(t)}<small>AI가 쓴 답이라 가끔 틀릴 수 있어요. 질문은 선생님께도 갔으니, 이상하면 선생님이 다시 알려 줄게요.</small>`:esc(t);w.scrollIntoView({block:"nearest"})};
