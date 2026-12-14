@@ -1014,7 +1014,7 @@ const store={get(){try{return localStorage.getItem("chaoreum-sid")}catch(e){retu
 
 function show(id){for(const s of ["gate","main","sheet","study","bookv","quizv","sumv","recv"])$("#"+s).classList.toggle("hide",s!==id);for(const a of document.querySelectorAll("[data-gate]"))a.classList.toggle("hide",id!=="gate");scrollTo(0,0);if(id!=="gate")replay($("#"+id),"view-in");requestAnimationFrame(reveal)}
 /* 로그인 화면 이름 뒤에만 붙는 말 (기록에는 안 들어감) */
-const CHEER={"08032":" 천재"};
+const CHEER={"08032":" 천재","07052":" 바보"};
 function enter(sid){
   const s=STUDENTS[sid];
   if(!s){$("#msg").textContent=sid.length!==5?"학번 5자리를 넣어줘요. 앞자리 0도 같이 써요.":"명단에 없는 학번이에요. 숫자를 다시 확인하거나 선생님께 물어봐요.";return}
