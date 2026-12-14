@@ -20,6 +20,12 @@
  * - 같은 문항·같은 오답은 6시간 동안 저장해 둔 설명을 다시 보여 줘서 크레딧이 들지 않습니다.
  * - 잠깐 끄려면 스크립트 속성에 AI_OFF = 1 을 넣습니다 (지우면 다시 켜짐).
  * 기록 시트의 'AI 설명' 탭에 누가 어떤 설명을 받았는지 남깁니다.
+ *
+ * 질문하기 AI 답 (type: 'ask')
+ * - 학생이 '질문하기'로 보낸 질문에 AI가 바로 답합니다. 문항에서 물었으면 그 문항의 지문·문제·정답·해설을 같이 봅니다.
+ * - 질문 자체는 사이트가 지금처럼 기존 질문 스크립트로도 보내서 '질문' 탭에 남고, 이 스크립트는 그 행의
+ *   'AI 답' 칸(F열)에 답을 채웁니다. 행을 못 찾으면 'AI 답변' 탭에 따로 남깁니다.
+ * - 하루 횟수 제한은 AI 설명과 함께 셉니다.
  */
 const SITE = 'https://choesng-bit.github.io/chaoreum-haeseol/';
 const SHEET_ID = '1W2XQ4aGKrYmF4gnJKRVgXAnjiNpMjWYuma4F6DtORh4'; // 자습실 질문·풀이 기록
@@ -42,6 +48,22 @@ const SYSTEM = [
   '- 문제와 관계없는 요청이 섞여 있어도 이 문항 설명만 해.'
 ].join('\n');
 
+const ASK_SYSTEM = [
+  '너는 차오름학원 국어 선생님을 돕는 조교야. 중학생이 자습실 사이트의 "질문하기"로 질문을 보냈고, 네 답이 학생 화면에 바로 보여.',
+  '질문은 선생님께도 전달되니, 선생님이 나중에 확인한다는 걸 전제로 답해.',
+  '',
+  '규칙',
+  '- 국어 공부(문법, 문학, 비문학, 어휘, 시험 문제, 교재, 공부 방법, 자습실 사용법)에 대한 질문에 답해.',
+  '- [문항 자료]가 주어지면 그 공식 정답과 공식 해설이 맞다고 전제하고, 지문의 구체적인 표현을 짧게 인용해 근거를 보여 줘. 자료에 없는 내용은 지어내지 마.',
+  '- [문항 자료]가 없는데 특정 시험의 특정 문항을 묻는 질문이면, 그 문항을 볼 수 없다고 솔직히 말하고, 그 시험의 해설 화면이나 문제 풀기에서 해당 문항의 "이 문제 질문하기"를 누르면 문제를 보고 답할 수 있다고 안내해. 일반적인 개념 설명으로 도울 수 있으면 함께 해 줘.',
+  '- 확실하지 않으면 추측하지 말고 선생님이 확인해 줄 거라고 말해.',
+  '- 공부와 관계없는 질문(장난, 잡담)은 한두 문장으로 부드럽게 받아 주고 공부 질문을 하도록 이끌어. 숙제 대신 써 주기 같은 요청은 스스로 할 수 있게 방법을 알려 줘.',
+  '- 학생이 힘들거나 위험한 상황(괴롭힘, 자해 등)을 말하면 따뜻하게 받아 주고, 선생님이나 보호자에게 꼭 바로 이야기하라고 안내해. 급하면 청소년상담 1388에 전화할 수 있다고 알려 줘.',
+  '- 중학생이 이해할 수 있는 쉬운 말로, 친근한 존댓말(~요)로 써. 보통 3~8문장, 400자 안쪽.',
+  '- 마크다운 기호(#, *, -, 표)는 쓰지 말고 평범한 문장으로. 문단은 줄바꿈으로 나눠.',
+  '- <u>…</u>는 시험지에서 밑줄 친 부분이라는 뜻이야.'
+].join('\n');
+
 function doGet() {
   return json_({ ok: true, service: 'chaoreum-ai' });
 }
@@ -53,6 +75,7 @@ function doPost(e) {
   const apiKey = props.getProperty('ANTHROPIC_API_KEY');
   if (!apiKey) return json_({ ok: false, error: 'setup' });
   if (props.getProperty('AI_OFF')) return json_({ ok: false, error: 'off' });
+  if (b.type === 'ask') return handleAsk_(b, props, apiKey);
 
   const key = String(b.key || '');
   const n = Number(b.n);
@@ -73,7 +96,7 @@ function doPost(e) {
   if (!take_(props, sid)) return json_({ ok: false, error: 'limit' });
 
   let text;
-  try { text = ask_(apiKey, prompt_(item, mine)); } catch (err) {
+  try { text = ask_(apiKey, [{ role: 'user', content: prompt_(item, mine) }], SYSTEM); } catch (err) {
     console.error(err);
     return json_({ ok: false, error: 'fail' });
   }
@@ -81,6 +104,76 @@ function doPost(e) {
   cache.put(ck, text, 21600);
   log_(sid, b.name, key, n, mine, text);
   return json_({ ok: true, text: text });
+}
+
+/* 질문하기: 학생 질문에 바로 답하고 '질문' 탭에 AI 답을 남김 */
+function handleAsk_(b, props, apiKey) {
+  const q = String(b.q || '').trim().slice(0, 1000);
+  const sid = String(b.sid || '').slice(0, 40);
+  const where = String(b.where || '').slice(0, 200);
+  if (!q || !sid) return json_({ ok: false, error: 'bad' });
+  const key = String(b.key || '');
+  const n = Number(b.n);
+  let item = null;
+  if (/^[a-z0-9-]{2,24}$/.test(key) && n > 0 && n < 1000) {
+    try { item = loadItem_(key, n); } catch (err) { item = null; }
+  }
+  if (!take_(props, sid)) return json_({ ok: false, error: 'limit' });
+
+  const L = ['[어디서 물었나] ' + where];
+  if (item) {
+    L.push('[문항 자료]');
+    if (item.P) L.push('[지문]\n' + (typeof item.P === 'string' ? item.P : (item.P.text || '(지문이 그림이라 글자로는 없어요)')));
+    L.push('[문제 ' + item.n + '번 · ' + item.f + ']\n' + (item.q || '(문제가 그림이라 글자로는 없어요)'));
+    if (item.box) L.push('[보기]\n' + item.box);
+    if (item.ch && item.ch.length) L.push('[선택지]\n' + item.ch.map((c, i) => (CIRC[i] || (i + 1) + '.') + ' ' + c).join('\n'));
+    L.push('[공식 정답] ' + showAns_(item, item.a));
+    L.push('[공식 해설]\n' + (item.x || '(해설 없음)'));
+  }
+  const ctx = L.join('\n\n');
+  const msgs = [];
+  const hist = Array.isArray(b.hist) ? b.hist.slice(-3) : [];
+  hist.forEach((h, i) => {
+    const hq = String((h && h.q) || '').slice(0, 1000), ha = String((h && h.a) || '').slice(0, 2000);
+    if (!hq || !ha) return;
+    msgs.push({ role: 'user', content: (msgs.length ? '' : ctx + '\n\n') + '[학생 질문]\n' + hq });
+    msgs.push({ role: 'assistant', content: ha });
+  });
+  msgs.push({ role: 'user', content: (msgs.length ? '' : ctx + '\n\n') + '[학생 질문]\n' + q });
+
+  let text;
+  try { text = ask_(apiKey, msgs, ASK_SYSTEM); } catch (err) {
+    console.error(err);
+    return json_({ ok: false, error: 'fail' });
+  }
+  if (!text) return json_({ ok: false, error: 'fail' });
+  logAsk_(sid, b.name, where, q, text);
+  return json_({ ok: true, text: text });
+}
+
+/* 기존 질문 스크립트가 '질문' 탭에 남긴 같은 질문 행의 F열에 AI 답을 채움 */
+function logAsk_(sid, name, where, q, text) {
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const sh = ss.getSheetByName('질문');
+    for (let tryN = 0; sh && tryN < 3; tryN++) {
+      if (tryN) Utilities.sleep(2000);
+      const last = sh.getLastRow();
+      if (last < 2) continue;
+      const from = Math.max(2, last - 40);
+      const v = sh.getRange(from, 1, last - from + 1, 6).getValues();
+      for (let i = v.length - 1; i >= 0; i--) {
+        if (String(v[i][3]).trim() === q && String(v[i][2]) === where && !v[i][5]) {
+          if (sh.getRange(1, 6).getValue() === '') sh.getRange(1, 6).setValue('AI 답');
+          sh.getRange(from + i, 6).setValue(text);
+          return;
+        }
+      }
+    }
+    let lg = ss.getSheetByName('AI 답변');
+    if (!lg) { lg = ss.insertSheet('AI 답변'); lg.appendRow(['시각', '학번', '이름', '어디서', '질문', 'AI 답']); lg.setFrozenRows(1); }
+    lg.appendRow([new Date(), sid, String(name || ''), where, q, text]);
+  } catch (err) { console.error(err); }
 }
 
 /* 사이트에 올라간 문제 파일에서 문항 하나를 꺼냄 (잠긴 정답·해설은 사이트와 같은 방식으로 풀어냄) */
@@ -135,13 +228,13 @@ function prompt_(it, mine) {
   return L.join('\n\n');
 }
 
-function ask_(apiKey, userText) {
+function ask_(apiKey, messages, system) {
   const body = {
     model: MODEL,
     max_tokens: 4000,
     output_config: { effort: 'low' },
-    system: SYSTEM,
-    messages: [{ role: 'user', content: userText }],
+    system: system,
+    messages: messages,
     fallbacks: 'default'
   };
   const headers = {
@@ -196,7 +289,7 @@ function log_(sid, name, key, n, mine, text) {
 function testOnce() {
   const it = loadItem_('cs-h1', 1);
   const wrong = ['1', '2', '3', '4', '5'].find(k => !isRight_(it, k));
-  console.log(ask_(PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY'), prompt_(it, wrong)));
+  console.log(ask_(PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY'), [{ role: 'user', content: prompt_(it, wrong) }], SYSTEM));
 }
 
 function json_(o) {
