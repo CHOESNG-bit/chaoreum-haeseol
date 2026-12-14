@@ -178,6 +178,10 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .howto li{counter-increment:st;background:var(--fog);border-radius:20px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:4px}
 .howto li::before{content:counter(st);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--onink);font-size:14px;font-weight:600;margin-bottom:8px;font-variant-numeric:tabular-nums}
 .howto b{font-size:17px}.howto span{font-size:15px;color:var(--char);line-height:1.5}
+.askc{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:760px;margin:24px auto 0;padding:22px 24px;border:0;border-radius:20px;background:var(--blue);color:#fff;text-align:left;cursor:pointer;transition:background-color .2s}
+.askc:hover{background:var(--blueh)}.askt{display:block}.askc b{display:block;font-size:20px;font-weight:600;line-height:1.3}.askt>span{display:block;font-size:15px;opacity:.9;margin-top:4px;line-height:1.45}
+.askc i{flex:none;font-style:normal;font-weight:600;font-size:16px;background:#fff;color:var(--blue);border-radius:980px;padding:10px 18px;white-space:nowrap}
+@media(max-width:734px){.askc{margin-top:20px;padding:18px 18px}.askc b{font-size:18px}.askc i{padding:9px 14px;font-size:15px}}
 .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0;max-width:760px}
 .jump button{border:0;border-radius:980px;background:var(--smoke);color:var(--ink);padding:10px 18px;font-size:15px;min-height:44px;cursor:pointer;transition:background-color .2s}
 .jump button:hover{background:var(--ash)}
@@ -202,6 +206,7 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
     <img class="cover-hero" id="myCover" alt="" width="640" height="905">
     <div class="dday hide" id="dday"></div>
     <h2 id="clsTitle"></h2>
+    <button class="askc" id="askMain"><span class="askt"><b>모르는 거 있으면 선생님께 질문하기</b><span>시험 문제, 교재, 개념 뭐든 물어봐요. 적어서 보내면 선생님이 확인하고 답해 줘요.</span></span><i>질문하기</i></button>
     <ol class="howto" aria-label="자습실 사용법">
       <li><b>시험 고르기</b><span>아래 ‘문제 풀기’에서 풀 시험을 눌러요.</span></li>
       <li><b>끝까지 풀고 제출</b><span>10문제씩 나눠 풀어도 돼요. 마지막 문제에서 ‘제출하고 채점하기’를 눌러요.</span></li>
@@ -1163,9 +1168,12 @@ $("#nums").addEventListener("click",e=>{const b=e.target.closest("button");if(b)
 $("#prev").addEventListener("click",()=>{if(idx>0){idx--;dir=-1;renderCard()}});
 $("#next").addEventListener("click",()=>{if(idx<cur.items.length-1){idx++;dir=1;renderCard()}});
 $("#back").addEventListener("click",()=>show("main"));
-$("#card").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c)return openC(c.dataset.c);if(e.target.id==="askBtn"){
-  $("#dlgS").textContent=`${me.name} · ${$("#sTitle").textContent} ${cur.items[idx].no}번 · 학번 ${me.sid}`;
-  $("#dlgQ").value="";$("#dlgDone").textContent="";$("#dlg").classList.remove("hide");$("#dlgQ").focus()}});
+$("#card").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c)return openC(c.dataset.c);if(e.target.id==="askBtn")openAsk(`${me.name} · ${$("#sTitle").textContent} ${cur.items[idx].no}번 · 학번 ${me.sid}`)});
+function openAsk(where,general){
+  $("#dlgT").textContent=general?"선생님께 질문하기":"이 문제 질문하기";
+  $("#dlgQ").placeholder=general?"궁금한 걸 편하게 적어줘요. 예: 파이널 3차 12번에서 ③번 선지가 왜 틀린지 모르겠어요.":"어느 부분이 이해가 안 되는지 적어줘요. 예: 3번 선지가 왜 틀린지 모르겠어요.";
+  $("#dlgS").textContent=where;$("#dlgQ").value="";$("#dlgDone").textContent="";$("#dlg").classList.remove("hide");$("#dlgQ").focus()}
+$("#askMain").addEventListener("click",()=>openAsk(`${me.name} · 자습실 첫 화면 질문 · 학번 ${me.sid}`,true));
 $("#dlgX").addEventListener("click",()=>$("#dlg").classList.add("hide"));
 $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").classList.add("hide")});
 // 질문 받는 Apps Script 웹 앱 주소 (배포 후 /exec 로 끝나는 URL)
@@ -1216,7 +1224,7 @@ $("#qzBody").addEventListener("click",e=>{
   const c=e.target.closest(".qz-opt,.qz-ch button,.qz-ox button");if(c&&!c.disabled)return quizPick(c.dataset.k);
   const ov=e.target.closest("#qzOv");if(ov){qmark(qset[qi],true);ov.remove();$("#qzFb b").textContent="맞은 걸로 할게요.";return}
   if(e.target.closest("#qzNext")){if(qi<qset.length-1){qi++;quizQ()}else quizEnd();return}
-  if(e.target.closest("#qzAsk")){$("#dlgS").textContent=`${me.name} · ${qz.ask} ${qset[qi].n}번 · 학번 ${me.sid}`;$("#dlgQ").value="";$("#dlgDone").textContent="";$("#dlg").classList.remove("hide");$("#dlgQ").focus()}
+  if(e.target.closest("#qzAsk"))openAsk(`${me.name} · ${qz.ask} ${qset[qi].n}번 · 학번 ${me.sid}`)
 });
 $("#qzBody").addEventListener("submit",e=>{if(e.target.id==="qzBl"){e.preventDefault();quizPick()}});
 $("#qback").addEventListener("click",()=>{if(qz&&qz.teacher){history.replaceState(null,"",location.pathname);return show("gate")}if(!qz||!qz.back||(qz.lock&&blindOn()&&$("#qzBody .qz-start"))){renderGroups();renderStat();return show("main")}if(qz&&qz.back&&!$("#qzBody .qz-start"))return openSolve(TESTS.find(t=>t.id===qz.back));if(qz&&qz.back)return open(qz.back);renderGroups();renderStat();show("main")});
