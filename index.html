@@ -655,6 +655,8 @@ const RAW=[
   ["독서", "객관식", "추론하며 읽기", "00000"],["문법", "객관식", "품사", "000"],["문법", "객관식", "단어의 짜임", "0"],["화작", "객관식", "토의", "000"],["문법", "객관식", "새말", "0"],["문법", "객관식", "형태소", "0"],["문법", "객관식", "품사", "0"],["문학", "객관식", "「하늘은 맑건만」", "0000"],["문학", "서술형", "서술형", 1],["문법", "서술형", "서술형", 1]]},
  {id:"sh-fin5",lock:true,split:true,free:true,school:"소하중",type:"파이널 테스트",title:"파이널 테스트 5차",sub:"추론하며 읽기·「하늘은 맑건만」·토의·문법",seg:[
   ["독서", "객관식", "추론하며 읽기", "00000"],["문법", "객관식", "품사", "000"],["문법", "객관식", "단어의 짜임", "0"],["화작", "객관식", "토의", "000"],["문법", "객관식", "새말", "0"],["문법", "객관식", "품사", "00"],["문학", "객관식", "「하늘은 맑건만」", "0000"],["문학", "서술형", "서술형", 1],["문법", "서술형", "서술형", 1]]},
+ {id:"sh-past",lock:true,split:true,free:true,school:"소하중",type:"작년 기출",title:"25-2 기말 기출",sub:"추론하며 읽기·품사·단어의 짜임·토의·「하늘은 맑건만」",seg:[
+  ["독서", "객관식", "추론하며 읽기", "000"],["문법", "객관식", "품사", "00000"],["문법", "객관식", "형태소", "0"],["문법", "객관식", "새말", "0"],["문법", "객관식", "단어의 짜임", "00"],["화작", "객관식", "토의", "000"],["문학", "객관식", "「하늘은 맑건만」", "0000"],["문법", "서술형", "서술형", 1],["문학", "서술형", "서술형", 1]]},
  {id:"sh-g1",lock:true,split:true,free:true,school:"소하중",type:"5주완성 문법숙제",title:"1주 기본 다지기",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
   ["문법", "OX", "품사·단어의 짜임과 새말", "0000000000"],["문법", "빈칸", "품사·단어의 짜임과 새말", ["", "", "", "", "", "", "", "", "", ""]],["문법", "객관식", "품사·단어의 짜임과 새말", "000000000000000000000000000000"]]},
  {id:"sh-g2",lock:true,split:true,free:true,school:"소하중",type:"5주완성 문법숙제",title:"2주 개념 굳히기",sub:"품사의 종류와 특성·단어의 짜임과 새말",seg:[
@@ -1086,7 +1088,7 @@ $("#q").value="";$("#results").innerHTML="";
 function mine(){return TESTS.filter(t=>t.school===me.school)}
 function myC(){return CONCEPTS.filter(c=>c.s.includes(SCODE[me.school]))}
 function renderGroups(){
-  const TORD=["100문항으로 100점","파이널 테스트","기출 유사문제","소단원별 객관식","단원별 OX","5주완성 문법숙제"],cs=myC(),ts=mine(),types=[...new Set(ts.map(t=>t.type))].sort((a,b)=>(TORD.indexOf(a)+99)%99-(TORD.indexOf(b)+99)%99);
+  const TORD=["100문항으로 100점","파이널 테스트","작년 기출","기출 유사문제","소단원별 객관식","단원별 OX","5주완성 문법숙제"],cs=myC(),ts=mine(),types=[...new Set(ts.map(t=>t.type))].sort((a,b)=>(TORD.indexOf(a)+99)%99-(TORD.indexOf(b)+99)%99);
   $("#groups").innerHTML=types.length?types.map(ty=>`<div class="group"><h3 class="rv">${esc(ty)}</h3><div class="tiles">${
     ts.filter(t=>t.type===ty).map((t,i)=>`<button style="--d:${i*.08}s" class="rv t${t.open?"":" lock"}" data-t="${esc(t.id)}" ${t.open?"":"aria-disabled=true"}><b>${esc(t.title)}</b><span>${esc(t.sub)} · ${t.items.length}문항</span>${t.open?`<i class="tl2"><span>${isLock(t)&&!isDone(t.id)?((c,N)=>c?`${c}/${N} 풀었어요`:"")(Math.min(getCov(t.id).length,objN(t)),objN(t)):"정답·유형 ›"}</span>${t.free?`<span class="tansb" data-ans="${esc(t.id)}">정답만 보기</span>`:""}<span class="tsolve" data-solve="${esc(t.id)}">문제 풀기 ›</span></i>`:"<em class=badge>곧 공개</em>"}</button>`).join("")
   }</div></div>`).join(""):`<div class="empty">아직 올라온 시험이 없어요.</div>`;
@@ -1132,7 +1134,7 @@ function search(v){
   for(const t of mine()){
     if(!t.open)continue;
     if(w&&!t.title.startsWith(w[1]+"주 "))continue;
-    if(!w&&f&&t.type!=="파이널 테스트")continue;
+    if(!w&&f&&!["파이널 테스트","작년 기출"].includes(t.type))continue;
     if(n){const it=t.items.find(x=>x.no===+n[1]);if(it)out.push({t,i:it.no-1,lab:`${t.title} ${it.no}번 · ${it.type}`});continue}
     if(w||f){out.push({t,i:0,lab:`${t.type} ${t.title}`});continue}
     t.items.forEach((it,i)=>{if((it.type+it.area).includes(words))out.push({t,i,lab:`${t.title} ${it.no}번 · ${it.type}`})});
